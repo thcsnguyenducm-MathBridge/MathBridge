@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MathBridge Tân Thành - Không gian học Toán bằng tiếng Anh cho học sinh lớp 6, 7, 8, 9.">
+<title>MathBridge Tân Thành | AI Teaching Studio</title><link rel="icon" type="image/png" href="assets/logo-thcs-tan-thanh.png"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#" data-view="home"><img class="brand-logo" src="assets/logo-thcs-tan-thanh.png" alt="Logo Trường THCS Tân Thành"><span><b>MathBridge <em>Tân Thành</em></b><small>TRƯỜNG THCS TÂN THÀNH</small></span></a>
+ <button class="menu-toggle" id="menuToggle">☰</button>
+ <nav id="mainNav">
+  <button class="nav active" data-view="home">Tổng quan</button><button class="nav" data-view="dictionary">Tiếng Anh Toán học</button>
+  <button class="nav" data-view="curriculum">Chương trình</button><button class="nav" data-view="lessonplan">Soạn giáo án</button>
+  <button class="nav" data-view="slides">PowerPoint Studio</button><button class="nav" data-view="library">Thư viện bài mẫu</button>
+  <button class="nav" data-view="lab">Math Lab</button><button class="nav" data-view="quiz">Bài tập tương tác</button>
+  <button class="nav" data-view="worksheets">Phiếu bài tập & đáp án</button>
+ </nav>
+ <div class="top-actions"><button class="lang" id="langBtn">VI · EN</button><button class="install" id="installBtn">↓ Cài app</button><button class="theme" id="themeBtn" title="Đổi giao diện">◐</button></div>
+</header>
+<main id="app">
+<section class="hero" id="hero">
+ <div class="hero-inner">
+  <div class="hero-copy"><div class="hero-mark"><img src="assets/logo-thcs-tan-thanh.png" alt="Logo Trường THCS Tân Thành"></div><div><h1>MathBridge<br><strong>Tân Thành</strong></h1><div class="gold-line"></div>
+   <h3>AI Teaching Studio · Kết nối Toán học và tiếng Anh</h3><p>Bridging Mathematics and English – Kết nối Toán học và tiếng Anh</p>
+   <p class="byline">Sản phẩm của <b>thầy Ninh Ngọc Vinh</b> · Trường THCS Tân Thành</p></div></div>
+  <div class="hero-search"><div class="searchbar"><input id="globalSearch" placeholder="Tìm thuật ngữ Toán bằng tiếng Anh hoặc tiếng Việt..."><select id="gradeFilter"><option value="all">Tất cả các lớp</option><option>6</option><option>7</option><option>8</option><option>9</option></select><button id="searchBtn">⌕</button></div>
+   <div class="quick"><button data-view="slides">PowerPoint Studio</button><button data-view="lessonplan">Soạn giáo án</button><button data-view="library">Bài mẫu song ngữ</button><button data-view="worksheets">Phiếu bài tập</button><button data-view="lab">Kí hiệu Toán</button></div>
+  </div>
+ </div><div class="decor d1"></div><div class="decor d2"></div><div class="decor d3"></div>
+</section>
+<section class="content" id="content">
+ <div id="viewRoot"></div>
+</section>
+</main>
+<footer><div class="footer-brand"><img class="footer-logo" src="assets/logo-thcs-tan-thanh.png" alt="Logo Trường THCS Tân Thành"><div><b>MathBridge Tân Thành – AI Teaching Studio</b><p>Sản phẩm của thầy Ninh Ngọc Vinh · Trường THCS Tân Thành</p></div></div>
+<p>Công cụ hỗ trợ giáo viên và học sinh học Toán bằng tiếng Anh theo định hướng học liệu được cung cấp. Đây là sản phẩm học tập, không phải cổng thông tin chính thức của Bộ GD&amp;ĐT.</p>
+<p class="foot-note">Phiên bản thử nghiệm · Dữ liệu đăng nhập, đồng bộ và lưu kết quả trực tuyến sẽ được kích hoạt sau khi cấu hình dịch vụ.</p></footer>
+<div class="toast" id="toast"></div><script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script><script src="app.js"></script></body></html>
