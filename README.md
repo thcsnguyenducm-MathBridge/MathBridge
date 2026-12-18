@@ -70,3 +70,10 @@ Giao diện được thiết kế lại theo mẫu tham chiếu: tab Theo bài h
 2. Mở thư mục `mathbridge-tan-thanh` bên trong thư mục vừa giải nén.
 3. Vào Netlify Drop hoặc trang Deploys của đúng site, kéo thả **toàn bộ thư mục `mathbridge-tan-thanh`** (không chỉ riêng file JSON).
 4. Chờ deploy hoàn tất rồi mở website, vào **Chương trình** → chọn lớp → nhấn **Từ vựng** ở một bài để kiểm tra.
+
+
+## v11 – Tiếng Anh Toán học đầy đủ khối 6–9
+- Danh mục 151 bài theo tài liệu hướng dẫn môn Toán bằng tiếng Anh (khối 6: 43; khối 7: 37; khối 8: 39; khối 9: 32).
+- Từ điển tổng hợp 1.035 thuật ngữ trích từ mục Key Vocabulary, gắn các bài có xuất hiện thuật ngữ.
+- Mỗi bài có bảng thuật ngữ, nghĩa tiếng Việt, ví dụ và nút nghe chuẩn/nghe chậm.
+- IPA để trống khi chưa có dữ liệu phát âm đã kiểm chứng; không tự tạo phiên âm.

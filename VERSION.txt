@@ -1,4 +1,2 @@
-MathBridge Tân Thành
-Version: 10.0
-Build: 2026-12-17
-Includes: PPCT 2026-2027 + vocabulary by lesson for grades 6-9 (151 lessons).
+MathBridge Tân Thành v11
+Cập nhật: hoàn thiện mục Tiếng Anh Toán học theo 151 bài học khối 6-9; tổng hợp 1.035 thuật ngữ theo bài; liên kết từ điển đến bài học; bảng từ vựng riêng từng bài; nghe chuẩn/nghe chậm bằng trình duyệt.

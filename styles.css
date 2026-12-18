@@ -260,3 +260,9 @@ body *{visibility:hidden!important}
 .vocab-source{max-width:100%;overflow:auto;background:var(--surface-2,#f5f7fc);border:1px solid var(--line,#dce2ef);border-radius:14px;padding:18px;margin:18px 0}
 .vocab-source pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text,#17213b);margin:0}
 .lesson-vocab-panel .dict-table-wrap{margin:18px 0}
+
+/* v11: lesson references in the full mathematics-English dictionary */
+.lesson-tag-link{border:0;cursor:pointer;margin:2px 4px 2px 0;font:inherit;display:inline-block}
+.lesson-tag-link:hover{background:#dceaff;color:#174ea6;text-decoration:underline}
+.dict-table td:nth-child(3){min-width:180px}
+@media(max-width:760px){.dict-table-wrap{overflow-x:auto}.dict-table{min-width:760px}.lesson-tag-link{white-space:nowrap}}
