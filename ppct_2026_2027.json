@@ -1,0 +1,3777 @@
+{
+  "6": {
+    "source": "PPCT TOÁN 6 -TÍCH HỢP NLS và AI (2026-2027).docx",
+    "lesson_count": 69,
+    "lessons": [
+      {
+        "title": "Bài 1. Tập hợp",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được một tập hợp và các phần tử của nó, tập hợp các số tự nhiên (N) và tập hợp các số tự nhiên khác 0 (N*). - Sử dụng được các kí hiệu về tập hợp. Rèn kỹ năng mô tả, cách viết một tập hợp .",
+        "digital_competency": "|",
+        "ai_integration": "",
+        "periods": [
+          "1"
+        ],
+        "weeks": [
+          "1"
+        ]
+      },
+      {
+        "title": "Bài 2. Cách ghi số tư nhiên",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được mối quan hệ giữa các hàng và giá trị mỗi chữ số (theo vị trí) trong một số tự nhiên đã cho viết trong hệ thập phân. - Nhận biết được số La Mã không quá 30",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "2",
+          "3"
+        ],
+        "weeks": [
+          "1"
+        ]
+      },
+      {
+        "title": "Bài 18. Hình tam giác đều. Hình vuông. Hình lục giác đều",
+        "subject": "Hình học",
+        "outcomes": "Mô tả được một số yếu tố cơ bản của hình tam giác đều (cạnh, góc, đường chéo) Mô tả được một số yếu tố cơ bản của hình vuông (cạnh, góc, đường chéo) - Mô tả được một số yếu tố cơ bản của hình lục giác đều (cạnh, góc, đường chéo) - Tạo lập được hình lục giác đều thông qua việc lắp ghép các hình tam giác đều |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "1",
+          "2",
+          "3"
+        ],
+        "weeks": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "title": "Bài 3. Thứ tự trong tập hợp các số tự nhiên",
+        "subject": "Đại số",
+        "outcomes": "Nhận biết được tia số. Nhận biết được thứ tự các số tự nhiên và mối liên hệ với các điểm biểu diễn chúng trên tia số |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "4"
+        ],
+        "weeks": [
+          "2"
+        ]
+      },
+      {
+        "title": "Bài 4. Phép cộng và phép trừ số tự nhiên",
+        "subject": "Đại số",
+        "outcomes": "Nhận biết được số hạng, tổng, số bị trừ, số trừ, hiệu - Nhận biết được tính chất giao hoán và tính chất kết hợp của phép cộng |",
+        "digital_competency": "",
+        "ai_integration": "1.3.NC1a: Quản lí dữ liệu số (Sử dụng bảng tính để thực hiện phép cộng, trừ và kiểm tra kết quả). 6.1.NC1a: Phân tích dữ liệu (Nhận xét tính chất phép cộng qua kết quả tính toán). | 6.A1.3. Thực hiện được việc kiểm tra lại một kết quả do AI đưa ra bằng cách đối chiếu với sách giáo khoa, nguồn tin cậy khác hoặc hỏi thầy cô, thể hiện thói quen “con người quyết định cuối cùng”. Không lấy kết quả của AI làm đáp án cuối cùng nếu chưa kiểm chứng.",
+        "periods": [
+          "5",
+          "6"
+        ],
+        "weeks": [
+          "2"
+        ]
+      },
+      {
+        "title": "Bài 5. Phép nhân và phép chia số tự nhiên",
+        "subject": "Đại số",
+        "outcomes": "Nhận biết được thừa số, tích, số bị chia, số chia, số dư trong phép chia hết và phép chia có dư. Nhận biết được tính chất giao hoán và kết hợp của phép nhân; tính chất phân phối của phép nhân đối với phép cộng - Củng cố kiến thức về tính chất của phép nhân và chia số tự nhiên - Vận dụng kiến thức để thực hiện phép tính và tìm một số chưa biết |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "7",
+          "8"
+        ],
+        "weeks": [
+          "3"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Đại số",
+        "outcomes": "Củng cố các kiến thức: - Phân tích một số ra thừa số nguyên tố - Tìm ƯCLN và BCNN - HS vận dụng được cách tìm ƯC, ƯCLN, BC, BCNN giải các bài toán thực tiễn, gắn kết toán học với cuộc sống",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "9",
+          "14",
+          "27",
+          "34",
+          "42",
+          "57",
+          "58",
+          "67",
+          "81"
+        ],
+        "weeks": [
+          "3",
+          "5",
+          "10",
+          "12",
+          "15",
+          "20",
+          "21",
+          "24",
+          "28"
+        ]
+      },
+      {
+        "title": "Bài 6. Lũy thừa với số mũ tự nhiên",
+        "subject": "Đại số",
+        "outcomes": "- HS hiểu được định nghĩa lũy thừa, phân biệt được cơ số và số mũ. HS hiểu được công thức nhân hai lũy thừa cùng cơ số - HS hiểu được công thức chia hai lũy thừa cùng cơ số Củng cố kiến thức về lũy thừa – nhân – chia hai lũy thừa cùng cơ số",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "10",
+          "11"
+        ],
+        "weeks": [
+          "4"
+        ]
+      },
+      {
+        "title": "Bài 7. Thứ tự thực hiện các phép tính",
+        "subject": "Đại số",
+        "outcomes": "Hiểu quy tắc thứ tự thực hiện các phép toán |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "12",
+          "13"
+        ],
+        "weeks": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "title": "Bài 19. Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân",
+        "subject": "Hình học",
+        "outcomes": "Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình bình hành Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình thang cân |",
+        "digital_competency": "|",
+        "ai_integration": "",
+        "periods": [
+          "4",
+          "5"
+        ],
+        "weeks": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "title": "Bài 8. Quan hệ chia hết và tính chất",
+        "subject": "Đại số",
+        "outcomes": "Nhận biết quan hệ chia hết và hiểu được các khái niệm về ước, bội, kí hiệu và các tính chất chia hết của một tổng Củng cố kiến thức về các tính chất chia hết của một tổng bằng cách vận dụng kiến thức bội – ước, …",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "17",
+          "18"
+        ],
+        "weeks": [
+          "6"
+        ]
+      },
+      {
+        "title": "Bài 20. Chu vi và diện tích của một số tứ giác đã học. |",
+        "subject": "Hình học",
+        "outcomes": "- Hiểu cách tính chu vi, diện tích của hình vuông, hình chữ nhật, hình thang. hình bình hành, hình thoi - Nhớ được công thức tính chu vi, diện tích của hình vuông, hình chữ nhật, hình thang. hình bình hành, hình thoi. - Vận dụng được công thức tính chu vi, diện tích của hình vuông, hình chữ nhật, hình thang. hình bình hành, hình thoi. - Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi, diện tích của của hình vuông, hình chữ nhật, hình thang. hình bình hành, hình thoi. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "6"
+        ],
+        "weeks": [
+          "6"
+        ]
+      },
+      {
+        "title": "Bài 9. Dấu hiệu chia hết",
+        "subject": "Đại số",
+        "outcomes": "Nhận biết được dấu hiệu chia hết cho 2, cho 5, cho cả 2 và 5 Luyện tập về dấu hiệu nhận biết được một số có chia hết cho 2, cho 5, cho cả 2 và 5 |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "19",
+          "20"
+        ],
+        "weeks": [
+          "7"
+        ]
+      },
+      {
+        "title": "Bài 10. Số nguyên tố",
+        "subject": "Đại số",
+        "outcomes": "Hiểu được các khái niệm về số nguyên tố và hợp số Củng cố kiến thức và biết cách phân biệt số nguyên tố và hợp số .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "21",
+          "25",
+          "26"
+        ],
+        "weeks": [
+          "7",
+          "9"
+        ]
+      },
+      {
+        "title": "Bài 20. Chu vi và diện tích của một số tứ giác đã học",
+        "subject": "Hình học",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "7"
+        ],
+        "weeks": [
+          "7"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì I. (",
+        "subject": "Đại số",
+        "outcomes": "Củng cố kiến thức chương I và rèn luyện cho HS các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tế .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "22"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì I",
+        "subject": "Đại số",
+        "outcomes": "Củng cố kiến thức chương I và rèn luyện cho HS các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tế .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "23"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Hình học",
+        "outcomes": "Củng cố kiến thức về các quan hệ: điểm thuộc đường thẳng, ba điểm thẳng hàng, điểm nằm giữa hai điểm, hai điểm cùng phía hoặc khác phía đối với một điểm, hai đường thẳng song song hoặc cắt nhau; về các khái niệm: tia, đoạn thẳng, trung điểm của đoạn thẳng, độ dài đoạn thẳng. - Nhận biết được và mô tả được bằng lời nói hoặc kí hiệu: điểm thuộc hay không thuộc đường thẳng, hai đường thẳng song song hoặc cắt nhau. - Nhận biết được điểm nằm giữa hai điểm, hai điểm nằm cùng phía hay khác phía đối với một điểm. - Đọc đúng tên đường thẳng, tia, đoạn thẳng, trung điểm của đoạn thẳng. - Đo được độ dài các đoạn thẳng cho trước. .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "8",
+          "17",
+          "31",
+          "32",
+          "35"
+        ],
+        "weeks": [
+          "8",
+          "16",
+          "28",
+          "29",
+          "32"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì I",
+        "subject": "Hình học",
+        "outcomes": "Ôn tập và củng cố các kiến thức đã học trong nửa đầu học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "9"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "KIỂM TRA GIỮA HỌC KÌ I",
+        "subject": "Đại số",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong nửa đầu học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "24"
+        ],
+        "weeks": [
+          "9"
+        ]
+      },
+      {
+        "title": "KIỂM TRA GIỮA HỌC KÌ I",
+        "subject": "Hình học",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong nửa đầu học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "10"
+        ],
+        "weeks": [
+          "9"
+        ]
+      },
+      {
+        "title": "Bài 11. Ước chung. Ước chung lớn nhất",
+        "subject": "Đại số",
+        "outcomes": "- HS hiểu cách tìm ước chung của hai hay nhiều số bằng cách liệt kê các ước rồi tìm các phần tử chung của hai tập hợp - HS hiểu cách tìm ước chung lớn nhất của hai hay nhiều số bằng cách phân tích các số đó ra thừa số nguyên tố, từ đó biết cách tìm các bội chung của hai hay nhiều số Củng cố kiến thức về ước chung, ước chung lớn nhất, vận dụng thực hiện giải một số bài toán thực tế |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "28",
+          "29",
+          "30"
+        ],
+        "weeks": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "title": "Bài 12. Bội chung. Bội chung nhỏ nhất",
+        "subject": "Đại số",
+        "outcomes": "- HS hiểu cách tìm bội chung của hai hay nhiều số bằng cách liệt kê các ước rồi tìm các phần tử chung của hai tập hợp - HS hiểu cách tìm bội chung nhỏ nhất của hai hay nhiều số bằng cách phân tích các số đó ra thừa số nguyên tố, từ đó biết cách tìm các bội chung của hai hay nhiều số Củng cố kiến thức về bội chung, bội chung lớn nhất, vận dụng thực hiện giải một số bài toán thực tế |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "31",
+          "32",
+          "33"
+        ],
+        "weeks": [
+          "11",
+          "12"
+        ]
+      },
+      {
+        "title": "Bài 21. Hình có trục đối xứng. |",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được hình có trục đối xứng - Nhận biết được trục đối xứng của các hình học đơn giản - Biết được cách gấp giấy để cắt chữ hoặc một số hình đơn giản có trục đối xứng |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "13"
+        ],
+        "weeks": [
+          "12"
+        ]
+      },
+      {
+        "title": "Bài 13. Tập hợp các số nguyên",
+        "subject": "Đại số",
+        "outcomes": "- Hiểu được số nguyên dương (số dương), số nguyên âm (số âm) và ý nghĩa của chúng trong đời sống thực tế - Hiểu được tập hợp các số nguyên Z và thứ tự trong Z Củng cố các kiến thức về tập hợp số nguyên Z",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "37",
+          "38"
+        ],
+        "weeks": [
+          "13"
+        ]
+      },
+      {
+        "title": "Bài 21. Hình có trục đối xứng",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được hình có trục đối xứng - Nhận biết được trục đối xứng của các hình học đơn giản - Biết được cách gấp giấy để cắt chữ hoặc một số hình đơn giản có trục đối xứng |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "14"
+        ],
+        "weeks": [
+          "13"
+        ]
+      },
+      {
+        "title": "Bài 14. Phép cộng và phép trừ số nguyên",
+        "subject": "Đại số",
+        "outcomes": "Thuộc quy tắc cộng, trừ số nguyên, tính chất phép cộng, trừ số nguyên - Hiểu một số bài toán thực tiễn liên quan đến phép cộng, trừ số nguyên - Củng cố quy tắc cộng, trừ số nguyên, tính chất phép cộng, trừ số nguyên - Vận dụng thực hiện dạng bài thực hiện phép tính, tính hợp lí, tìm số chưa biết |",
+        "digital_competency": "|",
+        "ai_integration": "",
+        "periods": [
+          "39",
+          "40"
+        ],
+        "weeks": [
+          "14"
+        ]
+      },
+      {
+        "title": "Bài 15. Quy tắc dấu ngoặc",
+        "subject": "Đại số",
+        "outcomes": "Hiểu và thuộc quy tắc dấu ngoặc, vận dụng thành thạo qui tắc dấu ngoặc khi làm bài. |",
+        "digital_competency": "|",
+        "ai_integration": "",
+        "periods": [
+          "41"
+        ],
+        "weeks": [
+          "14"
+        ]
+      },
+      {
+        "title": "Bài 22. Hình có tâm đối xứng. |",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được hình có tâm đối xứng - Nhận biết được tâm đối xứng của các hình học đơn giản - Nhận biết được tâm đối xứng của một hình trên giấy bằng cách tờ giấy một nửa vòng - Biết được cách gấp giấy để cắt chữ hoặc một số hình đơn giản vừa có trục đối xứng vừa có tâm đối xứng |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "15"
+        ],
+        "weeks": [
+          "14"
+        ]
+      },
+      {
+        "title": "Bài 16. Phép nhân số nguyên",
+        "subject": "Đại số",
+        "outcomes": "Hiểu và thuộc quy tắc nhân hai số nguyên, tính chất của phép nhân các số nguyên Củng cố quy tắc phép nhân số nguyên, tính chất của phép nhân số nguyên Vận dụng thực hiện dạng bài thực hiện phép tính, tính nhanh, tính hợp lí và tìm số chưa biết",
+        "digital_competency": "",
+        "ai_integration": "1.3.CB1a: Sử dụng bảng tính (Google Sheets) để thực hiện các phép nhân số nguyên và so sánh kết quả trong các trường hợp khác nhau. 5.2.TC1a: Sử dụng công cụ số (GeoGebra) để biểu diễn phép nhân số nguyên trên trục số nhằm trực quan hóa quy tắc dấu. 6.1.NC1a: Phân tích dữ liệu (so sánh kết quả các phép nhân để rút ra quy tắc dấu khi nhân hai số nguyên). | 6.A1.3 Dùng AI để kiểm tra kết quả phép tính",
+        "periods": [
+          "43",
+          "44"
+        ],
+        "weeks": [
+          "15"
+        ]
+      },
+      {
+        "title": "Bài 22. Hình có tâm đối xứng",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được hình có tâm đối xứng - Nhận biết được tâm đối xứng của các hình học đơn giản - Nhận biết được tâm đối xứng của một hình trên giấy bằng cách tờ giấy một nửa vòng - Biết được cách gấp giấy để cắt chữ hoặc một số hình đơn giản vừa có trục đối xứng vừa có tâm đối xứng |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "16"
+        ],
+        "weeks": [
+          "15"
+        ]
+      },
+      {
+        "title": "Bài 17. Phép chia hết. Ước và bội của một số nguyên |",
+        "subject": "Đại số",
+        "outcomes": "- Hiểu được quan hệ chia hết trong tập hợp các số nguyên - Hiểu được khái niệm ước và bội trong tập hợp các số nguyên - Thực hiện được phép chia hết của hai số nguyên trong trường hợp chia hết - Tìm được các ước và các bội của một số nguyên cho trước - Tìm được ước chung của hai số nguyên cho trước |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "45"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì I",
+        "subject": "Đại số",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình học kì I |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "47"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "KIỂM TRA CUỐI HỌC KÌ I",
+        "subject": "Đại số",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "48"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "KIỂM TRA CUỐI HỌC KÌ I",
+        "subject": "Hình học",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "19"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "HĐTN: Vẽ hình đơn giản với phần mềm GEOGEBRA",
+        "subject": "Hình học",
+        "outcomes": "Sử dụng phần mềm Geogebra để vẽ các hình đơn giản như điểm, đoạn thẳng, góc…",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "21"
+        ],
+        "weeks": [
+          "18"
+        ]
+      },
+      {
+        "title": "Bài 23. Mở rộng phân số. Phân số bằng nhau. |",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được phân số với tử và mẫu đều là các số nguyên. - Nhận biết được khái niệm hai phân số bằng nhau và quy tắc bằng nhau của hai phân số. - Nêu được hai tính chất cơ bản của phân số. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "52"
+        ],
+        "weeks": [
+          "19"
+        ]
+      },
+      {
+        "title": "Bài 23. Mở rộng phân số. Phân số bằng nhau . |",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được phân số với tử và mẫu đều là các số nguyên. - Nhận biết được khái niệm hai phân số bằng nhau và quy tắc bằng nhau của hai phân số. - Nêu được hai tính chất cơ bản của phân số. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "53"
+        ],
+        "weeks": [
+          "19"
+        ]
+      },
+      {
+        "title": "Bài 24. So sánh phân số. Hỗn số dương",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được cách quy đồng được mẫu nhiều phân số. - Nhận biết được hỗn số dương. - Biết cách quy đồng mẫu hai hay nhiều phân số. - So sánh được hai phân số cùng mẫu hoặc không cùng mẫu. - Vận dụng được các kiến thức để giải quyết các bài toán thực tiễn có liên quan.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "54",
+          "55",
+          "56"
+        ],
+        "weeks": [
+          "19",
+          "20"
+        ]
+      },
+      {
+        "title": "Bài 32. Điểm và đường thẳng",
+        "subject": "Hình học",
+        "outcomes": "Nhận biết được các khái niệm, quan hệ cơ bản giữa điểm và đường thẳng - Điểm thuộc và không thuộc đường thẳng, tiên đề về đường thẳng đi qua hai điểm phân biệt - Ba điểm thẳng hàng - Hai đường thẳng song song, cắt nhau, trùng nhau .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "22",
+          "23",
+          "24"
+        ],
+        "weeks": [
+          "19",
+          "20",
+          "21"
+        ]
+      },
+      {
+        "title": "Bài 25. Phép cộng và phép trừ phân số",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được quy tắc cộng, trừ phân số. - Nhận biết được các tính chất của phép cộng phân số. - Nhận biết được số đối của một phân số. - Thực hiện được phép công và trừ phân số. - Vận dụng được các tính chất của phép công và quy tắc tắc dấu ngoặc trong tính toán. - Vận dụng giải quyết các bài toán thực tiễn có liên quan. .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "59",
+          "60",
+          "61"
+        ],
+        "weeks": [
+          "21",
+          "22"
+        ]
+      },
+      {
+        "title": "Bài 26. Phép nhân và phép chia phân số. |",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được quy tắc nhân và chia phân số. - Nhận biết được các tính chất của phép nhân. - Nhận biết được phân số nghịch đảo. - Thực hiện được phép nhân và chia phân số. - Vận dụng giải quyết các bài toán liên quan. - Vận dụng được các tính chất phân phối của phép nhân đối với phép cộng trong tính toán. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "62",
+          "63",
+          "64"
+        ],
+        "weeks": [
+          "22",
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 33. Điểm nằm giữa hai điểm. Tia",
+        "subject": "Hình học",
+        "outcomes": "Nhận biết được các khái niệm: điểm nằm giữa hai điểm, tia, gốc của tia, tia đối. - Diễn đạt đúng được các khái niệm đã nêu. - Vẽ được tia khi biết gốc và một điểm mà tia đi qua. |",
+        "digital_competency": "|",
+        "ai_integration": "",
+        "periods": [
+          "25",
+          "26"
+        ],
+        "weeks": [
+          "22",
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 27. Hai bài toán về phân số",
+        "subject": "Đại số",
+        "outcomes": "Nhớ được quy tắc tìm giá trị phân số của một số cho trước và quy tắc tìm một số biết giá trị phân số của số đó. - Tìm được giá trị phân số của một số cho trước. - Tìm một số biết giá trị phân số của số đó. - Vận dụng giải được một số bài toán có nội dung thực tế. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "65",
+          "66"
+        ],
+        "weeks": [
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 28. Số thập phân",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được số thập phân (dương, âm), cách viết phân số thập phân dưới dạng số thập phân. - Nhận biết được số đối của một số thập phân. -Viết được phân số thập phân dưới dạng số thập phân và ngược lại. - Đọc được số thập phân. - Tìm được số đối của một số thập phân đã cho. - So sánh được hai số thập phân đã cho. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "69",
+          "70"
+        ],
+        "weeks": [
+          "24",
+          "25"
+        ]
+      },
+      {
+        "title": "Bài 34. Đoạn thẳng. Độ dài đoạn thẳng",
+        "subject": "Hình học",
+        "outcomes": "Nhận biết được khái niệm đoạn thẳng, độ dài đoạn thẳng. - Biết đo độ dài đoạn thẳng bằng thước thẳng có chia vạch. - Giải được các bài toán thực tế liên quan đến độ dài đoạn thẳng. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "27"
+        ],
+        "weeks": [
+          "24"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì II",
+        "subject": "Đại số",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình nửa đầu học kì II",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "71",
+          "72"
+        ],
+        "weeks": [
+          "25"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì II",
+        "subject": "Hình học",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình nửa đầu học kì II",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "28"
+        ],
+        "weeks": [
+          "25"
+        ]
+      },
+      {
+        "title": "KIỂM TRA GIỮA HỌC KÌ II",
+        "subject": "Đại số",
+        "outcomes": "| |",
+        "digital_competency": "| |",
+        "ai_integration": "",
+        "periods": [
+          "73"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "Bài 29. Tính toán với số thập phân",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được cách quy các phép toán với số thập thân bất kì về các phép toán với phân số thập phân dương. - Nhận biết được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc với số thập phân trong tính toán - Thực hiện được các phép tính công, trừ, nhân, chia số thập phân. - Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc đối với số thập phân trong các bài toán tính viết, tính nhanh, tính nhẩm một cách hợp lí. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "74",
+          "75",
+          "76",
+          "77"
+        ],
+        "weeks": [
+          "26",
+          "27"
+        ]
+      },
+      {
+        "title": "KIỂM TRA GIỮA HỌC KÌ II",
+        "subject": "Hình học",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "29"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "Bài 30. Làm tròn và ước lượng",
+        "subject": "Đại số",
+        "outcomes": "Nhận biết được thế nào là làm tròn số; làm tròn số thập phân đến một hàng nào đấy. - Nhận biết được thế nào là ước lượng kết quả một phép đo, phép tính; ước lượng dùng để làm gì. - Làm tròn được một số thập phân đến một hàng đã chọn. - Ước lượng được kết qả một phép tính để đoán nhận tính hợp lí của kết quả đó. - Giải được một số bài toán có nội dung thực tiễn. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "78"
+        ],
+        "weeks": [
+          "27"
+        ]
+      },
+      {
+        "title": "Bài 35. Trung điểm của đoạn thẳng",
+        "subject": "Hình học",
+        "outcomes": "Nhận biết được khái niệm trung điểm của đoạn thẳng. - Biết đo độ dài đoạn thẳng để xác định trung điểm của đoạn thẳng. - Giải được các bài toán thực tế liên quan đến trung điểm của đoạn thẳng.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "30"
+        ],
+        "weeks": [
+          "27"
+        ]
+      },
+      {
+        "title": "Bài 31. Một số bài toán về tỉ số và tỉ số phần trăm",
+        "subject": "Đại số",
+        "outcomes": "Nhận biết được tỉ số, tỉ số phần trăm của hai số và của hai đại lượng (cùng loại, cùng đơn vị đo). - Sử dụng được kí hiệu tỉ số, tỉ số phần trăm của hai số. - Tính được tỉ số phần trăm của hai số. Tính được tỉ số phần trăm của hai đại lượng. - Tính được giá trị phần trăm của một số cho trước. - Giải quyết được một số bài toán thực tế về tỉ số, tỉ số phàn trăm. Từ đó phát triển năng lực mô hình hóa và giải quyết vấn đề. |",
+        "digital_competency": "",
+        "ai_integration": "1.1.CB2b: Sử dụng công cụ tìm kiếm (Google, YouTube) để tìm hiểu các tình huống thực tế liên quan đến tỉ số phần trăm (giảm giá, lãi suất, thống kê). 1.3.TC1a: Sử dụng bảng tính (Google Sheets) để lập bảng tính phần trăm (tính % của một số, tìm giá trị ban đầu…). 6.1.NC1a: Phân tích dữ liệu (so sánh các cách giải và đánh giá tính hợp lí của kết quả trong bài toán thực tế). 6.B1.1. Dùng AI tạo bài toán thực tế về tỉ số phần trăm.",
+        "periods": [
+          "79",
+          "80"
+        ],
+        "weeks": [
+          "28"
+        ]
+      },
+      {
+        "title": "Bài 38. Dữ liệu và thu thập dữ liệu. |",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "- Nhận biết được các loại dữ liệu, chủ yếu là phân biệt được dữ liệu là số (dữ liệu định lượng) và dữ liệu không phải là số (dữ liệu định tính). - Nhận biết được một số cách đơn giản để thu thập dữ liệu như lập phiếu khảo sát, làm thí nghiệm, quan sát hay thu thập từ sách báo và các nguồn khác. - Phát hiện được giá trị không hợp lý trong dữ liệu. - Thực hiện thu thập được dữ liệu trong một số tình huống đơn giản như: ghi lại được kết quả của việc bầu lớp trưởng, tổ trưởng; thực hiện thí nghiệm đơn giản như tung con xúc xắc và ghi lại nốt xuất hiện; quan sát và ghi lại xem trong lớp bạn nào đeo kính, ... |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "83"
+        ],
+        "weeks": [
+          "29"
+        ]
+      },
+      {
+        "title": "Bài 39. Bảng thống kê và biểu đồ tranh",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Đọc và phân tích được dữ liệu từ bảng thống kê và biểu đồ tranh Củng cố kiến thức về đọc và phân tích được dữ liệu từ bảng thống kê và biểu đồ tranh |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "84",
+          "85"
+        ],
+        "weeks": [
+          "29",
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 40. Biểu đồ cột",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Nhận ra được vấn đề hoặc quy luật đơn giản từ việc phân tích biểu đồ cột. Củng cố và nhận ra được vấn đề hoặc quy luật đơn giản từ việc phân tích biểu đồ cột. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "86",
+          "87"
+        ],
+        "weeks": [
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 36. Góc",
+        "subject": "Hình học",
+        "outcomes": "Nhận biết được khái niệm goc; đỉnh và cạnh của góc; góc bẹt; điểm trong của góc. - Quan sát hình và đọc được tên góc, nhận biết được điểm trong của góc. - Vận dụng được khái niệm góc vào một số tình huống trong thực tế. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "33"
+        ],
+        "weeks": [
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 41. Biểu đồ cột kép",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Nhận ra được quy luật đơn giản từ biểu đồ cột kép. Củng cố và nhận ra được quy luật đơn giản từ biểu đồ cột kép. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "88",
+          "89"
+        ],
+        "weeks": [
+          "31"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Củng cố và hiểu được sơ bộ các bước để phân tích dữ liệu cũng như ôn tập được các kiến thức, kỹ năng vừa được học trong 4 bài thống kê.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "90",
+          "98"
+        ],
+        "weeks": [
+          "31",
+          "34"
+        ]
+      },
+      {
+        "title": "Bài 37. Số đo góc",
+        "subject": "Hình học",
+        "outcomes": "Nhận biết được khái niệm số đo góc, các góc đặc biệt (góc vuông, góc nhọn, góc tù, góc bẹt), tính được số đo của một góc |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "34"
+        ],
+        "weeks": [
+          "31"
+        ]
+      },
+      {
+        "title": "Bài 42. Kết quả có thể và sự kiện trong trò chơi, thí nghiệm",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "- Nhận biết được tính không đoán trước được trong két quả của một số trò chơi, thí nghiệm. - Nhận biết được một số sự kiện trong trò chơi, thí nghiệm có xảy ra hay không. .",
+        "digital_competency": "",
+        "ai_integration": "1.1.CB2b: Sử dụng YouTube/Google để tìm hiểu các trò chơi, thí nghiệm có yếu tố ngẫu nhiên (tung đồng xu, gieo xúc xắc…). 5.2.TC1a: Sử dụng công cụ số (ứng dụng tung xúc xắc, random online) để mô phỏng thí nghiệm. 3.1.NC1a: Trình bày kết quả thí nghiệm bằng bảng hoặc sơ đồ trên Canva/PowerPoint. | 6.C1.MR2. Sử dụng AI để tìm hiểu về kết quả có thể và sự kiện trong trò chơi để thí nghiệm.",
+        "periods": [
+          "91",
+          "92"
+        ],
+        "weeks": [
+          "32"
+        ]
+      },
+      {
+        "title": "Bài 43. Xác suất thực nghiệm",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Nhận biết được khả năng xảy ra một sự kiện. - Biểu diễn được khả năng xảy ra một sự kiện theo xác suất thực nghiệm. .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "93"
+        ],
+        "weeks": [
+          "32"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì II (phần đại số)",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Luyện tập chung được trình bày dưới dạng một trò chơi. - Trò chơi liên quan đến xúc xắc. Trò chơi được đưa ra ở đây là khá phổ biến, không quá phức tạp về luật chơi. Thông qua việc chơi, thực chất học sinh đã làm thí nghiệm, thu thập dữ liệu (là kết quả của thí nghiệm), tính xác suất thực nghiệm của một số sự kiện dựa trên kết quả thu được và so sánh với dự đoán ban đầu về khả năng xảy ra sự kiện. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "94",
+          "95"
+        ],
+        "weeks": [
+          "33"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì II (phần Thống kê và xác suất)",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Luyện tập chung được trình bày dưới dạng một trò chơi. - Trò chơi liên quan đến xúc xắc. Trò chơi được đưa ra ở đây là khá phổ biến, không quá phức tạp về luật chơi. Thông qua việc chơi, thực chất học sinh đã làm thí nghiệm, thu thập dữ liệu (là kết quả của thí nghiệm), tính xác suất thực nghiệm của một số sự kiện dựa trên kết quả thu được và so sánh với dự đoán ban đầu về khả năng xảy ra sự kiện. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "96"
+        ],
+        "weeks": [
+          "33"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì II",
+        "subject": "Hình học",
+        "outcomes": "Luyện tập chung được trình bày dưới dạng một trò chơi. - Trò chơi liên quan đến xúc xắc. Trò chơi được đưa ra ở đây là khá phổ biến, không quá phức tạp về luật chơi. Thông qua việc chơi, thực chất học sinh đã làm thí nghiệm, thu thập dữ liệu (là kết quả của thí nghiệm), tính xác suất thực nghiệm của một số sự kiện dựa trên kết quả thu được và so sánh với dự đoán ban đầu về khả năng xảy ra sự kiện. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "36"
+        ],
+        "weeks": [
+          "33"
+        ]
+      },
+      {
+        "title": "KIỂM TRA CUỐI HỌC KÌ II",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong học kì II",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "97"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "KIỂM TRA CUỐI HỌC KÌ II",
+        "subject": "Hình học",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong học kì II",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "37"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "HĐTN: Vẽ hình đơn giản với phần mềm GEOGEBRA(tt)",
+        "subject": "Hình học",
+        "outcomes": "Sử dụng phần mềm Geogebra để vẽ các hình có trục đối xứng, hình có tâm đối xứng…",
+        "digital_competency": "",
+        "ai_integration": "6.A1.1 HS sử dụng AI để tạo hình ảnh các đối tượng hình học theo yêu cầu và vận dụng các kết quả tạo được trên GEOGEBRA",
+        "periods": [
+          "39"
+        ],
+        "weeks": [
+          "35"
+        ]
+      }
+    ]
+  },
+  "7": {
+    "source": "PPCT TOÁN 7 -TÍCH HỢP NLS và AI (2026 - 2027).docx",
+    "lesson_count": 68,
+    "lessons": [
+      {
+        "title": "Bài 1. Tập hợp Q các số hữu tỉ",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết các số hữu tỉ, tập hợp Q các số hữu tỉ, số đối của số hữu tỉ, thứ tự trong tập hợp số hữu tỉ + Biểu diễn số hữu tỉ trên trục số. + So sánh hai số hữu tỉ |",
+        "digital_competency": "",
+        "ai_integration": "- 1.1TC1b. Thực hiện rõ ràng và theo quy trình các tìm kiếm để tìm dữ liệu và ví dụ về số hữu tỉ trong đời sống trên môi trường số. - 2.1TC1a. Tương tác thông qua các phần mềm trò chơi (như Quizizz/Wordwall) trên máy chiếu để nhận diện và phân loại số hữu tỉ, phát triển kỹ năng giao tiếp trong môi trường số. - 4.2TC1a. Giải thích được cách bảo vệ dữ liệu cá nhân khi đăng ký tài khoản tham gia các trò chơi học tập - NLa (7.A1.MR1): Sử dụng AI tra cứu ví dụ về số hữu tỉ; đối chiếu kết quả với SGK.",
+        "periods": [
+          "1",
+          "2"
+        ],
+        "weeks": [
+          "1"
+        ]
+      },
+      {
+        "title": "Bài 8. Góc ở vị trí đặc biệt. Tia phân giác của một góc",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết hai góc kề bù, hai góc đối đỉnh. + Nhận biết tia phân giác của một góc + Vẽ tia phân giác của một góc bằng dụng cụ học tập.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "1",
+          "2"
+        ],
+        "weeks": []
+      },
+      {
+        "title": "Bài 2. Cộng, trừ, nhân, chia số hữu tỉ",
+        "subject": "Đại số",
+        "outcomes": "+ Thực hiện các phép tính cộng, trừ, nhân, chia trong Q. + Vận dụng các tính chất của phép toán và quy tắc dấu ngoặc để tính viết, tính nhẩm, tính nhanh một cách hợp lí. + Giải quyết một số bài toán dùng số hữu tỉ. |",
+        "digital_competency": "",
+        "ai_integration": "- 2.1TC1a. Tương tác qua trò chơi \"Đua xe toán học\" trên màn hình máy chiếu để thực hiện nhanh các phép tính cộng, trừ, nhân, chia số hữu tỉ, rèn luyện phản xạ giao tiếp số. - 5.2TC1a. Sử dụng máy tính Casio để giải quyết các phép tính phức tạp và kiểm tra lại kết quả. - 3.1TC1a. Tạo sơ đồ tư duy về quy tắc dấu ngoặc trên Canva. - NLa (7.A1.1) & NLb (7.B3.1): Giải thích lý do giữ quyền ra quyết định khi dùng AI giải toán; cam kết trung thực.",
+        "periods": [
+          "3",
+          "4"
+        ],
+        "weeks": [
+          "2"
+        ]
+      },
+      {
+        "title": "Bài 9. Hai đường thẳng song song và dấu hiệu nhận biết",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết các góc tạo bởi một đường thẳng cắt hai đường thẳng. + Mô tả dấu hiệu nhận biết hai đường thẳng song song thông qua cặp góc đồng vị, cặp góc so le trong. + Nhận biết cách vẽ hai đường thẳng song song.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "3",
+          "4"
+        ],
+        "weeks": [
+          "2"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Đại số",
+        "outcomes": "+ Củng cố các kiến thức về lũy thừa của một số hữu tỉ và các phép toán và thứ tự thực hiện phép tính trên tập hợp số hữu tỉ. + Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "5",
+          "6",
+          "12",
+          "13",
+          "25",
+          "26",
+          "45",
+          "46",
+          "51",
+          "52",
+          "62",
+          "63",
+          "69",
+          "70"
+        ],
+        "weeks": [
+          "3",
+          "6",
+          "7",
+          "13",
+          "20",
+          "21",
+          "23",
+          "24",
+          "28",
+          "29",
+          "31"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Hình học",
+        "outcomes": "+ Củng cố các kiến thức về các trường hợp bằng nhau của tam giác vuông, tam giác đặc biệt và đường trung trực của một đoạn thẳng + Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "5",
+          "6",
+          "10",
+          "18",
+          "21",
+          "26",
+          "27",
+          "36",
+          "37",
+          "42",
+          "43"
+        ],
+        "weeks": [
+          "3",
+          "5",
+          "9",
+          "11",
+          "14",
+          "15",
+          "21",
+          "24"
+        ]
+      },
+      {
+        "title": "Bài 3. Lũy thừa với số mũ tự nhiên của một số hữu tỉ",
+        "subject": "Đại số",
+        "outcomes": "+ Mô tả phép tính lũy thừa với số mũ tự nhiên của một số hữu tỉ. + Thực hiện tính tích, thương hai lũy thừa cùng cơ số, lũy thừa của lũy thừa.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "7",
+          "8",
+          "9"
+        ],
+        "weeks": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "title": "Bài 10. Tiên đề Euclid. Tính chất hai đường thẳng song song",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết tiên đề Euclid về đường thẳng song song. + Mô tả một số tính chất của hai đường thẳng song song. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "7",
+          "8"
+        ],
+        "weeks": [
+          "4"
+        ]
+      },
+      {
+        "title": "Bài 4. Thứ tự thực hiện các phép tính. Quy tắc chuyển vế",
+        "subject": "Đại số",
+        "outcomes": "+ Mô tả thứ tự thực hiện các phép tính, mô tả quy tắc chuyển vế + Giải quyết một số vấn đề thực tiễn gắn liền với các phép tính về số hữu tỉ.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "10",
+          "11"
+        ],
+        "weeks": [
+          "5",
+          "6"
+        ]
+      },
+      {
+        "title": "Bài 11. Định lí và chứng minh định lí",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết một định lí, giả thiết, kết luận của định lí + Làm quen với chứng minh định lí",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "9"
+        ],
+        "weeks": [
+          "5"
+        ]
+      },
+      {
+        "title": "Bài 12. Tổng các góc trong một tam giác",
+        "subject": "Hình học",
+        "outcomes": "+ Giải thích định lí về tổng các góc trong một tam giác bằng thực nghiệm cắt ghép hình và bằng suy luận. + Tính số đo của một góc dựa vào định lí tổng ba góc.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "12"
+        ],
+        "weeks": [
+          "6"
+        ]
+      },
+      {
+        "title": "Bài 13. Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết hai tam giác bằng nhau. + Giải thích hai tam giác bằng nhau theo trường hợp c.c.c. + Lập luận và chứng minh hình học trong những trường hợp đơn giản.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "13",
+          "14"
+        ],
+        "weeks": [
+          "7"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì I",
+        "subject": "Đại số",
+        "outcomes": "+ Củng cố các kiến thức về tập hợp số hữu tỉ và các phép toán trên tập hợp số hữu tỉ. + Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "15",
+          "16"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì I",
+        "subject": "Hình học",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "15",
+          "16"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "KIỂM TRA GIỮA HỌC KÌ I",
+        "subject": "Đại số",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "17"
+        ],
+        "weeks": [
+          "9"
+        ]
+      },
+      {
+        "title": "Bài 5. Làm quen với số thập phân vô hạn tuần hoàn",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết số thập phân hữu hạn và số thập phân vô hạn tuần hoàn. + Làm tròn số căn cứ vào độ chính xác cho trước.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "18",
+          "19"
+        ],
+        "weeks": [
+          "9",
+          "10"
+        ]
+      },
+      {
+        "title": "KIỂM TRA GIỮA HỌC KÌ I",
+        "subject": "Hình học",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "17"
+        ],
+        "weeks": [
+          "9"
+        ]
+      },
+      {
+        "title": "Bài 6. Số vô tỉ. Căn bậc hai số học",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết số vô tỉ + Nhận biết căn bậc hai số học của một số không âm + Tính giá trị (đúng hoặc gần đúng) căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "20",
+          "21"
+        ],
+        "weeks": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "title": "Bài 14. Trường hợp bằng nhau thứ hai và thứ ba của tam giác",
+        "subject": "Hình học",
+        "outcomes": "Giải thích hai tam giác bằng nhau theo các trường hợp c.g.c và g.c.g. + Lập luận và chứng minh hình học trong những trường hợp đơn giản.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "19"
+        ],
+        "weeks": [
+          "10"
+        ]
+      },
+      {
+        "title": "Bài 14.Trường hợp bằng nhau thứ hai và thứ ba của tam giác",
+        "subject": "Hình học",
+        "outcomes": "Giải thích hai tam giác bằng nhau theo các trường hợp c.g.c và g.c.g. + Lập luận và chứng minh hình học trong những trường hợp đơn giản.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "20"
+        ],
+        "weeks": [
+          "10"
+        ]
+      },
+      {
+        "title": "Bài 7. Tập hợp các số thực",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết số thực, số đối và giá trị tuyệt đối của số thực + Biểu diễn số thực trên trục số trong trường hợp thuận lợi + Nhận biết thứ tự trong tập hợp các số thực.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "22",
+          "23"
+        ],
+        "weeks": [
+          "11",
+          "12"
+        ]
+      },
+      {
+        "title": "Bài 15. Các trường hợp bằng nhau của tam giác vuông",
+        "subject": "Hình học",
+        "outcomes": "+ Giải thích các trường hợp bằng nhau của hai tam giác vuông |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "22",
+          "23"
+        ],
+        "weeks": [
+          "11",
+          "12"
+        ]
+      },
+      {
+        "title": "Bài 7: Tập hợp các số thực",
+        "subject": "Đại số",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "24"
+        ],
+        "weeks": [
+          "12"
+        ]
+      },
+      {
+        "title": "Bài 16. Tam giác cân. Đường trung trực của một đoạn thẳng",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết tam giác cân, giải thích tính chất của tam giác cân. + Nhận biết khái niệm đường trung trực của một đoạn thẳng và các tính chất cơ bản của đường trung trực. + Vẽ đường trung trực của một đoạn thẳng bằng dụng cụ học tập.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "24",
+          "25"
+        ],
+        "weeks": [
+          "12",
+          "13"
+        ]
+      },
+      {
+        "title": "Bài 17. Thu thập và phân loại dữ liệu",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Thu thập dữ liệu bằng phỏng vấn, bằng hỏi. + Phân loại dữ liệu + Nhận biết tính đại diện của dữ liệu. |",
+        "digital_competency": "- 2.1TC1a. Tương tác qua bảng khảo sát trực tiếp trên máy chiếu để HS thực hành phân loại dữ liệu định tính và định lượng ngay tại lớp. - 1.1TC2b. Tổ chức quy trình thu thập dữ liệu thông qua biểu mẫu trực tuyến Google Forms. - 4.2TC1c. Giải thích cách ẩn danh thông tin người trả lời để bảo vệ quyền riêng tư. - NLc (7.C4.1 & 7.C4.MR1): Trình bày vấn đề đạo đức dữ liệu; sử dụng dữ liệu \"sạch\", \"công bằng\" và bảo vệ quyền riêng tư.",
+        "ai_integration": "",
+        "periods": [
+          "28",
+          "29"
+        ],
+        "weeks": [
+          "14"
+        ]
+      },
+      {
+        "title": "Bài 18. Biểu đồ hình quạt tròn",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Đọc và mô tả dữ liệu từ biểu đồ hình quạt tròn + Biểu diễn dữ liệu vào biểu đồ hình quạt tròn (cho sẵn) + Nhận ra vấn đề hoặc quy luật đơn giản từ việc phân tích biểu đồ hình quạt tròn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "30",
+          "31",
+          "32"
+        ],
+        "weeks": [
+          "14",
+          "15"
+        ]
+      },
+      {
+        "title": "Bài 19. Biểu đồ đoạn thẳng",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Đọc và mô tả dữ liệu từ biểu đồ đoạn thẳng. + Vẽ biểu đồ đoạn thẳng. + Nhận ra vấn đề hoặc quy luật đơn giản từ việc phân tích biểu đồ đoạn thẳng.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "33",
+          "34",
+          "35"
+        ],
+        "weeks": [
+          "15",
+          "16"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Củng cố các kiến thức về thu thập và phân loại dữ liệu, các biểu diễn dữ liệu bằng biểu đồ hình quạt, biểu đồ đoạn thẳng. + Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "36",
+          "76"
+        ],
+        "weeks": [
+          "16",
+          "33"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì I",
+        "subject": "Hình học",
+        "outcomes": "+ Củng cố các kiến thức về các trường hợp bằng nhau của tam giác vuông, tam giác đặc biệt và đường trung trực của một đoạn thẳng + Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "28"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì I (phần đại số)",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "37"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì I (phần Thống kê và xác suất)",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "38"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "KIỂM TRA CUỐI HỌC KÌ I",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "39"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "KIỂM TRA CUỐI HỌC KÌ I",
+        "subject": "Hình học",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "29"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "Hoạt động thực hành và trải nghiệm | Dân số và cơ cấu dân số Việt Nam",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "41"
+        ],
+        "weeks": [
+          "18"
+        ]
+      },
+      {
+        "title": "Hoạt động thực hành và trải nghiệm | Vẽ hình đơn giản với phần mềm Geogebra",
+        "subject": "Hình học",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "31"
+        ],
+        "weeks": [
+          "18"
+        ]
+      },
+      {
+        "title": "Bài 20. Tỉ lệ thức",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết tỉ lệ thức và các tính chất của tỉ lệ thức + Vận dụng tính chất của tỉ lệ thức trong giải toán.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "42",
+          "43"
+        ],
+        "weeks": [
+          "19"
+        ]
+      },
+      {
+        "title": "Bài 31. Quan hệ giữa góc và cạnh đối diện trong một tam giác",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết hai định lí về cạnh và góc đối diện trong một tam giác. + Vận dụng vào tam giác vuông để nhận biết được cạnh lớn nhất trong tam giác vuông.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "32",
+          "33"
+        ],
+        "weeks": [
+          "19"
+        ]
+      },
+      {
+        "title": "Bài 21. Tính chất dãy tỉ số bằng nhau",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết dãy tỉ số bằng nhau + Vận dụng tính chất của dãy tỉ số bằng nhau trong giải toán.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "44"
+        ],
+        "weeks": [
+          "20"
+        ]
+      },
+      {
+        "title": "Bài 32. Quan hệ giữa đường vuông góc và đường xiên",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết khái niệm đường vuông góc và đường xiên, khoảng cách từ một điểm đến đường thẳng + Biết quan hệ giữa đường vuông góc và đường xiên.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "34"
+        ],
+        "weeks": [
+          "20"
+        ]
+      },
+      {
+        "title": "Bài 33. Quan hệ giữa ba cạnh của một tam giác",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết liên hệ về độ dài của ba cạnh trong một tam giác.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "35"
+        ],
+        "weeks": [
+          "20"
+        ]
+      },
+      {
+        "title": "Bài 22. Đại lượng tỉ lệ thuận",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết hai đại lượng tỉ lệ thuận. + Giải một số bài toán đơn giản về đại lượng tỉ lệ thuận.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "47",
+          "48"
+        ],
+        "weeks": [
+          "21",
+          "22"
+        ]
+      },
+      {
+        "title": "Bài 23. Đại lượng tỉ lệ nghịch",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết hai đại lượng tỉ lệ nghịch + Giải một số bài toán đơn giản về đại lượng tỉ lệ nghịch.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "49",
+          "50"
+        ],
+        "weeks": [
+          "22",
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 34. Sự đồng quy của ba đường trung tuyến, ba đường phân giác của tam giác",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết đường trung tuyến, đường phân giác của tam giác + Nhận biết sự đồng quy của ba đường trung tuyến, ba đường phân giác của tam giác.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "38",
+          "39"
+        ],
+        "weeks": [
+          "22"
+        ]
+      },
+      {
+        "title": "Bài 35. Sự đồng quy của ba đường trung trực, ba đường cao của tam giác",
+        "subject": "Hình học",
+        "outcomes": "+ Nhận biết đường trung trực, đường cao của tam giác + Nhận biết sự đồng quy của ba đường trung trực, ba đường cao của tam giác. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "40",
+          "41"
+        ],
+        "weeks": [
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 24. Biểu thức đại số",
+        "subject": "Đại số",
+        "outcomes": "+ Nhận biết biểu thức số, biểu thức đại số + TÍnh giá trị của biểu thức đại số.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "54"
+        ],
+        "weeks": [
+          "25"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì II",
+        "subject": "Đại số",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "55"
+        ],
+        "weeks": [
+          "25"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kì II",
+        "subject": "Hình học",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "45"
+        ],
+        "weeks": [
+          "25"
+        ]
+      },
+      {
+        "title": "KIỂM TRA GIỮA HỌC KÌ II",
+        "subject": "Đại số",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "56"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "Bài 25. Đa thức một biến",
+        "subject": "Tổng hợp",
+        "outcomes": "+ Nhận biết đơn thức (một biến) và bậc của đơn thức. + Nhận biết đa thức (một biến) và các hạng tử của nó. + Thu gọn và sắp xếp đa thức. + Nhận biết bậc, hệ số cao nhất, hệ số tự do của một đa thức. + Tính giá trị của một đa thức khi biết giá trị của biến + Nhận biết nghiệm của một đa thức.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "57"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "KIỂM TRA GIỮA HỌC KÌ II",
+        "subject": "Hình học",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "46"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "Bài 36. Hình hộp chữ nhật và hình lập phương. |",
+        "subject": "Hình học",
+        "outcomes": "+ Mô tả một số yếu tố cơ bản (đỉnh, cạnh, góc, đường chéo) của hình hộp chữ nhật, hình lập phương + Giải quyết một số vấn đề thực tiễn gắn liền với việc tính diện tích xung quanh, thể tích của hình hộp chữ nhật, hình lập phương",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "47",
+          "48",
+          "49"
+        ],
+        "weeks": [
+          "26",
+          "27"
+        ]
+      },
+      {
+        "title": "Bài 25. Đa thức một biến",
+        "subject": "Đại số",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "58",
+          "59"
+        ],
+        "weeks": [
+          "27"
+        ]
+      },
+      {
+        "title": "Bài 26. Phép cộng và phép trừ đa thức một biến",
+        "subject": "Đại số",
+        "outcomes": "+ Thực hiện các phép tính cộng, trừ hai đa thức. + Nhận biết các tính chất của phép cộng đa thức. + Vận dụng các tính chất của phép cộng đa thức trong tính toán.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "60",
+          "61"
+        ],
+        "weeks": [
+          "28"
+        ]
+      },
+      {
+        "title": "Luyện tập",
+        "subject": "Hình học",
+        "outcomes": "+ Củng cố các kiến thức về hình hộp chữ nhật và hình lập phương. + Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "50",
+          "54"
+        ],
+        "weeks": [
+          "28",
+          "32"
+        ]
+      },
+      {
+        "title": "Bài 27. Phép nhân đa thức một biến",
+        "subject": "Đại số",
+        "outcomes": "+ Thực hiện các phép tính nhân hai đa thức cùng biến + Nhận biết và vận dụng các tính chất của các phép tính về đa thức trong tính toán.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "64",
+          "65"
+        ],
+        "weeks": [
+          "29"
+        ]
+      },
+      {
+        "title": "Bài 37. Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác",
+        "subject": "Hình học",
+        "outcomes": "+ Mô tả và tạo lập hình lăng trụ đứng tam giác, lăng trụ đứng tứ giác. + Tính diện tích xung quanh, thể tích của hình lăng trụ đứng tam giác, lăng trụ đứng tứ giác. + Giải quyết một số vấn đề thực tiễn gắn liền với việc tính diện tích xung quanh, thể tích của hình lăng trụ đứng tam giác, lăng trụ đứng tứ giác.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "51",
+          "52",
+          "53"
+        ],
+        "weeks": [
+          "29",
+          "30",
+          "31"
+        ]
+      },
+      {
+        "title": "Bài 28. Phép chia đa thức một biến",
+        "subject": "Đại số",
+        "outcomes": "+ Thực hiện các phép tính chia hai đa thức một biến + Nhận biết và vận dụng các tính chất của các phép tính về đa thức trong tính toán.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "66",
+          "67",
+          "68"
+        ],
+        "weeks": [
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 29. Làm quen với biến cố",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Làm quen với khái niệm biến cố ngẫu nhiên, biến cố chắc chắn, biến cố không thể trong một số ví dụ đơn giản.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "72",
+          "73"
+        ],
+        "weeks": [
+          "32"
+        ]
+      },
+      {
+        "title": "Bài 30. Làm quen với xác suất của biến cố",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "+ Làm quen với xác suất của biến cố ngẫu nhiên trong một số ví dụ đơn giản. |",
+        "digital_competency": "",
+        "ai_integration": "- 2.1TC1a. Tương tác qua trò chơi \"Dự đoán xác suất\" trên máy chiếu để thực hành tính xác suất cho các biến cố đồng khả năng đơn giản. - 3.1TC1a. Quay video thí nghiệm xác suất thực tế và so sánh với kết quả mô phỏng số. - NLc (7.C4.MR1): Phân tích tầm quan trọng của dữ liệu \"sạch\" để AI mô phỏng chính xác xác suất. - NLa (7.A1.MR1): So sánh kết quả tính xác suất của AI với thực nghiệm gieo xúc xắc thực tế.",
+        "periods": [
+          "74"
+        ],
+        "weeks": [
+          "32"
+        ]
+      },
+      {
+        "title": "Bài 30. Làm quen với xác suất của biến cố. |",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "75"
+        ],
+        "weeks": [
+          "33"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì II",
+        "subject": "Hình học",
+        "outcomes": "+ Củng cố các kiến thức về hình lăng trụ đứng tam giác, tứ giác. + Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "55"
+        ],
+        "weeks": [
+          "33"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì II.(phần đại số)",
+        "subject": "Đại số",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "78"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kì II. (phần thống kê và xác suất)",
+        "subject": "Đại số",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các bài tập và các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "79"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "KIỂM TRA CUỐI HỌC KÌ II",
+        "subject": "Đại số",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "80"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "KIỂM TRA CUỐI HỌC KÌ II",
+        "subject": "Hình học",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "56"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "thực hành và trải nghiệm | Đại lượng tỉ lệ trong cuộc sống",
+        "subject": "Đại số",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "81"
+        ],
+        "weeks": [
+          "35"
+        ]
+      },
+      {
+        "title": "thực hành và trải nghiệm | Vòng quay may mắn",
+        "subject": "Đại số",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "82"
+        ],
+        "weeks": [
+          "35"
+        ]
+      },
+      {
+        "title": "thực hành và trải nghiệm | Hộp quà và chân đế lịch để bàn của em",
+        "subject": "Hình học",
+        "outcomes": "+ Rèn luyện cho Hs các kĩ năng vận dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "58"
+        ],
+        "weeks": [
+          "35"
+        ]
+      }
+    ]
+  },
+  "8": {
+    "source": "PPCT TOÁN 8 -TÍCH HỢP NLS và AI (2026-2027).docx",
+    "lesson_count": 61,
+    "lessons": [
+      {
+        "title": "Bài 1. Đơn thức",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết đơn thức, đơn thức thu gọn, hệ số, phần biến và bậc của đơn thức - Thu gọn đơn thức. - Nhận biết đơn thức đồng dạng. - Cộng và trừ hai đơn thức đồng dạng",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "1",
+          "2"
+        ],
+        "weeks": [
+          "1"
+        ]
+      },
+      {
+        "title": "Bài 10. Tứ giác",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả khái niệm tứ giác, tứ giác lồi. - Giải thích định lí về tổng các góc trong một tứ giác lồi |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "1"
+        ],
+        "weeks": [
+          "1"
+        ]
+      },
+      {
+        "title": "Bài 11. Hình thang cân",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả khái niệm hình thang, hình thang cân và các yếu tố của chúng. - Giải thích các tính chất về góc kề một đáy, cạnh bên và đường chéo của hình thang cân. - Nhận biết dấu hiệu để một hình thang là hình thang cân.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "2",
+          "3"
+        ],
+        "weeks": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "title": "Bài 2. Đa thức",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết các khái niệm: đa thức, hạng tử của đa thức, đa thức thu gọn và bậc của đa thức. - Thu gọn đa thức. - Tính giá trị của đa thức khi biết giá trị của các biến",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "3",
+          "4"
+        ],
+        "weeks": [
+          "2"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Hình học",
+        "outcomes": "- Luyện tập củng cố các kiến thức đã học từ bài 15 đến bài 17. - Áp dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "4",
+          "8",
+          "24",
+          "25",
+          "35",
+          "36",
+          "42",
+          "50"
+        ],
+        "weeks": [
+          "2",
+          "4",
+          "12",
+          "13",
+          "21",
+          "22",
+          "25",
+          "31"
+        ]
+      },
+      {
+        "title": "Bài 3. Phép cộng và phép trừ đa thức",
+        "subject": "Đại số",
+        "outcomes": "- Nắm được cách cộng, trừ hai đa thức. - Thực hiện các phép tính cộng, trừ đa thức.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "5"
+        ],
+        "weeks": [
+          "3"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Đại số",
+        "outcomes": "- Mô tả các hằng đẳng thức: tổng, hiệu hai lập phương. - Vận dụng hai hằng đẳng thức này để rút gọn biểu thức hay viết biểu thức dưới dạng tích.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "6",
+          "7",
+          "11",
+          "12",
+          "24",
+          "25",
+          "48",
+          "53",
+          "54",
+          "62",
+          "63",
+          "70",
+          "71"
+        ],
+        "weeks": [
+          "3",
+          "4",
+          "6",
+          "12",
+          "13",
+          "21",
+          "23",
+          "24",
+          "27",
+          "28",
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 12. Hình bình hành",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả khái niệm hình bình hành. - Giải thích các tính chất của hình bình hành. - Nhận biết dấu hiệu để một tứ giác là hình bình hành",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "5",
+          "6",
+          "7"
+        ],
+        "weeks": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "title": "Bài 4. Phép nhân đa thức",
+        "subject": "Đại số",
+        "outcomes": "- Thực hiện phép tính nhân đơn thức với đa thức và nhân đa thức với đa thức. - Biến đổi, thu gọn biểu thức đại số có sử dụng phép nhân đa thức",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "8",
+          "9"
+        ],
+        "weeks": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "title": "Bài 5. Phép chia đa thức cho đơn thức",
+        "subject": "Đại số",
+        "outcomes": "- Nắm được cách chia đơn thức cho đơn thức (trường hợp chia hết), chia đa thức cho đơn thức (trường hợp chia hết) - Thực hiện được các phép tính trên đa thức. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "10"
+        ],
+        "weeks": [
+          "5"
+        ]
+      },
+      {
+        "title": "Bài 13. Hình chữ nhật",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả khái niệm hình chữ nhật. - Giải thích tính chất hai đường chéo của hình chữ nhật. - Nhận biết dấu hiệu để một hình bình hành là hình chữ nhật",
+        "digital_competency": "",
+        "ai_integration": "1.TC2b: Sử dụng Google/YouTube để tìm hiểu các vật thể có dạng hình chữ nhật trong thực tế (bảng, màn hình, cửa…). 1.3.CB2a: Sử dụng GeoGebra để vẽ và thao tác với hình chữ nhật. 5.3.TC2a: Sử dụng GeoGebra để đo góc, cạnh và kiểm tra tính chất hình chữ nhật. 8.A3.3. HS sử dụng AI để gợi ý cách giải thích tính chất/dấu hiệu nhận biết hoặc kiểm tra lời giải bài toán hình chữ nhật, sau đó tự dùng kiến thức hình học để xác nhận.",
+        "periods": [
+          "9",
+          "10"
+        ],
+        "weeks": [
+          "5"
+        ]
+      },
+      {
+        "title": "Bài 14. Hình thoi và hình vuông",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả khái niệm hình thoi và hình vuông. - Giải thích các tính chất của hình thoi và hình vuông. - Nhận biết dấu hiệu để một hình là hình thoi, hình vuông",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "11",
+          "12"
+        ],
+        "weeks": [
+          "6"
+        ]
+      },
+      {
+        "title": "HĐTN: Thực hiện tính toán trên đa thức với phần mềm Geogebra",
+        "subject": "Đại số",
+        "outcomes": "- Sử dụng phần mềm GeoGebra để thực hiện tính toán trên đa thức - Vận dụng được các công nghệ số phù hợp đó là: Sử dụng phần mềm GeoGebra để thực hiện tính toán trên đa thức",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "15"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kỳ I",
+        "subject": "Đại số",
+        "outcomes": "- Ôn tập củng cố các kiến thức đã học trong HK 1. - Áp dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "16"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "HĐTN: Vẽ hình đơn giản với PM Geogebra",
+        "subject": "Hình học",
+        "outcomes": "Sử dụng phần mềm GeoGebra để vè hình chữ nhật, hình bình hành, hình thang. Dùng GeoGebra vẽ hình và đo đạc",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "15"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kỳ I",
+        "subject": "Hình học",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "16"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "Kiểm tra giữa học kỳ I | (Đ/S+HH)",
+        "subject": "Tổng hợp",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "17"
+        ],
+        "weeks": [
+          "9"
+        ]
+      },
+      {
+        "title": "Bài 6. Hiệu hai bình phương. Bình phương của một tổng hay một hiệu",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết hằng đẳng thức. - Mô tả hằng đẳng thức hiệu hai bình phương, bình phương của một tổng, bình phương của một hiệu. - Vận dụng ba hằng đẳng thức này để tính nhanh, rút gọn biểu thức",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "18",
+          "19"
+        ],
+        "weeks": [
+          "9",
+          "10"
+        ]
+      },
+      {
+        "title": "Bài 15. Định lí Thalès trong tam giác",
+        "subject": "Hình học",
+        "outcomes": "- Tính độ dài đoạn thẳng bằng cách sử dụng định lí Thalès. - Giải quyết một số vấn đề thực tiễn gắn với việc vận dụng định lí Thalès |",
+        "digital_competency": "|",
+        "ai_integration": "",
+        "periods": [
+          "18",
+          "19"
+        ],
+        "weeks": [
+          "9",
+          "10"
+        ]
+      },
+      {
+        "title": "Bài 7. Lập phương của một tổng. Lập phương của một hiệu",
+        "subject": "Đại số",
+        "outcomes": "- Mô tả các hằng đẳng thức: lập phương của một tổng và lập phương của một hiệu. - Vận dụng hai hằng đẳng thức này để khai triển, rút gọn biểu thức |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "20",
+          "21"
+        ],
+        "weeks": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "title": "Bài 16. Đường trung bình của tam giác",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả định nghĩa đường trung bình của tam giác. - Giải thích tính chất đường trung bình của tam giác",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "20",
+          "21"
+        ],
+        "weeks": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "title": "Bài 8. Tổng và hiệu hai lập phương",
+        "subject": "Đại số",
+        "outcomes": "- Mô tả các hằng đẳng thức: tổng, hiệu hai lập phương. - Vận dụng hai hằng đẳng thức này để rút gọn biểu thức hay viết biểu thức dưới dạng tích. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "22",
+          "23"
+        ],
+        "weeks": [
+          "11",
+          "12"
+        ]
+      },
+      {
+        "title": "Bài 17. Tính chất đường phân giác của tam giác",
+        "subject": "Hình học",
+        "outcomes": "- Giải thích tính chất đường phân giác trong của tam giác. - Sử dụng tính chất đường phân giác trong của tam giác để tính độ dài đoạn thẳng và tỉ số của hai đoạn thẳng",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "22",
+          "23"
+        ],
+        "weeks": [
+          "11",
+          "12"
+        ]
+      },
+      {
+        "title": "Bài 9. Phân tích đa thức thành nhân tử",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết phân tích đa thức thành nhân tử. - Mô tả ba cách phân tích đa thức thành nhân tử: Đặt nhân tử chung; Nhóm các hạng tử; Sử dụng hằng đẳng thức - Vận dụng các cách này để khai triển, giải toán tìm x, rút gọn biểu thức",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "26",
+          "27",
+          "28"
+        ],
+        "weeks": [
+          "13",
+          "14"
+        ]
+      },
+      {
+        "title": "Bài 18. Thu thập và phân loại dữ liệu",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "- Thực hiện và lí giải việc thu thập dữ liệu. - Phân loại số liệu rời rạc, số liệu liên tục |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "29"
+        ],
+        "weeks": [
+          "14"
+        ]
+      },
+      {
+        "title": "Bài 19. Biểu diễn dữ liệu bằng bảng, biểu đồ |",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "- Chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác. - Lựa chọn biểu đồ phù hợp với dữ liệu cho trước",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "30",
+          "31"
+        ],
+        "weeks": [
+          "14",
+          "15"
+        ]
+      },
+      {
+        "title": "Bài 20. Phân tích số liệu thống kê dựa vào biểu đồ",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "- Phát hiện và giải quyết được vấn đề, quy luật đơn giản dựa trên phân tích số liệu. - Nhận ra tính hợp lí của dữ liệu được biểu diễn. - Nhận biết mối liên hệ giữa thống kê với những kiến thức trong các môn học khác trong Chương trình lớp 8. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "32",
+          "33"
+        ],
+        "weeks": [
+          "15"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "- Luyện tập củng cố các kiến thức đã học từ bài 18 đến bài 20 - Áp dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "34",
+          "79"
+        ],
+        "weeks": [
+          "16",
+          "33"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kỳ I |",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Củng cố các kiến thức trọng tâm - Áp dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "35"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kỳ I",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "36"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối học kỳ I",
+        "subject": "Hình học",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "28"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "Kiểm tra cuối học kỳ I |",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "37",
+          "38"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "HĐTN: Công thức lãi kép",
+        "subject": "Hoạt động trải nghiệm",
+        "outcomes": "Nắm được cách tính công thức lãi kép - Thực hiện phân tích, so sánh và đánh giá được các nguồn dữ liệu, thông tin và nội dung số tính lãi kép bằng Excel",
+        "digital_competency": "",
+        "ai_integration": "1.1.CB2b: Sử dụng Google để tìm hiểu về lãi suất ngân hàng, gửi tiết kiệm và các ví dụ thực tế về lãi kép. 1.3.TC2a: Sử dụng Google Sheets để lập bảng tính số tiền theo thời gian dựa trên công thức lãi kép. 5.3.NC2a: Sử dụng Google Sheets để thiết lập công thức và kiểm tra kết quả qua nhiều năm. 8.A1.2. HS sử dụng ChatGPT để giải thích ý nghĩa của lãi kép, hỗ trợ kiểm tra kết quả tính toán; đồng thời tự thực hiện phép tính, đối chiếu với kết quả AI và nhận biết khả năng AI có thể đưa ra thông tin hoặc kết quả chưa chính xác.",
+        "periods": [
+          "40"
+        ],
+        "weeks": [
+          "18"
+        ]
+      },
+      {
+        "title": "HĐTN:Phân tích đặc điểm khí hậu Việt Nam",
+        "subject": "Hoạt động trải nghiệm",
+        "outcomes": "Biết cách phân tích đặc điểm khí hậu Việt Nam Phân tích dữ liệu khí hậu từ Internet lập bảng và biểu đồ",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "41"
+        ],
+        "weeks": [
+          "18"
+        ]
+      },
+      {
+        "title": "Bài 21. Phân thức đại số",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết phân thức đại số, tử thức và mẫu thức của một phân thức. - Viết điều kiện xác định của phân thức và tính giá trị của phân thức tại giá trị của biến thoả mãn điều kiện xác định. - Nhận biết hai phân thức bằng nhau",
+        "digital_competency": "|",
+        "ai_integration": "",
+        "periods": [
+          "44",
+          "45"
+        ],
+        "weeks": [
+          "19"
+        ]
+      },
+      {
+        "title": "Bài 33. Hai tam giác đồng dạng",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết hai tam giác đồng dạng và giải thích các tính chất của chúng. - Giải thích định lí về trường hợp đồng dạng đặc biệt của hai tam giác. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "30",
+          "31"
+        ],
+        "weeks": [
+          "19"
+        ]
+      },
+      {
+        "title": "Bài 22. Tính chất cơ bản của phân thức đại số",
+        "subject": "Đại số",
+        "outcomes": "- Mô tả tính chất cơ bản của phân thức đại số. - Rút gọn phân thức đại số. - Biết quy đồng mẫu thức nhiều phân thức trong trường hợp thuận lợi |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "46",
+          "47"
+        ],
+        "weeks": [
+          "20"
+        ]
+      },
+      {
+        "title": "Bài 34. Ba trường hợp đồng dạng của hai tam giác",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết và giải thích hai tam giác đồng dạng dựa trên ba trường hợp đồng dạng của hai tam giác. - Áp dụng các trường hợp đồng dạng của hai tam giác vào các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "32",
+          "33",
+          "34"
+        ],
+        "weeks": [
+          "20",
+          "21"
+        ]
+      },
+      {
+        "title": "Bài 23. Phép cộng và phép trừ phân thức đại số",
+        "subject": "Đại số",
+        "outcomes": "- Thực hiện phép cộng và phép trừ phân thức đại số. - Vận dụng các tính chất giao hoán, kết hợp của phép cộng phân thức và quy tắc dấu ngoặc với phân thức trong tính toán",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "49",
+          "50"
+        ],
+        "weeks": [
+          "21",
+          "22"
+        ]
+      },
+      {
+        "title": "Bài 24. Phép nhân và phép chia phân thức đại số",
+        "subject": "Đại số",
+        "outcomes": "",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "51",
+          "52"
+        ],
+        "weeks": [
+          "22",
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 35. Định lí Pythagore và ứng dụng",
+        "subject": "Hình học",
+        "outcomes": "- Giải thích định lí Pythagore. - Tính độ dài cạnh trong tam giác vuông bằng cách sử dụng định lí Pythagore. - Giải quyết một số vấn đề thực tiễn gắn với việc vận dụng định lí Pythagore |",
+        "digital_competency": "",
+        "ai_integration": "1.3.CB2a: Sử dụng GeoGebra để vẽ tam giác vuông và kiểm tra mối quan hệ giữa ba cạnh. 6.1.NC2a: Phân tích bài toán để xác định khi nào áp dụng định lí Pythagore và lựa chọn cách giải phù hợp. 2.1.TC2a: Sử dụng Quizizz/Padlet để luyện tập và trao đổi các bài toán áp dụng định lí. 8.C1.1: Giáo viên chiếu một đoạn video trực quan về cách xe tự lái hoặc robot hút bụi định vị và tránh chướng ngại vật. Mô tả được cách AI thực hiện chức năng \"nhìn\" (Thị giác máy tính); Giải thích một cách đơn giản rằng để \"nhìn\" và di chuyển an toàn, AI phải liên tục tính toán khoảng cách từ xe đến các vật thể xung quanh bằng các công thức hình học, trong đó có Định lý Pythagore.",
+        "periods": [
+          "37",
+          "38"
+        ],
+        "weeks": [
+          "22",
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 36. Các trường hợp đồng dạng của hai tam giác vuông",
+        "subject": "Hình học",
+        "outcomes": "- Giải thích các trường hợp đồng dạng của tam giác vuông. - Giải quyết một số vấn đề thực tiễn gắn với việc vận dụng các tam giác vuông đồng dạng. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "39",
+          "40"
+        ],
+        "weeks": [
+          "23",
+          "24"
+        ]
+      },
+      {
+        "title": "Bài 37. Hình đồng dạng",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết hai hình đồng dạng. - Nhận biết hai hình đồng dạng phối cảnh. - Nhận biết được vẻ đẹp trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo, ... biểu hiện qua hình đồng dạng.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "41"
+        ],
+        "weeks": [
+          "24"
+        ]
+      },
+      {
+        "title": "Bài 25. Phương trình bậc nhất một ẩn",
+        "subject": "Đại số",
+        "outcomes": "- Hiểu khái niệm phương trình bậc nhất một ẩn và cách giải. - Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc nhất |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "56",
+          "57"
+        ],
+        "weeks": [
+          "25"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kỳ II",
+        "subject": "Tổng hợp",
+        "outcomes": "- Ôn tập củng cố các kiến thức đã học trong giữa HK II . - Áp dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "58",
+          "44"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "Kiểm tra giữa học kỳ II",
+        "subject": "Tổng hợp",
+        "outcomes": "Kiểm tra mức độ tiếp nhận kiến thức của HS giữa HKII",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "59",
+          "45"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "Bài 26. Giải bài toán bằng cách lập phương trình",
+        "subject": "Đại số",
+        "outcomes": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc nhất |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "60",
+          "61"
+        ],
+        "weeks": [
+          "27"
+        ]
+      },
+      {
+        "title": "Bài 38. Hình chóp tam giác đều",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả đỉnh, cạnh bên, mặt bên, mặt đáy của hình chóp tam giác đều. - Tạo lập hình chóp tam giác đều. - Tính diện tích xung quanh và thể tích của hình chóp tam giác đều. - Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình chóp tam giác đều",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "46",
+          "47"
+        ],
+        "weeks": [
+          "27",
+          "28"
+        ]
+      },
+      {
+        "title": "Bài 27. Khái niệm hàm số và đồ thị của hàm số",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết những mô hình thực tế dẫn đến khái niệm hàm số. - Tính giá trị của hàm số khi hàm số đó xác định bởi công thức. - Xác định toạ độ của một điểm trên mặt phẳng toạ độ; xác định một điểm trên mặt phẳng toạ độ khi biết toạ độ của nó. - Nhận biết đồ thị hàm",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "64",
+          "65"
+        ],
+        "weeks": [
+          "28"
+        ]
+      },
+      {
+        "title": "Bài 28. Hàm số bậc nhất và đồ thị của hàm số bậc nhất",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết những mô hình thực tế dẫn đến khái niệm hàm số. - Tính giá trị của hàm số khi hàm số đó xác định bởi công thức. - Xác định toạ độ của một điểm trên mặt phẳng toạ độ; xác định một điểm trên mặt phẳng toạ độ khi biết toạ độ của nó. - Nhận biết đồ thị hàm số",
+        "digital_competency": "",
+        "ai_integration": "1.3.CB2a: Sử dụng GeoGebra để nhập hàm số dạng , tạo bảng giá trị và quan sát sự thay đổi của y theo x 5.3.TC2a: Sử dụng GeoGebra để vẽ đồ thị hàm số bậc nhất và kiểm tra vị trí các điểm trên đồ thị. 6.1.NC2a: Phân tích đồ thị để rút ra nhận xét về tính đồng biến, nghịch biến của hàm số. 8.C1.1. Giáo viên có thể lồng ghép minh họa rằng AI sử dụng các mô hình toán học (như hàm số) để học từ dữ liệu và đưa ra dự đoán.",
+        "periods": [
+          "66",
+          "67"
+        ],
+        "weeks": [
+          "29"
+        ]
+      },
+      {
+        "title": "Bài 29. Hệ số góc của đường thẳng",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết khái niệm hệ số góc của đường thẳng y = ax + b (a  0). - Sử dụng hệ số góc của đường thẳng để nhận biết và giải thích sự cắt nhau hoặc song song của hai đường thẳng cho trước.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "68",
+          "69"
+        ],
+        "weeks": [
+          "29",
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 39. Hình chóp tứ giác đều",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả đỉnh, mặt đáy, mặt bên, cạnh bên của hình chóp tứ giác đều. - Tạo lập hình chóp tứ giác đều. - Tính diện tích xung quanh và thể tích của hình chóp tứ giác đều. - Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình chóp tứ giác đều.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "48",
+          "49"
+        ],
+        "weeks": [
+          "29",
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 30. Kết quả có thể và kết quả thuận lợi",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "- Xác định các kết quả có thể của hành động, thực nghiệm. - Xác định các kết quả thuận lợi cho một biến cố liên quan tới hành động, thực nghiệm",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "73"
+        ],
+        "weeks": [
+          "31"
+        ]
+      },
+      {
+        "title": "Bài 31. Cách tính xác suất của biến cố bằng tỉ số",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "Tính xác suất bằng tỉ số giữa số kết quả thuận lợi cho biến cố và số kết quả có thể trong trường hợp các kết quả có thể là đồng khả năng.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "74",
+          "75"
+        ],
+        "weeks": [
+          "31",
+          "32"
+        ]
+      },
+      {
+        "title": "Bài 32. Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng",
+        "subject": "Thống kê và xác suất",
+        "outcomes": "- Tính xác suất thực nghiệm trong một số ví dụ có tình huống thực tế. - Ước lượng xác suất của một biến cố bằng xác suất thực nghiệm. - Ứng dụng trong một số bài toán đơn giản",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "76",
+          "77",
+          "78"
+        ],
+        "weeks": [
+          "32",
+          "33"
+        ]
+      },
+      {
+        "title": "kiểm tra cuối học kỳ II",
+        "subject": "Hình học",
+        "outcomes": "- Ôn tập củng cố các kiến thức đã học trong HK II. - Áp dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "52",
+          "81",
+          "53"
+        ],
+        "weeks": [
+          "33",
+          "34"
+        ]
+      },
+      {
+        "title": "Kiểm tra cuối học kỳ II",
+        "subject": "Hình học",
+        "outcomes": "Kiểm tra mức độ tiếp nhận kiến thức của HS HKII",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "54",
+          "82"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "HĐTN: Một vài ứng dụng của hàm số bậc nhất trong tài chính",
+        "subject": "Hoạt động trải nghiệm",
+        "outcomes": "- Tìm hiểu một vài mô hình đơn giản trong tài chính liên quan đến hàm số bậc nhất. Mô phỏng ứng dụng hàm số bậc nhất trong tài chính",
+        "digital_competency": "",
+        "ai_integration": "1.3.CB2a: Sử dụng Excel/Google Sheets để lập bảng giá trị biểu diễn mối quan hệ giữa chi phí và số lượng sản phẩm. 3.1.TC2a: Sử dụng PowerPoint để trình bày bài toán tài chính bằng biểu đồ và đồ thị. 3.1.NC2a: Sử dụng Canva để thiết kế sơ đồ mối quan hệ giữa chi phí – doanh thu – lợi nhuận. 8.D1.1. Giáo viên đặt vấn đề thực tế về tài chính (ví dụ: tính toán chi phí tự động, dự báo ngân sách cá nhân/gia đình theo mô hình hàm số) và giới thiệu cách ứng dụng AI/trợ lý ảo tài chính có thể giúp con người tự động hóa việc tính toán, theo dõi và đưa ra gợi ý quản lý tài chính thông minh dựa trên các thuật toán toán học (hàm số bậc nhất).",
+        "periods": [
+          "83"
+        ],
+        "weeks": [
+          "35"
+        ]
+      },
+      {
+        "title": "HĐTN: | Ứng dụng định lí Thalès, định lí Pythagore và tam giác đồng dạng để đo chiều cao, khoảng cách",
+        "subject": "Hoạt động trải nghiệm",
+        "outcomes": "- HS biết ứng dụng định lí Thalès, định lí Pythagore và tam giác đồng dạng để đo chiều cao, khoảng cách. Sử dụng phần mền để mô phỏng đo chiều cao, khoảng cách",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "55"
+        ],
+        "weeks": [
+          "35"
+        ]
+      },
+      {
+        "title": "Thực hành tính toán trên phân thức đại số và vẽ đồ thị hàm số với phần mềm Geogebra",
+        "subject": "Hoạt động trải nghiệm",
+        "outcomes": "Hs biết sử dụng phần mềm GeoGebra để tính toán các phếp tính trên phân thức đại số, giải phương trình bậc nhất một ẩn và vẽ đồ thị hàm số bậc nhất .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "84"
+        ],
+        "weeks": [
+          "35"
+        ]
+      },
+      {
+        "title": "HĐTN: Mô tả thí nghiệm ngẫu nhiên với phần mềm Excel",
+        "subject": "Hoạt động trải nghiệm",
+        "outcomes": "HS biết mô tả thí nghiệm ngẫu nhiên với phần mềm Excel, sử dụng một số hàm cơ bản và tính xác suất thực nghiệm của biến cố",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "85"
+        ],
+        "weeks": [
+          "35"
+        ]
+      }
+    ]
+  },
+  "9": {
+    "source": "PPCT TOÁN 9 - TÍCH HỢP NLS và AI ( 2026-2027).docx",
+    "lesson_count": 62,
+    "lessons": [
+      {
+        "title": "Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn - Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "1",
+          "2"
+        ],
+        "weeks": [
+          "1"
+        ]
+      },
+      {
+        "title": "Bài 11. Tỉ số lượng giác của góc nhọn",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được các giá trị sin, côsin, tang, côtang của góc nhọn. - Giải thích được TSLG của các góc nhọn đặc biệt và của hai góc phụ nhau. -Tính được giá trị (đúng hoặc gần đủng) TSLG của góc nhọn bằng máy tính cầm tay.",
+        "digital_competency": "5.2TC3a: Sử dụng máy tính cầm tay để tính nhanh các tỉ số lượng giác hoặc tìm góc khi biết tỉ số lượng giác. |",
+        "ai_integration": "9.C2.1: Dùng AI tạo hình ảnh mô phỏng trực quan để vẽ tam giác vuông trong thực tế. 9.C2.MR1: Học sinh vận dụng kiến thức đã học tạo ra một công cụ AI đơn giản dựa trên các công cụ hoặc nền tảng có sẵn.",
+        "periods": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "weeks": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "title": "Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn",
+        "subject": "Đại số",
+        "outcomes": "- Giải được hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số - Tìm được nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay",
+        "digital_competency": "4.1TC3b: Sử dụng máy tính cầm tay để giải quyết các vấn đề toán học.",
+        "ai_integration": "9.C2.1: Sử dụng công cụ AI để tạo video ngắn để dẫn dắt vào bài toán thực tế (bài toán cổ, bài toán mua bán...) với nhân vật ảo đặt ra vấn đề cần giải quyết bằng hệ phương trình.",
+        "periods": [
+          "3",
+          "4"
+        ],
+        "weeks": [
+          "2"
+        ]
+      },
+      {
+        "title": "Bài 2. Giải hệ phương trình bậc nhất hai ẩn",
+        "subject": "Đại số",
+        "outcomes": "- Giải được hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số - Tìm được nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay",
+        "digital_competency": "4.1TC3b: Sử dụng máy tính cầm tay để giải quyết các vấn đề toán học.",
+        "ai_integration": "9.C2.1: Sử dụng công cụ AI để tạo video ngắn để dẫn dắt vào bài toán thực tế (bài toán cổ, bài toán mua bán...) với nhân vật ảo đặt ra vấn đề cần giải quyết bằng hệ phương trình.",
+        "periods": [
+          "5"
+        ],
+        "weeks": [
+          "3"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Đại số",
+        "outcomes": "Củng cố kiến thức về căn bậc hai, căn thức bậc hai, áp dụng các phép khai phương để thực hiện các phép tính, rút gọn biểu thức, ... Áp dụng các kiến thức đã học để giải quyết các vấn đề thực tiễn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "6",
+          "7",
+          "18",
+          "19",
+          "30",
+          "35",
+          "49",
+          "50",
+          "55",
+          "56",
+          "66",
+          "76"
+        ],
+        "weeks": [
+          "3",
+          "7",
+          "11",
+          "14",
+          "22",
+          "24",
+          "25",
+          "28",
+          "32"
+        ]
+      },
+      {
+        "title": "Bài 12. Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+        "subject": "Hình học",
+        "outcomes": "- Giải thích được một số hệ thức về cạnh và góc trong tam giác vuông (cạnh góc vuông bằng cạnh huyền nhân với sin góc đối hoặc nhân với côsin góc kề; cạnh góc vuông bằng cạnh góc vuông còn lại nhân với tang góc đối hoặc nhân với côtang góc kề). - Giải quyết được một số vấn đề thực tiễn gắn với TSLG của góc nhọn (tính độ dài đoạn thẳng, độ lớn góc; áp dụng giải tam giác vuông). |",
+        "digital_competency": "5.2TC3a: Sử dụng máy tính cầm tay để làm tròn số và kiểm tra lại kết quả hình học.",
+        "ai_integration": "9.C2.1: Sử dụng AI tạo ra các tình huống thực tế đo chiều cao của cây trong sân trường.",
+        "periods": [
+          "5",
+          "6",
+          "7"
+        ],
+        "weeks": [
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "title": "Bài 3. Giải bài toán bằng cách lập hệ phương trình",
+        "subject": "Đại số",
+        "outcomes": "- Giải được hệ hai phương trình bậc nhất hai ẩn - Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "8",
+          "9",
+          "10"
+        ],
+        "weeks": [
+          "4"
+        ]
+      },
+      {
+        "title": "Bài 4. Phương trình quy về phương trình bậc nhất một ẩn",
+        "subject": "Đại số",
+        "outcomes": "- Giải được phương trình tích có dạng - Giải được phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "13",
+          "14",
+          "15"
+        ],
+        "weeks": [
+          "5",
+          "6"
+        ]
+      },
+      {
+        "title": "Bài 5. Bất đẳng thức và tính chất",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được thứ tự trên tập hợp các số thực. - Nhận biết được bất đẳng thức và mô tả được một số tính chất cơ bản của bất đẳng thức (tính chất bắc cầu; tính chất liên hệ giữa thứ tự và phép cộng, phép nhân).",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "16",
+          "17"
+        ],
+        "weeks": [
+          "6",
+          "7"
+        ]
+      },
+      {
+        "title": "Luyện tập chung",
+        "subject": "Hình học",
+        "outcomes": "- Luyện tập củng cố các kiến thức về góc với đường tròn, đường tròn ngoại tiếp, nội tiếp trong tam giác - Áp dụng các kiến thức đã học để giải các dạng toán liên quan và giải quyết một số vấn đề thực tiễn liên quan đến đường tròn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "8",
+          "9",
+          "18",
+          "21",
+          "35",
+          "40",
+          "41",
+          "50"
+        ],
+        "weeks": [
+          "6",
+          "7",
+          "13",
+          "14",
+          "21",
+          "23",
+          "24",
+          "32"
+        ]
+      },
+      {
+        "title": "Bài 6. Bất phương trình bậc nhất một ẩn",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn. - Giải được bất phương trình bậc nhất một ẩn. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "20",
+          "21"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kỳ I",
+        "subject": "Đại số",
+        "outcomes": "- Ôn tập và củng cố các kiến thức liên quan đến bất đẳng thức, phương trình và bất phương trình bậc nhất một ẩn. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "22"
+        ],
+        "weeks": [
+          "8"
+        ]
+      },
+      {
+        "title": "Kiểm tra giữa học kỳ I",
+        "subject": "Đại số",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong nửa đầu học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "25"
+        ],
+        "weeks": [
+          "9"
+        ]
+      },
+      {
+        "title": "Kiểm tra giữa học kỳ I",
+        "subject": "Hình học",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong nửa đầu học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "11"
+        ],
+        "weeks": [
+          "9"
+        ]
+      },
+      {
+        "title": "Bài 7. Căn bậc hai và căn thức bậc hai",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được khái niệm về căn bậc hai của số thực không âm - Tính được giá trị (đúng hoặc gần đúng) căn bậc hai của một số hữu tỉ bằng máy tính cầm tay - Nhận biết được khái niệm vể căn thức bậc hai của một biểu thức đại số. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "26",
+          "27"
+        ],
+        "weeks": [
+          "10"
+        ]
+      },
+      {
+        "title": "Bài 8. Khai căn bậc hai với phép nhân và phép chia",
+        "subject": "Đại số",
+        "outcomes": "Sử dụng các tính chất của phép khai phương (khai phương của một bình phương, một tích hay một thương) để thực hiện biến đối, tính giá trị, rút gọn biểu thức.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "28",
+          "29"
+        ],
+        "weeks": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "title": "Bài 13. Mở đầu về đường tròn | ( tiết 1) | |",
+        "subject": "Hình học",
+        "outcomes": "| - Nhận biết được tâm, bán kính, đưòng kính, dây của đường tròn. - Nhận biết hai điểm đối xứng nhau qua một tâm, qua một trục - Nhận biết được tâm đối xứng, trục đối xứng của đường tròn | |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "12"
+        ],
+        "weeks": [
+          "10"
+        ]
+      },
+      {
+        "title": "Bài 13. Mở đầu về đường tròn | (",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được tâm, bán kính, đưòng kính, dây của đường tròn. - Nhận biết hai điểm đối xứng nhau qua một tâm, qua một trục - Nhận biết được tâm đối xứng, trục đối xứng của đường tròn |",
+        "digital_competency": ".",
+        "ai_integration": "",
+        "periods": [
+          "13"
+        ],
+        "weeks": [
+          "11"
+        ]
+      },
+      {
+        "title": "Bài 14. Cung và dây của một đường tròn",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết cung, dây cung, đường kính của đường tròn và quan hệ giữa độ dài dây và đường kính. Nhận biết góc ở tâm, cung bị chắn - Nhận biết và xác định số đo của một cung - So sánh được độ dài của đường kính và dây.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "14",
+          "15"
+        ],
+        "weeks": [
+          "11",
+          "12"
+        ]
+      },
+      {
+        "title": "Bài 9. Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+        "subject": "Đại số",
+        "outcomes": "Thực hiện các biến đổi trục căn thức ở mẫu, khử mẫu của biểu thức lấy căn, rút gọn biểu thức chứa dấu căn. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "31",
+          "32",
+          "33"
+        ],
+        "weeks": [
+          "12",
+          "13"
+        ]
+      },
+      {
+        "title": "Bài 15. Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+        "subject": "Hình học",
+        "outcomes": "- Tính được độ dài cung tròn. - Nhận biết được hình quạt tròn và hình vành khuyên. - Tính được diện tích hình quạt tròn, diện tích hình vành khuyên. - Giải quyết được một số vấn để thực tiễn gắn với đường tròn (ví dụ: một số bài toán liên quan đến chuyển động tròn trong Vật lí; tính được diện tích một số hình phẳng có thể đưa về những hình phẳng gắn với hình tròn, chẳng hạn hình viên phân,...).",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "16",
+          "17"
+        ],
+        "weeks": [
+          "12",
+          "13"
+        ]
+      },
+      {
+        "title": "Bài 10. Căn bậc ba và căn thức bậc ba",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được khái niệm căn bậc ba của một số thực - Tính được giá trị (đúng hoặc gần đúng) căn bậc ba của một số hữu tỉ bằng máy tính cầm tay - Nhận biết được khái niệm về căn thức bậc ba của một biểu thức đại số",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "34"
+        ],
+        "weeks": [
+          "13"
+        ]
+      },
+      {
+        "title": "Bài 16. Vị trí tương đối của đường thẳng và đường tròn",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả và vẽ hình biểu thị ba vị trí tương đối của đường thẳng và đường tròn: cắt nhau, tiếp xúc nhau, không giao nhau - Nhận biết tiếp tuyến của đường tròn dựa vào định nghĩa hoặc dấu hiệu nhận biết - Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "19",
+          "20"
+        ],
+        "weeks": [
+          "14"
+        ]
+      },
+      {
+        "title": "Bài 17. Vị trí tương đối của hai đường tròn",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả được ba vị trí tương đối của hai đường tròn (hai đường tròn không giao nhau, hai đường tròn cắt nhau, hai đường tròn tiếp xúc nhau) |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "22",
+          "23"
+        ],
+        "weeks": [
+          "15"
+        ]
+      },
+      {
+        "title": "Luyện tập chung (",
+        "subject": "Hình học",
+        "outcomes": "Luyện tập củng cố các VTTĐ của đường thẳng với đường tròn và VTTĐ của hai đường tròn |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "24"
+        ],
+        "weeks": [
+          "15"
+        ]
+      },
+      {
+        "title": "kiểm tra cuối học kỳ I",
+        "subject": "Đại số",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình học kì I.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "38"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "kiểm tra cuối học kỳ I (",
+        "subject": "Hình học",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình học kì I |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "25"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "Ôn tập kiểm tra cuối học kỳ I (",
+        "subject": "Hình học",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình học kì I |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "26"
+        ],
+        "weeks": [
+          "16"
+        ]
+      },
+      {
+        "title": "Kiểm tra cuối học kỳ I",
+        "subject": "Đại số",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "39"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "Luyện tập chung ( tiết 2) | |",
+        "subject": "Hình học",
+        "outcomes": "| Luyện tập củng cố các VTTĐ của đường thẳng với đường tròn và VTTĐ của hai đường tròn |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "27"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "Kiểm tra cuối học kỳ I",
+        "subject": "Hình học",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "29"
+        ],
+        "weeks": [
+          "17"
+        ]
+      },
+      {
+        "title": "Ôn tập",
+        "subject": "Đại số",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình học kì I",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "40"
+        ],
+        "weeks": [
+          "18"
+        ]
+      },
+      {
+        "title": "HĐTN: Pha chế dung dịch theo nồng độ yêu cầu(",
+        "subject": "Đại số",
+        "outcomes": ". Tìm hiểu về nồng độ phần trăm và thiết kế bảng tính Excel để phục vụ việc tính toán lương chất tân và dung môi theo yêu cầu. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "41",
+          "42"
+        ],
+        "weeks": [
+          "18"
+        ]
+      },
+      {
+        "title": "HĐTN: Tính chiều cao và xác định khoảng cách",
+        "subject": "Hình học",
+        "outcomes": "Áp dụng các kiến thức đã học để giải các dạng toán liên quan và giải quyết một số vấn đề thực tiễn liên quan đến TSLG",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "30"
+        ],
+        "weeks": [
+          "18"
+        ]
+      },
+      {
+        "title": "Bài 18. Hàm số",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được hàm số - Vẽ được đồ thị hàm số - Nhận biết được tính đối xứng (trục) và trục đốí xứng của đồ thị hàm số - Giải quyết được một số vấn đề thực tiễn gắn với đồ thị của hàm số",
+        "digital_competency": "5.2TC3a: Sử dụng máy tính cầm tay để tính giá trị hàm số và phần mềm toán học cơ bản (như GeoGebra) để phát họa nhanh hình ảnh parabol.",
+        "ai_integration": "9.C2.1: Sử dụng AI hướng dẫn từng bước xác định trục đối xứng và đỉnh của đồ thị. 9.C2.MR1: Học sinh vận dụng kiến thức đã học tạo ra ứng dụng AI giúp tự động tính toán và phát hoạt đồ thị parabol khi nhập hệ số a.",
+        "periods": [
+          "43",
+          "44",
+          "45"
+        ],
+        "weeks": [
+          "19",
+          "20"
+        ]
+      },
+      {
+        "title": "Bài 27. Góc nội tiếp",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được góc ở tâm, góc nội tiếp. - Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp. - Giải thích được mối liên hệ giữa số đo góc nội tiếp và số đo góc ở tâm cùng chắn một cung |",
+        "digital_competency": "5.2TC3a. Sử dụng công nghệ: Sử dụng phần mềm GeoGebra để vẽ hình.",
+        "ai_integration": "9.C2.1: Dùng AI tạo ra các hình ảnh thực tế có chứa cấu trúc vòng tròn và các góc( bánh xe bằng gỗ, thiết kế vòng quay mặt trời…) 9.C2.MR1: Học sinh sử dụng AI tạo ảnh để tạo ra các hình ảnh thực tế chứa cấu trúc vòng tròn.",
+        "periods": [
+          "31",
+          "32"
+        ],
+        "weeks": [
+          "19"
+        ]
+      },
+      {
+        "title": "Bài 19. Phương trình bậc hai một ẩn",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được khái niệm phương trình bậc hai một ẩn. - Giải được phương trình bậc hai một ẩn. -Tính được nghiệm phương trình bậc hai một ẩn bằng máy tính cầm tay. -Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "46",
+          "47",
+          "48"
+        ],
+        "weeks": [
+          "20",
+          "21"
+        ]
+      },
+      {
+        "title": "Bài 28. Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được định nghĩa đường trỏn ngoại tiếp tam giác - Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều. - Vẽ được đường tròn ngoại tiếp tam giác bằng dụng cụ học tập. - Nhận biết được định nghĩa đường tròn nội tiếp tam giác. - Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều. - Vẽ được đường tròn nội tiếp tam giác bằng dụng cụ học tập",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "33",
+          "34"
+        ],
+        "weeks": [
+          "20"
+        ]
+      },
+      {
+        "title": "Bài 29. Tứ giác nội tiếp",
+        "subject": "Hình học",
+        "outcomes": "- Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng 180°. - Xác định được tâm và bán kính đường tròn ngoại tiếp hình chữ nhật, hình vuông |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "36",
+          "37"
+        ],
+        "weeks": [
+          "21",
+          "22"
+        ]
+      },
+      {
+        "title": "Bài 30. Đa giác đều",
+        "subject": "Hình học",
+        "outcomes": "- Nhận dạng được đa giác đều. - Nhận biết được phép quay. Mô tả được các phép quay giữ nguyên hình đa giác đểu. - Nhận biết được những hình phẳng đểu trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo. - Nhận biết được vẻ đẹp của thế giới tự nhiên biểu hiện qua tính đều.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "38",
+          "39"
+        ],
+        "weeks": [
+          "22",
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 20. Định lí Viète và ứng dụng",
+        "subject": "Đại số",
+        "outcomes": "Giải thích được định lí Viète và ứng dụng (ví dụ: tính nhẩm nghiệm của phương trình bậc hai, tìm hai số biết tổng và tích của chúng,...). .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "51",
+          "52"
+        ],
+        "weeks": [
+          "23"
+        ]
+      },
+      {
+        "title": "Bài 21. Giải bài toán bằng cách lập phương trình",
+        "subject": "Đại số",
+        "outcomes": "- Giải được phương trình bậc hai một ẩn. -Tính được nghiệm phương trình bậc hai một ẩn bằng máy tính cầm tay. -Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "53",
+          "54"
+        ],
+        "weeks": [
+          "24"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kỳ II",
+        "subject": "Đại số",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình học kì II.",
+        "digital_competency": ".",
+        "ai_integration": "",
+        "periods": [
+          "58"
+        ],
+        "weeks": [
+          "25"
+        ]
+      },
+      {
+        "title": "Ôn tập giữa học kỳ II",
+        "subject": "Hình học",
+        "outcomes": "| Ôn tập và củng cố các kiến thức trong chương trình học kì II. .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "42"
+        ],
+        "weeks": [
+          "25"
+        ]
+      },
+      {
+        "title": "Kiểm tra giữa học kỳ II |",
+        "subject": "Đại số",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong học kì II. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "59"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "HĐTN: Giải phương trình, hệ phương trình và vẽ đồ thị hàm số với phần mềm GeoGebra",
+        "subject": "Đại số",
+        "outcomes": "Sử dụng phần mềm GeoGebra để giải phương trình một ẩn, giải hệ hai phương trình bậc nhất hai ẩn và vẽ đồ thị của hàm số. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "60",
+          "61"
+        ],
+        "weeks": [
+          "26",
+          "27"
+        ]
+      },
+      {
+        "title": "Kiểm tra giữa học kỳ II",
+        "subject": "Hình học",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong học kì II",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "44"
+        ],
+        "weeks": [
+          "26"
+        ]
+      },
+      {
+        "title": "Bài 22. Bảng tần số và biểu đồ tần số",
+        "subject": "Đại số",
+        "outcomes": "- Xác định được tần số của một giá trị -Thiết lập được bảng tẩn số, biểu đồ tần số (biểu diễn các giá trị và tần số của chúng ở dạng biểu đồ cột hoặc biểu đồ đoạn thẳng). - Giải thích được ý nghĩa và vai trò của tần số trong thực tiễn. - Lí giải và thiết lập được dữ liệu vào bảng, biếu đổ thích hợp ở dạng: bảng thống kê; biểu đồ cột; biếu đồ đoạn thẳng. - Lí giaỉ và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang 62dạng biểu diễn khác",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "62",
+          "63"
+        ],
+        "weeks": [
+          "27"
+        ]
+      },
+      {
+        "title": "Bài 31. Hình trụ và hình nón",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả được đường sinh, chiểu cao, bán kính đáy của hình trụ, tạo lập được hình trụ. - Tính được diện tích xung quanh và thể tích của hình trụ, hình nón - Giải quyết được một sô vấn đề thực tiễn gắn với việc tính diện tích xung quanh vả thể tích của hình trụ, hình nón.",
+        "digital_competency": "5.2TC2b: Lựa chọn công cụ số và giải pháp công nghệ tạo lập được hình trụ và hình nón.",
+        "ai_integration": "9.C2.1. Sử dụng AI để học sinh dùng lệnh ngôn ngữ tự nhiên để dựng hình trụ, hình nón. 9.C2.MR1: Học sinh dùng lệnh ngôn ngữ để dựng hình hoặc tạo công cụ AI hình học đơn giản.",
+        "periods": [
+          "45",
+          "46"
+        ],
+        "weeks": [
+          "27",
+          "28"
+        ]
+      },
+      {
+        "title": "Bài 23. Bảng tần số tương đối và biểu đồ tần số tương đối",
+        "subject": "Đại số",
+        "outcomes": "-Xác định được tần số tương đối của một giá trị. -Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối (biểu diễn các giá trị và tần số tương đối của chúng ở dạng biểu đổ cột hoặc biểu đồ hình quạt tròn). - Giải thích được ý nghĩa và vai trò của tần số tương đối trong thực tiễn. - Lí giải và thiết lập được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột; biểu đồ hình quạt tròn. - Lí giải và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác - Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn trong những ví dụ đơn giản",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "64",
+          "65"
+        ],
+        "weeks": [
+          "28"
+        ]
+      },
+      {
+        "title": "Bài 24. Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+        "subject": "Đại số",
+        "outcomes": "- Thiết lập được bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm. - Thiết lập được biểu đồ tần số tương đối ghép nhóm ở dạng biểu đồ cột vả dạng biểu đồ đoạn thẳng. - Lí giải và thiết lập được dữ liệu vào bảng thích hợp. - Lí giải và thực hiện được cách chuyển dữ liệu từdạng biểu diễn này sang dạng biểu diễn khác. - Nhận biết được mối liên hệ giữa thống kê với những kiến thức cửa các môn học khác trong chương trình lớp 9 và trong thực tiễn. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "67",
+          "68",
+          "69"
+        ],
+        "weeks": [
+          "29"
+        ]
+      },
+      {
+        "title": "Bài 32. Hình cầu",
+        "subject": "Hình học",
+        "outcomes": "- Mô tả được tâm, bán kính của hình cầu, tạo lập được hình cầu, mặt cầu. Nhận biết được phần chung của mặt phẳng và hình cầu. - Tính được diện tích của mặt cầu, thể tích của hình cầu. - Giải quyết được một số vấn đề thực tiễn gắn với việc tính diện tích của mặt cầu và thể tích của hình cầu.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "47",
+          "48"
+        ],
+        "weeks": [
+          "29",
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 25. Phép thử ngẫu nhiên và không gian mẫu",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được phép thử ngẫu nhiên và không gian mẫu. -Nhận biết được một kết quả là thuận lợi cho một biến cố trong một số phép thử đơn giản |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "71",
+          "72"
+        ],
+        "weeks": [
+          "30"
+        ]
+      },
+      {
+        "title": "Bài 26. Xác suất của biến cố liên quan tới phép thử",
+        "subject": "Đại số",
+        "outcomes": "- Nhận biết được khái niệm đồng khả năng. - Tính được xác suất của biến cố bằng cách kiếm đếm số trường hợp có thể và số trường hợp thuận lợi trong một số mô hình xác suất đơn giản .",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "73",
+          "74"
+        ],
+        "weeks": [
+          "31"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối HKII",
+        "subject": "Đại số",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình học kì II.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "75"
+        ],
+        "weeks": [
+          "31"
+        ]
+      },
+      {
+        "title": "Ôn tập cuối HKII",
+        "subject": "Hình học",
+        "outcomes": "Ôn tập và củng cố các kiến thức trong chương trình học kì II.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "49"
+        ],
+        "weeks": [
+          "31"
+        ]
+      },
+      {
+        "title": "Kiểm tra cuối HKII",
+        "subject": "Đại số",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện trong HKII.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "77"
+        ],
+        "weeks": [
+          "32"
+        ]
+      },
+      {
+        "title": "Kiểm tra cuối HKII",
+        "subject": "Hình học",
+        "outcomes": "Kiểm tra, đánh giá các kiến thức, kĩ năng học sinh được hình thành và rèn luyện kĩ năng trong HKII.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "51"
+        ],
+        "weeks": [
+          "32"
+        ]
+      },
+      {
+        "title": "HĐTN: Vẽ hình đơn giản với phần mềm GeoGebra(",
+        "subject": "Hình học",
+        "outcomes": "Thực hành vẽ các hình đã học bằng phần mềm Geogebra.",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "53",
+          "54"
+        ],
+        "weeks": [
+          "33",
+          "34"
+        ]
+      },
+      {
+        "title": "HĐTN: Xác định tần số, tần số tương đối, vẽ các biểu đồ biểu diễn bảng tần số, tần số tương đối bằng excel (",
+        "subject": "Đại số",
+        "outcomes": "Sử dụng phần mềm Excel để thiết lập bảng tần số, tần số tương đối và vẽ các biểu đồ biểu diễn các bảng thống kê. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "81"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "HĐTN: Xác định tần số, tần số tương đối, vẽ các biểu đồ biểu diễn bảng tần số, tần số tương đối bằng excel(",
+        "subject": "Đại số",
+        "outcomes": "Sử dụng phần mềm Excel để thiết lập bảng tần số, tần số tương đối và vẽ các biểu đồ biểu diễn các bảng thống kê. |",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "82"
+        ],
+        "weeks": [
+          "34"
+        ]
+      },
+      {
+        "title": "HĐTN: Gen trội trong các thế hệ lai",
+        "subject": "Đại số",
+        "outcomes": "Áp dụng các kiến thức đã học vào giải quyết vấn đề thực tiễn",
+        "digital_competency": "",
+        "ai_integration": "",
+        "periods": [
+          "83",
+          "84"
+        ],
+        "weeks": [
+          "35"
+        ]
+      }
+    ]
+  }
+}

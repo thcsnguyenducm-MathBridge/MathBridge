@@ -1,0 +1,967 @@
+{
+  "school": "Trường THCS Tân Thành",
+  "product": "MathBridge Tân Thành",
+  "author": "Thầy Ninh Ngọc Vinh",
+  "admin_email": "ninhngocvinh@gmail.com",
+  "textbook": "Kết nối tri thức với cuộc sống",
+  "grades": {
+    "6": {
+      "chapters": [
+        {
+          "title": "Chapter 1. Set of natural numbers",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Sets"
+            },
+            {
+              "number": 2,
+              "title": "Natural numbers"
+            },
+            {
+              "number": 3,
+              "title": "Ordering natural numbers"
+            },
+            {
+              "number": 4,
+              "title": "Addition and subtraction of natural numbers"
+            },
+            {
+              "number": 5,
+              "title": "Multiplication and division of natural numbers"
+            },
+            {
+              "number": 6,
+              "title": "Powers with natural number exponents"
+            },
+            {
+              "number": 7,
+              "title": "Order of operations"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 2. Divisibility in the set of natural numbers",
+          "lessons": [
+            {
+              "number": 8,
+              "title": "Divisibility"
+            },
+            {
+              "number": 9,
+              "title": "Divisibility rules"
+            },
+            {
+              "number": 10,
+              "title": "Prime numbers"
+            },
+            {
+              "number": 11,
+              "title": "Common factors and greatest common factor"
+            },
+            {
+              "number": 12,
+              "title": "Common multiples and least common multiple"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 3. Integers",
+          "lessons": [
+            {
+              "number": 13,
+              "title": "The set of integers"
+            },
+            {
+              "number": 14,
+              "title": "Addition and subtraction of integers"
+            },
+            {
+              "number": 15,
+              "title": "Bracket rules"
+            },
+            {
+              "number": 16,
+              "title": "Multiplication of integers"
+            },
+            {
+              "number": 17,
+              "title": "Divisibility, divisors and multiples of an integer"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 4. Plane shapes in everyday life",
+          "lessons": [
+            {
+              "number": 18,
+              "title": "Equilateral triangles, squares and regular hexagons"
+            },
+            {
+              "number": 19,
+              "title": "Rectangles, rhombuses, parallelograms and isosceles trapezoids"
+            },
+            {
+              "number": 20,
+              "title": "Perimeter and area of quadrilaterals"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 5. Symmetry of plane shapes in nature",
+          "lessons": [
+            {
+              "number": 21,
+              "title": "Shapes with lines of symmetry"
+            },
+            {
+              "number": 22,
+              "title": "Shapes with a centre of symmetry"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 6. Fractions",
+          "lessons": [
+            {
+              "number": 23,
+              "title": "Fractions and equivalent fractions"
+            },
+            {
+              "number": 24,
+              "title": "Comparing fractions and mixed numbers"
+            },
+            {
+              "number": 25,
+              "title": "Addition and subtraction of fractions"
+            },
+            {
+              "number": 26,
+              "title": "Multiplication and division of fractions"
+            },
+            {
+              "number": 27,
+              "title": "Two types of fraction problems"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 7. Decimals",
+          "lessons": [
+            {
+              "number": 28,
+              "title": "Decimals"
+            },
+            {
+              "number": 29,
+              "title": "Operations on decimals"
+            },
+            {
+              "number": 30,
+              "title": "Rounding and estimating"
+            },
+            {
+              "number": 31,
+              "title": "Problems on ratios and percentages"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 8. Basic geometry shapes",
+          "lessons": [
+            {
+              "number": 32,
+              "title": "Points and lines"
+            },
+            {
+              "number": 33,
+              "title": "Points between two points and rays"
+            },
+            {
+              "number": 34,
+              "title": "Line segments and their lengths"
+            },
+            {
+              "number": 35,
+              "title": "The midpoint of a line segment"
+            },
+            {
+              "number": 36,
+              "title": "Angles"
+            },
+            {
+              "number": 37,
+              "title": "Angle measure"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 9. Data and experimental probability",
+          "lessons": [
+            {
+              "number": 38,
+              "title": "Data and data collection"
+            },
+            {
+              "number": 39,
+              "title": "Statistical tables and pictograms"
+            },
+            {
+              "number": 40,
+              "title": "Bar charts"
+            },
+            {
+              "number": 41,
+              "title": "Double bar charts"
+            },
+            {
+              "number": 42,
+              "title": "Possible outcomes and events in games and experiments"
+            },
+            {
+              "number": 43,
+              "title": "Experimental probability"
+            }
+          ]
+        }
+      ],
+      "lesson_count": 43
+    },
+    "7": {
+      "chapters": [
+        {
+          "title": "Chapter 1. Rational numbers",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "The set of rational numbers"
+            },
+            {
+              "number": 2,
+              "title": "Operations on rational numbers"
+            },
+            {
+              "number": 3,
+              "title": "Natural-number exponents with rational bases"
+            },
+            {
+              "number": 4,
+              "title": "Order of operations"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 2. Real numbers",
+          "lessons": [
+            {
+              "number": 5,
+              "title": "Repeating decimals"
+            },
+            {
+              "number": 6,
+              "title": "Irrational numbers and square roots"
+            },
+            {
+              "number": 7,
+              "title": "Set of real numbers"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 3. Angles and parallel lines",
+          "lessons": [
+            {
+              "number": 8,
+              "title": "Special angle pairs and angle bisectors"
+            },
+            {
+              "number": 9,
+              "title": "Parallel lines and proving lines parallel"
+            },
+            {
+              "number": 10,
+              "title": "Euclid's parallel postulate"
+            },
+            {
+              "number": 11,
+              "title": "Theorems and proofs"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 4. Congruent triangles",
+          "lessons": [
+            {
+              "number": 12,
+              "title": "Angle sum of a triangle"
+            },
+            {
+              "number": 13,
+              "title": "Congruent triangles and the SSS postulate"
+            },
+            {
+              "number": 14,
+              "title": "The SAS and ASA postulates"
+            },
+            {
+              "number": 15,
+              "title": "Congruence in right triangles"
+            },
+            {
+              "number": 16,
+              "title": "Isosceles triangles and perpendicular bisectors"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 5. Collecting and representing data",
+          "lessons": [
+            {
+              "number": 17,
+              "title": "Data collection and classification"
+            },
+            {
+              "number": 18,
+              "title": "Pie charts"
+            },
+            {
+              "number": 19,
+              "title": "Line graphs"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 6. Proportion and proportional quantities",
+          "lessons": [
+            {
+              "number": 20,
+              "title": "Proportions"
+            },
+            {
+              "number": 21,
+              "title": "Sequences of equivalent ratios"
+            },
+            {
+              "number": 22,
+              "title": "Direct proportions"
+            },
+            {
+              "number": 23,
+              "title": "Inverse proportions"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 7. Algebraic expressions and polynomials in one variable",
+          "lessons": [
+            {
+              "number": 24,
+              "title": "Algebraic expressions"
+            },
+            {
+              "number": 25,
+              "title": "Polynomials in one variable"
+            },
+            {
+              "number": 26,
+              "title": "Addition and subtraction of polynomials"
+            },
+            {
+              "number": 27,
+              "title": "Multiplication of polynomials"
+            },
+            {
+              "number": 28,
+              "title": "Division of polynomials"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 8. Events and probability of an event",
+          "lessons": [
+            {
+              "number": 29,
+              "title": "Getting to know events"
+            },
+            {
+              "number": 30,
+              "title": "Getting to know the probability of an event"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 9. Relationships among the elements of a triangle",
+          "lessons": [
+            {
+              "number": 31,
+              "title": "Angles and opposite sides in a triangle"
+            },
+            {
+              "number": 32,
+              "title": "Perpendicular and oblique segments"
+            },
+            {
+              "number": 33,
+              "title": "Relationships among the three sides of a triangle"
+            },
+            {
+              "number": 34,
+              "title": "Concurrency of medians and angle bisectors"
+            },
+            {
+              "number": 35,
+              "title": "Concurrency of perpendicular bisectors and altitudes"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 10. Solid shapes in everyday life",
+          "lessons": [
+            {
+              "number": 36,
+              "title": "Cuboid and cube"
+            },
+            {
+              "number": 37,
+              "title": "Right triangular prisms"
+            }
+          ]
+        }
+      ],
+      "lesson_count": 37
+    },
+    "8": {
+      "chapters": [
+        {
+          "title": "Chapter 1. Polynomials",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Monomials"
+            },
+            {
+              "number": 2,
+              "title": "Polynomials"
+            },
+            {
+              "number": 3,
+              "title": "Adding and subtracting polynomials"
+            },
+            {
+              "number": 4,
+              "title": "Multiplying polynomials"
+            },
+            {
+              "number": 5,
+              "title": "Dividing polynomials by monomials"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 2. Algebraic identities and applications",
+          "lessons": [
+            {
+              "number": 6,
+              "title": "Difference of two squares; square of a sum or a difference"
+            },
+            {
+              "number": 7,
+              "title": "Cube of a sum or a difference"
+            },
+            {
+              "number": 8,
+              "title": "Sum or difference of two cubes"
+            },
+            {
+              "number": 9,
+              "title": "Factoring polynomials"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 3. Quadrilaterals",
+          "lessons": [
+            {
+              "number": 10,
+              "title": "Quadrilaterals"
+            },
+            {
+              "number": 11,
+              "title": "Isosceles trapezoids"
+            },
+            {
+              "number": 12,
+              "title": "Parallelograms"
+            },
+            {
+              "number": 13,
+              "title": "Rectangles"
+            },
+            {
+              "number": 14,
+              "title": "Rhombi and squares"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 4. Triangle proportionality (Thales' theorem)",
+          "lessons": [
+            {
+              "number": 15,
+              "title": "The triangle proportionality theorem"
+            },
+            {
+              "number": 16,
+              "title": "Midsegments of triangles"
+            },
+            {
+              "number": 17,
+              "title": "The triangle-angle-bisector theorem"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 5. Data and chart",
+          "lessons": [
+            {
+              "number": 18,
+              "title": "Collecting and classifying data"
+            },
+            {
+              "number": 19,
+              "title": "Representing data with tables and charts"
+            },
+            {
+              "number": 20,
+              "title": "Analyzing statistical data based on charts"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 6. Algebraic fractions",
+          "lessons": [
+            {
+              "number": 21,
+              "title": "Algebraic fractions"
+            },
+            {
+              "number": 22,
+              "title": "Fundamental property of algebraic fractions"
+            },
+            {
+              "number": 23,
+              "title": "Addition and subtraction of algebraic fractions"
+            },
+            {
+              "number": 24,
+              "title": "Multiplication and division of algebraic fractions"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 7. Linear equations and linear functions",
+          "lessons": [
+            {
+              "number": 25,
+              "title": "Linear equations in one variable"
+            },
+            {
+              "number": 26,
+              "title": "Solving word problems using equations"
+            },
+            {
+              "number": 27,
+              "title": "Function and graph of a function"
+            },
+            {
+              "number": 28,
+              "title": "Linear function and graph of a linear function"
+            },
+            {
+              "number": 29,
+              "title": "Slope of a line"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 8. Probability",
+          "lessons": [
+            {
+              "number": 30,
+              "title": "Possible outcomes and favourable outcomes"
+            },
+            {
+              "number": 31,
+              "title": "Calculating the probability of an event using a ratio"
+            },
+            {
+              "number": 32,
+              "title": "Experimental probability, probability and applications"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 9. Similar triangles",
+          "lessons": [
+            {
+              "number": 33,
+              "title": "Similar triangles"
+            },
+            {
+              "number": 34,
+              "title": "Proving triangles similar"
+            },
+            {
+              "number": 35,
+              "title": "The Pythagorean theorem and its applications"
+            },
+            {
+              "number": 36,
+              "title": "Similarity criteria for right triangles"
+            },
+            {
+              "number": 37,
+              "title": "Similar figures"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 10. Solid shapes in everyday life",
+          "lessons": [
+            {
+              "number": 38,
+              "title": "Regular triangular pyramids"
+            },
+            {
+              "number": 39,
+              "title": "Regular quadrilateral pyramids"
+            }
+          ]
+        }
+      ],
+      "lesson_count": 39
+    },
+    "9": {
+      "chapters": [
+        {
+          "title": "Chapter 1. Linear equations and systems of linear equations in two variables",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Linear equations and systems of linear equations in two variables"
+            },
+            {
+              "number": 2,
+              "title": "Solving systems of linear equations in two variables"
+            },
+            {
+              "number": 3,
+              "title": "Solving word problems using systems of equations"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 2. Linear equations and linear inequalities in one variable",
+          "lessons": [
+            {
+              "number": 4,
+              "title": "Equations reducible to linear equations in one variable"
+            },
+            {
+              "number": 5,
+              "title": "Inequalities and their properties"
+            },
+            {
+              "number": 6,
+              "title": "Linear inequalities in one variable"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 3. Square roots and cube roots",
+          "lessons": [
+            {
+              "number": 7,
+              "title": "Square roots and square root expressions"
+            },
+            {
+              "number": 8,
+              "title": "Square roots of products and quotients"
+            },
+            {
+              "number": 9,
+              "title": "Simplifying expressions containing square roots"
+            },
+            {
+              "number": 10,
+              "title": "Cube roots and cube root expressions"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 4. Right triangle trigonometry",
+          "lessons": [
+            {
+              "number": 11,
+              "title": "Trigonometric ratios of acute angles"
+            },
+            {
+              "number": 12,
+              "title": "Relationships between sides and angles"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 5. Circles",
+          "lessons": [
+            {
+              "number": 13,
+              "title": "Circles"
+            },
+            {
+              "number": 14,
+              "title": "Arcs and chords of a circle"
+            },
+            {
+              "number": 15,
+              "title": "Arc length, sectors and annuli"
+            },
+            {
+              "number": 16,
+              "title": "Relative positions of a line and a circle"
+            },
+            {
+              "number": 17,
+              "title": "Relative positions of two circles"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 6. Quadratic function and quadratic equation",
+          "lessons": [
+            {
+              "number": 18,
+              "title": "The function y = ax² (a ≠ 0)"
+            },
+            {
+              "number": 19,
+              "title": "Quadratic equations in one unknown"
+            },
+            {
+              "number": 20,
+              "title": "Viete's theorem and its applications"
+            },
+            {
+              "number": 21,
+              "title": "Solving problems by setting up equations"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 7. Frequency and relative frequency",
+          "lessons": [
+            {
+              "number": 22,
+              "title": "Frequency tables and frequency charts"
+            },
+            {
+              "number": 23,
+              "title": "Relative frequency tables and relative frequency charts"
+            },
+            {
+              "number": 24,
+              "title": "Grouped frequency and relative frequency tables and charts"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 8. Probability",
+          "lessons": [
+            {
+              "number": 25,
+              "title": "Random experiments and sample spaces"
+            },
+            {
+              "number": 26,
+              "title": "Probability of events related to a random experiment"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 9. Circumcircle and incircle of a triangle",
+          "lessons": [
+            {
+              "number": 27,
+              "title": "Inscribed angles"
+            },
+            {
+              "number": 28,
+              "title": "Circumcircle and incircle of a triangle"
+            },
+            {
+              "number": 29,
+              "title": "Cyclic quadrilaterals"
+            },
+            {
+              "number": 30,
+              "title": "Regular polygons"
+            }
+          ]
+        },
+        {
+          "title": "Chapter 10. Solid shapes in everyday life",
+          "lessons": [
+            {
+              "number": 31,
+              "title": "Cylinders and cones"
+            },
+            {
+              "number": 32,
+              "title": "Spheres"
+            }
+          ]
+        }
+      ],
+      "lesson_count": 32
+    }
+  },
+  "dictionary": [
+    {
+      "term": "integer",
+      "vi": "số nguyên",
+      "example": "An integer can be positive, negative or zero.",
+      "grade": 6
+    },
+    {
+      "term": "fraction",
+      "vi": "phân số",
+      "example": "A fraction represents part of a whole.",
+      "grade": 6
+    },
+    {
+      "term": "angle",
+      "vi": "góc",
+      "example": "An angle is formed by two rays with a common endpoint.",
+      "grade": 6
+    },
+    {
+      "term": "perimeter",
+      "vi": "chu vi",
+      "example": "The perimeter is the total length around a shape.",
+      "grade": 6
+    },
+    {
+      "term": "rational number",
+      "vi": "số hữu tỉ",
+      "example": "A rational number can be written as a fraction.",
+      "grade": 7
+    },
+    {
+      "term": "parallel lines",
+      "vi": "đường thẳng song song",
+      "example": "Parallel lines never intersect.",
+      "grade": 7
+    },
+    {
+      "term": "polynomial",
+      "vi": "đa thức",
+      "example": "A polynomial is an algebraic expression.",
+      "grade": 8
+    },
+    {
+      "term": "similar triangles",
+      "vi": "tam giác đồng dạng",
+      "example": "Similar triangles have equal corresponding angles.",
+      "grade": 8
+    },
+    {
+      "term": "linear equation",
+      "vi": "phương trình bậc nhất",
+      "example": "Solve the linear equation in one variable.",
+      "grade": 9
+    },
+    {
+      "term": "square root",
+      "vi": "căn bậc hai",
+      "example": "The principal square root of 9 is 3.",
+      "grade": 9
+    },
+    {
+      "term": "trigonometric ratio",
+      "vi": "tỉ số lượng giác",
+      "example": "Find the trigonometric ratio of the acute angle.",
+      "grade": 9
+    },
+    {
+      "term": "circumcircle",
+      "vi": "đường tròn ngoại tiếp",
+      "example": "The circumcircle passes through all three vertices of a triangle.",
+      "grade": 9
+    },
+    {
+      "term": "solution",
+      "vi": "nghiệm",
+      "example": "Check whether the ordered pair is a solution.",
+      "grade": 9
+    },
+    {
+      "term": "ordered pair",
+      "vi": "cặp số có thứ tự",
+      "example": "The ordered pair represents a point on the coordinate plane.",
+      "grade": 9
+    },
+    {
+      "term": "probability",
+      "vi": "xác suất",
+      "example": "Probability measures how likely an event is.",
+      "grade": 8
+    }
+  ],
+  "classroom_english": [
+    {
+      "en": "Good morning, everyone!",
+      "vi": "Chào các em!",
+      "group": "Mở đầu bài học"
+    },
+    {
+      "en": "Let's begin today's lesson.",
+      "vi": "Hãy cùng bắt đầu bài học hôm nay.",
+      "group": "Mở đầu bài học"
+    },
+    {
+      "en": "Work in pairs.",
+      "vi": "Các em hãy làm việc theo cặp.",
+      "group": "Giao nhiệm vụ"
+    },
+    {
+      "en": "Show all your working.",
+      "vi": "Các em hãy trình bày đầy đủ các bước giải.",
+      "group": "Giao nhiệm vụ"
+    },
+    {
+      "en": "Do you understand?",
+      "vi": "Các em có hiểu không?",
+      "group": "Kiểm tra mức độ hiểu bài"
+    },
+    {
+      "en": "Can you explain your answer?",
+      "vi": "Em có thể giải thích câu trả lời của mình không?",
+      "group": "Kiểm tra mức độ hiểu bài"
+    },
+    {
+      "en": "You have five minutes left.",
+      "vi": "Các em còn năm phút nữa.",
+      "group": "Theo dõi hoạt động"
+    },
+    {
+      "en": "Check your calculation again.",
+      "vi": "Các em hãy kiểm tra lại phép tính nhé.",
+      "group": "Nhận xét và phản hồi"
+    },
+    {
+      "en": "Well done!",
+      "vi": "Em làm tốt lắm!",
+      "group": "Nhận xét và phản hồi"
+    }
+  ]
+}
