@@ -237,7 +237,28 @@ if(labModel===5){let pts=[];for(let x=-5;x<=5;x+=.25){let y=a*x+b;pts.push(`${x=
 if(labModel===2){let den=Math.max(2,b),num=Math.min(a,den),cell=300/den;return svg(`<rect x="80" y="110" width="300" height="100" rx="8" fill="#fff" stroke="#2167d5" stroke-width="2"/>${Array.from({length:den},(_,i)=>`<rect x="${80+i*cell}" y="110" width="${cell}" height="100" fill="${i<num?'#3977d9':'#fff'}" stroke="#2167d5"/>`).join('')}<text x="230" y="250" text-anchor="middle" font-size="18">${num}/${den}</text>`)}
 if(labModel===1||labModel===3){let x=a;return svg(`<path d="M35 170 H425" stroke="#17264b" stroke-width="2"/>${Array.from({length:11},(_,i)=>{let n=i-5,px=230+n*34;return `<path d="M${px} 163 V177" stroke="#17264b"/><text x="${px}" y="197" text-anchor="middle" font-size="12">${n}</text>`}).join('')}<circle cx="${230+x*34}" cy="170" r="9" fill="#2167d5"/><text x="${230+x*34}" y="140" text-anchor="middle" fill="#2167d5">x = ${x}</text>`)}
 if(labModel===4){let y=a*b;return svg(`<path d="M45 285 H420 M65 300 V25" stroke="#9aabc3"/><path d="M65 285 L${65+a*30} ${285-y*8}" stroke="#2167d5" stroke-width="3"/><circle cx="${65+a*30}" cy="${285-y*8}" r="6" fill="#2167d5"/><text x="250" y="40">y = ${b}x = ${y}</text>`)}
-if(labModel===7){let C=180,A=Number($('#labA')?.value||60),B=Number($('#labB')?.value||60),Cang=180-A-B;return svg(`<path d="M100 260 L360 260 L${100+260*Math.cos(A*Math.PI/180)} ${260-260*Math.sin(A*Math.PI/180)} Z" fill="#e4efff" stroke="#2167d5" stroke-width="3"/><text x="115" y="245">A = ${A}°</text><text x="325" y="245">B = ${B}°</text><text x="220" y="110">C = ${Cang}°</text>`)}
+if(labModel===7){
+ let A=Number($('#labA')?.value||60),B=Number($('#labB')?.value||60),Cang=180-A-B;
+ if(A+B>=179){B=Math.max(1,179-A);const input=$('#labB');if(input)input.value=String(B);const output=$('#labBVal');if(output)output.textContent=String(B);Cang=180-A-B;}
+ // Dựng tam giác từ hai góc ở đáy và cạnh đáy cố định; tọa độ đỉnh C là giao
+ // của hai tia tạo với đáy các góc A và B, không dùng hình tam giác cố định.
+ const base=260,den=Math.sin((A+B)*Math.PI/180);
+ const rawH=base*Math.sin(A*Math.PI/180)*Math.sin(B*Math.PI/180)/den;
+ const rawX=base*Math.sin(B*Math.PI/180)*Math.cos(A*Math.PI/180)/den;
+ const scale=Math.min(1,230/Math.max(rawH,1),330/Math.max(base,1));
+ const x0=100,y0=275,x1=x0+base*scale,y1=y0;
+ const xc=x0+rawX*scale,yc=y0-rawH*scale;
+ const fmt=n=>Number(n).toFixed(2);
+ const ax=x0+38,ay=y0-10,bx=x1-38,by=y1-10,cx=(x0+x1)/2,cy=Math.max(35,yc-18);
+ const arc=(x,y,start,end)=>{const r=25, sx=x+r*Math.cos(start),sy=y+r*Math.sin(start),ex=x+r*Math.cos(end),ey=y+r*Math.sin(end);return `M ${fmt(sx)} ${fmt(sy)} A ${r} ${r} 0 0 0 ${fmt(ex)} ${fmt(ey)}`};
+ return svg(`<path d="M ${fmt(x0)} ${fmt(y0)} L ${fmt(x1)} ${fmt(y1)} L ${fmt(xc)} ${fmt(yc)} Z" fill="#e4efff" stroke="#2167d5" stroke-width="3"/>
+ <path d="${arc(x0,y0,Math.PI,Math.PI-A*Math.PI/180)}" fill="none" stroke="#e65c3b" stroke-width="2.5"/>
+ <path d="${arc(x1,y1,0,Math.PI-B*Math.PI/180)}" fill="none" stroke="#e65c3b" stroke-width="2.5"/>
+ <path d="${arc(xc,yc,Math.atan2(y0-yc,x0-xc),Math.atan2(y1-yc,x1-xc))}" fill="none" stroke="#e65c3b" stroke-width="2.5"/>
+ <circle cx="${fmt(x0)}" cy="${fmt(y0)}" r="3" fill="#142044"/><circle cx="${fmt(x1)}" cy="${fmt(y1)}" r="3" fill="#142044"/><circle cx="${fmt(xc)}" cy="${fmt(yc)}" r="3" fill="#142044"/>
+ <text x="${fmt(x0-13)}" y="${fmt(y0+20)}" font-size="14">A</text><text x="${fmt(x1+8)}" y="${fmt(y1+20)}" font-size="14">B</text><text x="${fmt(xc)}" y="${fmt(yc-12)}" text-anchor="middle" font-size="14">C</text>
+ <text x="${fmt(ax)}" y="${fmt(ay)}" fill="#b43e2c" font-size="13"> ${A}°</text><text x="${fmt(bx)}" y="${fmt(by)}" fill="#b43e2c" font-size="13" text-anchor="end">${B}°</text><text x="${fmt(cx)}" y="${fmt(cy)}" fill="#b43e2c" font-size="13" text-anchor="middle">${Cang}°</text>`)
+}
 if(labModel===10){let vals=[a,b,v.c],max=Math.max(...vals);return svg(`${vals.map((n,i)=>`<rect x="${100+i*95}" y="${270-n*22}" width="52" height="${n*22}" fill="#3977d9" rx="5"/><text x="${126+i*95}" y="${290}" text-anchor="middle">D${i+1}</text><text x="${126+i*95}" y="${260-n*22}" text-anchor="middle">${n}</text>`).join('')}`)}
 let favorable=Math.min(a,b),total=Math.max(1,b);return svg(`<circle cx="230" cy="165" r="100" fill="#eaf0fb" stroke="#2167d5" stroke-width="2"/><path d="M230 165 L230 65 A100 100 0 ${favorable/total>.5?1:0} 1 ${230+100*Math.sin(2*Math.PI*favorable/total)} ${165-100*Math.cos(2*Math.PI*favorable/total)} Z" fill="#3977d9"/><text x="230" y="300" text-anchor="middle">P(A) = ${favorable}/${total}</text>`)}
 function labReadout(){let v=labValues(),a=v.a,b=v.b;let formula='',cards=[],question='';if(labModel===9){let L=v.ang/360*2*Math.PI*v.r,S=v.ang/360*Math.PI*v.r*v.r;formula='l = (θ/360) · 2πR ; S = (θ/360) · πR²';cards=[['Độ dài cung',L.toFixed(3)],['Diện tích hình quạt',S.toFixed(3)],['Tỉ lệ so với hình tròn',(v.ang/360).toFixed(2)]]}
