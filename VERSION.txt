@@ -1,2 +1,1 @@
-MathBridge Tân Thành v11
-Cập nhật: hoàn thiện mục Tiếng Anh Toán học theo 151 bài học khối 6-9; tổng hợp 1.035 thuật ngữ theo bài; liên kết từ điển đến bài học; bảng từ vựng riêng từng bài; nghe chuẩn/nghe chậm bằng trình duyệt.
+MathBridge Tân Thành v12 — PWA foundation and mobile-first UX\nCập nhật: manifest, biểu tượng ứng dụng, service worker, cài đặt Android/iOS, cache khung ứng dụng và dữ liệu học tập, lối vào theo nhóm người dùng, rà soát chất lượng nội dung. Đang ở nhánh kiểm thử, chưa phát hành production.\n
