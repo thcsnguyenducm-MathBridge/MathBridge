@@ -1,0 +1,53 @@
+# Rà soát chất lượng nội dung và kỹ thuật — MathBridge Tân Thành v12
+
+## 1. Phạm vi dữ liệu đã kiểm kê
+Bản rà soát dựa trên các tệp dữ liệu hiện có trong repository:
+- `data/content.json`
+- `data/vocabulary_by_lesson.json`
+- `data/ppct_2026_2027.json`
+- Tài liệu hướng dẫn Toán bằng tiếng Anh lớp 6, 7, 8, 9 do nhà trường cung cấp.
+
+## 2. Kiểm kê cấu trúc
+| Khối | Số chương | Số bài trong danh mục tiếng Anh |
+|---|---:|---:|
+| 6 | 9 | 43 |
+| 7 | 10 | 37 |
+| 8 | 10 | 39 |
+| 9 | 10 | 32 |
+| **Tổng** | **39** | **151** |
+
+Dữ liệu từ vựng theo bài có 1.268 dòng/lượt thuật ngữ (lớp 6: 326; lớp 7: 320; lớp 8: 315; lớp 9: 307). Đây là số lượt xuất hiện theo bài, không phải số từ khác nhau.
+
+Từ điển tổng hợp có 1.035 dòng theo cặp khối lớp–thuật ngữ; sau chuẩn hóa có khoảng 839 thuật ngữ phân biệt. Các con số này cần được hiểu theo đúng phạm vi thống kê, vì cùng một thuật ngữ có thể xuất hiện ở nhiều khối hoặc nhiều bài.
+
+## 3. Những điểm đã phát hiện cần xử lý
+1. Cả 1.035 dòng từ điển tổng hợp hiện chưa có dữ liệu IPA đã kiểm chứng. Giao diện cần hiển thị trạng thái chưa có IPA, không tự sinh phiên âm.
+2. Có 6 dòng từ vựng theo bài thiếu ví dụ:
+   - Lớp 6: “midpoint of a line segment” — trung điểm của một đoạn thẳng.
+   - Lớp 8: “scale” — tỷ lệ; “axis (plural: axes)” — trục tọa độ; “dependent variable” — biến phụ thuộc; “independent variable” — biến độc lập; “straight line” — đường thẳng.
+3. Hai mục lớp 9 “linear equation” và “square root” có trong từ điển tổng hợp nhưng chưa được gắn với bài học trong dữ liệu từ vựng theo bài.
+4. PPCT 2026–2027 có số tiết/bài phân phối theo tiến trình dạy học, không được đồng nhất với 151 bài trong tài liệu hướng dẫn Toán bằng tiếng Anh. Cần ánh xạ từng nội dung, yêu cầu cần đạt và tiết PPCT trước khi gắn nhãn “đã đối chiếu”.
+
+## 4. Nguyên tắc biên tập nội dung
+- Giữ nguyên thuật ngữ và tổ chức bài học từ tài liệu nguồn khi trích xuất.
+- Không tự thêm IPA nếu chưa đối chiếu từ điển phát âm đáng tin cậy.
+- Ví dụ bổ sung phải được giáo viên Toán/tiếng Anh kiểm tra và ghi nhận nguồn hoặc trạng thái biên soạn.
+- Bài mẫu, câu hỏi tự sinh, giáo án mẫu và phiếu bài tập không được giới thiệu là đề/đáp án chính thức.
+- Nên gắn nhãn nội dung: “Trích từ tài liệu nhà trường”, “Đã đối chiếu SGK/PPCT”, “Giáo viên biên soạn”, “Mẫu tham khảo”, “Cần rà soát”.
+
+## 5. PWA và bảo mật
+- Đã thêm manifest, SVG app icon, service worker, cache shell và cache dữ liệu cùng origin.
+- Cache ngoại tuyến không bao gồm CDN bên ngoài; xuất PowerPoint qua thư viện CDN có thể vẫn cần Internet.
+- Chưa có xác thực người dùng, phân quyền thật, cơ sở dữ liệu máy chủ, sao lưu hoặc đồng bộ tiến độ.
+- Không lưu hoặc công khai hồ sơ cá nhân, điểm số hay dữ liệu định danh học sinh trước khi hoàn thiện kiểm soát truy cập và bảo vệ dữ liệu.
+
+## 6. Việc cần kiểm thử trước phát hành
+- Triển khai preview qua HTTPS.
+- Kiểm tra cài đặt trên Android Chrome và iPhone Safari.
+- Kiểm tra biểu tượng, tên ứng dụng, chế độ standalone, cập nhật service worker và tải lại phiên bản mới.
+- Thử mở lại khi offline; xác nhận các phần cần mạng hiển thị thông báo phù hợp.
+- Kiểm tra toàn bộ điều hướng, tìm kiếm, từ điển, bài học, soạn giáo án, PowerPoint, thư viện, Math Lab, bài tập và in phiếu trên màn hình nhỏ.
+- Đối chiếu nội dung các bài với tài liệu nguồn trước khi chuyển nhãn sang “đã kiểm chứng”.
+
+## 7. Kết luận
+v12 hiện là nhánh nâng cấp và kiểm thử. Việc thêm PWA không đồng nghĩa website đã được phát hành/cài đặt thành công trên thiết bị. Chỉ xác nhận khả năng cài sau khi triển khai HTTPS và kiểm thử trên thiết bị thật.
