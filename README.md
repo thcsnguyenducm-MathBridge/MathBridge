@@ -87,3 +87,11 @@ Giao diện được thiết kế lại theo mẫu tham chiếu: tab Theo bài h
 - Các mục từ vựng chưa có IPA/ví dụ hoặc chưa gắn được với bài học được liệt kê trong `QUALITY_AUDIT_V12.md`; không tự suy diễn thành dữ liệu đã kiểm chứng.
 - Chưa bật đăng nhập, phân quyền, đồng bộ kết quả hoặc lưu dữ liệu học sinh trên máy chủ. Không nhập thông tin cá nhân nhạy cảm của học sinh vào website cho đến khi hoàn tất xác thực, cơ sở dữ liệu và chính sách bảo vệ dữ liệu.
 - Trước khi đưa lên website chính thức, cần deploy preview HTTPS và kiểm thử thực tế trên Android Chrome, iPhone Safari, máy tính; kiểm tra cập nhật service worker, cài đặt, cache, điều hướng và các chức năng hiện hữu.
+
+
+## v12.1 — Bổ sung nội dung và theo dõi tiến độ
+- Bổ sung ví dụ tiếng Anh cho các dòng từ vựng bị thiếu; từ “scale” được cập nhật tại các bài có xuất hiện trong lớp 6 và lớp 8.
+- Liên kết mục từ điển lớp 9 “linear equation” tới Bài 1 (linear equations and systems in two variables), “square root” tới Bài 7 (square roots and square root expressions).
+- Bổ sung đánh dấu hoàn thành bài học và thanh tiến độ 151 bài. Dữ liệu tiến độ hiện chỉ lưu cục bộ trên trình duyệt, chưa đồng bộ.
+- Bổ sung supabase/schema.sql làm cấu trúc khởi tạo an toàn cho hồ sơ, tiến độ và kết quả luyện tập; bật RLS và chính sách truy cập theo người dùng.
+- CHƯA HOÀN TẤT: 1.035 dòng từ điển chưa có IPA được kiểm chứng. Chưa kích hoạt đăng nhập và đồng bộ trực tuyến vì chưa có Supabase Project URL và anon key của trường. Không đưa service-role key vào frontend.
