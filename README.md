@@ -35,7 +35,7 @@ HTML, CSS, JavaScript thuần; không cần build step. Có thể triển khai t
 Mục Chương trình dùng tab Khối lớp 6-9, danh sách chương và từng bài học; mỗi bài có nút Từ vựng và Thiết kế theo bố cục tham chiếu do người dùng cung cấp.
 
 ## Thiết kế kế hoạch bài dạy v3
-Đã bổ sung form chọn khối/chương/bài, thời lượng, mức độ tích hợp tiếng Anh, tiết PPCT, giáo viên, ngôn ngữ hiển thị, mục tiêu bổ sung; tạo bản KHBD, bản tiếng Anh, phiếu bài tập, nhập dữ liệu SGK JSON và xuất tệp Word/ in PDF.
+Đã bổ sung form chọn khối/chương/bài, thời lượng, mức độ tích hợp tiếng Anh, tiết PPCT, giáo viên, ngôn ngữ hiển thị, mục tiêu bổ sung; tạo bản KHBD, bản tiếng Anh, phiếu bài tập, nhập dữ liệu SGK JSON và xuất tệp Word .docx có thể chỉnh sửa/ in PDF. Bộ xuất .docx được tạo trực tiếp trên trình duyệt, không cần thư viện CDN bên ngoài.
 
 ## PowerPoint Studio v4
 Giao diện studio theo quy trình 6 bước: chọn bài/nhập giáo án, phân tích mục tiêu và kiến thức, cấu hình ngôn ngữ/số slide/template, biên tập kịch bản, chỉnh sửa và xem trước, xuất PowerPoint .pptx. Có 6 template, 3 tab (Thiết kế bài giảng, My Lessons, Hướng dẫn). My Lessons lưu cục bộ trên trình duyệt. Xuất .pptx sử dụng PptxGenJS từ CDN; cần kết nối Internet khi xuất. PDF/DOCX/PPTX upload chưa được trích xuất tự động trong bản này; hỗ trợ TXT và dán nội dung.
@@ -95,3 +95,10 @@ Giao diện được thiết kế lại theo mẫu tham chiếu: tab Theo bài h
 - Bổ sung đánh dấu hoàn thành bài học và thanh tiến độ 151 bài. Dữ liệu tiến độ hiện chỉ lưu cục bộ trên trình duyệt, chưa đồng bộ.
 - Bổ sung supabase/schema.sql làm cấu trúc khởi tạo an toàn cho hồ sơ, tiến độ và kết quả luyện tập; bật RLS và chính sách truy cập theo người dùng.
 - CHƯA HOÀN TẤT: 1.035 dòng từ điển chưa có IPA được kiểm chứng. Chưa kích hoạt đăng nhập và đồng bộ trực tuyến vì chưa có Supabase Project URL và anon key của trường. Không đưa service-role key vào frontend.
+
+
+## Cập nhật bộ xuất giáo án Word — 19/12/2026
+- Đã thay bộ xuất HTML giả lập .doc bằng gói Office Open XML .docx thực, tạo trực tiếp trong trình duyệt.
+- Tệp .docx giữ cấu trúc tiêu đề, đoạn văn, chữ đậm/nghiêng, bảng và ngắt trang theo tiết; dùng Times New Roman cỡ 13pt, khổ A4.
+- Hai nút tải giáo án và phiếu bài tập đều xuất .docx; không phụ thuộc CDN.
+- Cần kiểm thử mở tệp trên Microsoft Word và LibreOffice ở bước preview trước khi phát hành.
