@@ -11,7 +11,23 @@ ${[['1','Chọn bài trong chương trình','Xem từ vựng, nghe phát âm và
 <h3 class="sub-title">Học liệu theo khối lớp</h3><div class="grid cards">${[6,7,8,9].map(g=>{let x=DATA.grades[g];return `<article class="card grade-card"><span class="pill">THCS</span><h3>Lớp ${g}</h3><div class="meta">${x.chapters.length} chương · ${x.lesson_count} bài</div><button class="btn" onclick="openGrade(${g})">Mở học liệu</button></article>`}).join('')}</div>
 <h3 class="sub-title">Công cụ cho thầy cô và học sinh</h3><div class="grid tools">${[['Aa','Từ điển Toán Anh–Việt','Tra cứu thuật ngữ, ví dụ và nghe phát âm.','dictionary'],['△','Math Lab','Công cụ tính toán và kí hiệu Toán học.','lab'],['✓','Bài tập tương tác','Câu hỏi mẫu có phản hồi ngay.','quiz'],['▣','Thiết kế kế hoạch bài dạy','Khung tham khảo giáo án và hoạt động.','lessonplan']].map(t=>`<article class="card tool-card"><div class="iconbox">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><button class="btn" data-view="${t[3]}">Mở</button></article>`).join('')}</div>`}
 function curriculum(){return `<section class="page-banner"><div><h2>Chương trình</h2><p>Các chương và bài học theo bộ sách Kết nối tri thức với cuộc sống</p></div><button class="btn gold-btn" data-view="lessonplan">＋ Thiết kế kế hoạch bài dạy</button></section><div class="grade-tabs" id="gradeTabs">${[6,7,8,9].map(g=>`<button class="grade-tab ${g===6?'active':''}" data-grade="${g}" onclick="openGrade(${g})">Khối lớp ${g}</button>`).join('')}</div><div id="gradeDetail"></div>`}
-function openGrade(g){const detail=$('#gradeDetail');if(!detail){render('curriculum');return openGrade(g)}document.querySelectorAll('.grade-tab').forEach(b=>b.classList.toggle('active',Number(b.dataset.grade)===g));const grade=DATA.grades[String(g)];detail.innerHTML=`<div class="curriculum-meta"><b>Toán lớp ${g}</b><span>${grade.chapters.length} chương · ${grade.lesson_count} bài học</span></div>${grade.chapters.map((c,i)=>`<section class="curriculum-chapter"><h3>Chương ${i+1}. ${c.title.replace(/^Chapter\s*\d+\.\s*/i,'')}</h3><div class="curriculum-lessons">${c.lessons.map(l=>`<div class="curriculum-lesson"><span class="lesson-name">Bài ${l.number}. ${l.title}</span><div class="lesson-actions"><button class="outline-btn" onclick="openLessonVocab(${g},${l.number},${JSON.stringify(l.title).replace(/"/g,'&quot;')})">📖 Từ vựng (${g})</button><button class="outline-btn" onclick="showLesson(${g},${l.number})">Thiết kế</button></div></div>`).join('')}</div></section>`).join('')}`;window.scrollTo({top:0,behavior:'smooth'})}
+function openGrade(g){
+ const detail=$('#gradeDetail');
+ if(!detail){render('curriculum');return openGrade(g)}
+ document.querySelectorAll('.grade-tab').forEach(b=>b.classList.toggle('active',Number(b.dataset.grade)===g));
+ const grade=DATA.grades[String(g)];
+ const vocabGradeData=VOCAB?.grades?.[String(g)];
+ const lessonVocabCount=(lessonNumber)=>{
+   const record=vocabGradeData?.lessons?.find(item=>{
+     const match=String(item.lesson||'').match(/LESSON\\s+(\\d+)/i);
+     return match && Number(match[1])===Number(lessonNumber);
+   });
+   // Đếm theo các thuật ngữ thực tế được lưu cho bài, không dùng số khối lớp làm số mặc định.
+   return Array.isArray(record?.vocabulary_rows) ? record.vocabulary_rows.length : 0;
+ };
+ detail.innerHTML=`<div class="curriculum-meta"><b>Toán lớp ${g}</b><span>${grade.chapters.length} chương · ${grade.lesson_count} bài học</span></div>${grade.chapters.map((c,i)=>`<section class="curriculum-chapter"><h3>Chương ${i+1}. ${c.title.replace(/^Chapter\\s*\\d+\\.\\s*/i,'')}</h3><div class="curriculum-lessons">${c.lessons.map(l=>{const count=lessonVocabCount(l.number);return `<div class="curriculum-lesson"><span class="lesson-name">Bài ${l.number}. ${l.title}</span><div class="lesson-actions"><button class="outline-btn" onclick="openLessonVocab(${g},${l.number},${JSON.stringify(l.title).replace(/"/g,'&quot;')})">📖 Từ vựng (${count})</button><button class="outline-btn" onclick="showLesson(${g},${l.number})">Thiết kế</button></div></div>`}).join('')}</div></section>`).join('')}`;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 let vocabGrade=6,vocabLesson=1,vocabTitle='';
 function escHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function openLessonVocab(g,n,title){vocabGrade=Number(g);vocabLesson=Number(n);vocabTitle=title||'';render('lessonvocab');}
