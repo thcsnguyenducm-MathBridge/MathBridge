@@ -102,3 +102,9 @@ Giao diện được thiết kế lại theo mẫu tham chiếu: tab Theo bài h
 - Tệp .docx giữ cấu trúc tiêu đề, đoạn văn, chữ đậm/nghiêng, bảng và ngắt trang theo tiết; dùng Times New Roman cỡ 13pt, khổ A4.
 - Hai nút tải giáo án và phiếu bài tập đều xuất .docx; không phụ thuộc CDN.
 - Cần kiểm thử mở tệp trên Microsoft Word và LibreOffice ở bước preview trước khi phát hành.
+
+
+## Kiểm tra chất lượng tự động
+- Đã bổ sung workflow GitHub Actions `.github/workflows/quality-check.yml` để kiểm tra cú pháp JavaScript, cú pháp JSON và tính toàn vẹn các tệp chính khi push hoặc tạo pull request.
+- Script `scripts/quality-check.mjs` kiểm tra các tệp lõi, tài nguyên PWA, biểu tượng trong manifest và các thành phần xuất DOCX.
+- Workflow đã được thêm vào nhánh audit; cần xác nhận Actions được bật và có lần chạy xanh trong GitHub trước khi xem đây là kiểm thử tự động đã thông qua.
