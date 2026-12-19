@@ -304,3 +304,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .role-entry-card h3{font-size:18px;margin:8px 0;color:var(--ink)}
 .role-entry-card p{font-size:13px;line-height:1.65;color:var(--muted);min-height:44px}
 @media(max-width:720px){.role-entry{grid-template-columns:1fr;gap:10px}.role-entry-card{padding:16px}.role-entry-card p{min-height:0}}
+
+/* v12.1: student progress panel */
+.progress-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 28px;padding:18px 20px}
+.progress-panel h3{margin:5px 0;font-size:18px;color:var(--ink)}
+.progress-panel p{margin:4px 0 10px;font-size:12px}
+.progress-track{height:8px;background:var(--blue2);border-radius:10px;overflow:hidden;max-width:420px}
+.progress-track span{display:block;width:0;height:100%;background:var(--blue);border-radius:10px;transition:width .2s}
+.progress-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 10px}
+@media(max-width:720px){.progress-panel{align-items:flex-start;flex-direction:column;padding:16px}.progress-track{width:100%}}
