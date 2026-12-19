@@ -68,7 +68,20 @@ async function init(){
  registerAppWorker();
 }
 function bindNav(){document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.view);document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===b.dataset.view));$('#mainNav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}))}
-function render(view){currentView=view;document.body.classList.toggle('dictionary-mode',view==='dictionary');const map={home:home,curriculum:curriculum,dictionary:dictionary,lessonvocab:lessonVocabulary,worksheets:worksheets,quiz:quiz,lab:lab,lessonplan:lessonplan,slides:slides,library:library,training:training,sources:sources};root.innerHTML=(map[view]||home)();bindDynamic();if(view==='curriculum')openGrade(6)}
+function render(view){currentView=view;document.body.classList.toggle('dictionary-mode',view==='dictionary');const map={home:home,curriculum:curriculum,dictionary:dictionary,lessonvocab:lessonVocabulary,worksheets:worksheets,quiz:quiz,lab:lab,lessonplan:lessonplan,slides:slides,library:library,training:training,sources:sources,about:about};root.innerHTML=(map[view]||home)();bindDynamic();if(view==='curriculum')openGrade(6)}
+function about(){
+ const lessons=Object.values(DATA.grades).reduce((n,g)=>n+g.lesson_count,0);
+ const terms=DATA.dictionary?.length||0;
+ const samples=Object.values(sampleLessons||{}).reduce((n,a)=>n+(a?.length||0),0);
+ return `<section class="about-hero"><div class="about-kicker">Sản phẩm của Trường THCS Tân Thành · Việt Nam</div><h1>Cầu nối giữa Toán và tiếng Anh</h1><p>MathBridge giúp giáo viên Toán chuẩn bị, tổ chức và phát triển bài dạy bằng tiếng Anh: từ vựng có phiên âm và âm thanh, kế hoạch bài dạy 4 bước, trình chiếu, mô phỏng và bài tập tương tác.</p></section>
+ <section class="panel about-panel"><h2>Trang gồm những gì</h2><ul class="about-feature-list"><li>${lessons} bài học của lớp 6–9 theo chương trình MathBridge và bộ sách Kết nối tri thức với cuộc sống.</li><li>${terms.toLocaleString('vi-VN')} mục từ vựng Toán học Anh–Việt, hỗ trợ tra cứu và nghe phát âm.</li><li>${samples} bài mẫu tham khảo được tổ chức theo khối lớp.</li><li>Các mô phỏng và công cụ thực hành trong Math Lab.</li><li>Bài tập tương tác, phiếu bài tập song ngữ và tập huấn giáo viên.</li></ul></section>
+ <section class="panel about-panel"><h2>Nguyên tắc</h2><ul class="about-feature-list"><li>Tiếng Anh phục vụ việc học Toán, không thay thế Toán.</li><li>Bám sát thuật ngữ và nội dung trong tài liệu nguồn được sử dụng.</li><li>Giáo viên luôn là người kiểm tra và quyết định nội dung cuối cùng.</li><li>MathBridge là công cụ hỗ trợ; người dùng cần đối chiếu học liệu với chương trình và tài liệu chính thức.</li></ul></section>
+ <section class="panel about-panel about-contact"><img src="assets/logo-thcs-tan-thanh.png" alt="Logo Trường THCS Tân Thành"><h2>Giới thiệu và liên hệ</h2><h3>Thầy Ninh Ngọc Vinh</h3><p>Trường THCS Tân Thành</p><p>Điện thoại: <a href="tel:0913853084">0913853084</a></p><p>Email: <a href="mailto:ninhngocvinh@gmail.com">ninhngocvinh@gmail.com</a></p><p class="about-muted">Mọi góp ý, đề xuất bổ sung bài học, thuật ngữ, lỗi phiên âm hoặc nội dung cần điều chỉnh, xin gửi thông tin qua phần góp ý bên dưới hoặc liên hệ trực tiếp.</p></section>
+ <section class="panel about-panel"><h2>Góp ý cho trang</h2><p class="about-muted">Ghi góp ý (thiếu từ vựng, lỗi phiên âm, bài cần bổ sung...). Nội dung được lưu trên thiết bị này; tải về để gửi cho người quản lý trang.</p><textarea id="aboutFeedback" class="about-feedback" placeholder="Góp ý của bạn..."></textarea><div class="about-feedback-actions"><button class="btn primary" id="saveAboutFeedback">Lưu góp ý</button><button class="btn" id="downloadAboutFeedback">Tải về .txt</button><span id="aboutFeedbackStatus" class="muted" aria-live="polite"></span></div></section>`;
+}
+function aboutFeedbackText(){return ['GÓP Ý CHO MATHBRIDGE TÂN THÀNH','Người gửi:','Ngày: '+new Date().toLocaleString('vi-VN'),'Nội dung góp ý:',document.getElementById('aboutFeedback')?.value||''].join('\n');}
+function saveAboutFeedback(){try{localStorage.setItem('mathbridge_about_feedback',aboutFeedbackText());const s=document.getElementById('aboutFeedbackStatus');if(s)s.textContent='Đã lưu góp ý trên thiết bị này.';}catch(e){const s=document.getElementById('aboutFeedbackStatus');if(s)s.textContent='Không thể lưu trên thiết bị này.';}}
+function downloadAboutFeedback(){const blob=new Blob([aboutFeedbackText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Gop_y_MathBridge_Tan_Thanh.txt';a.click();URL.revokeObjectURL(url);}
 function sources(){
  const vocab=VOCAB?.grades||{};
  const rows=[6,7,8,9].map(g=>{
@@ -446,6 +459,7 @@ function openLibrarySample(i){const x=sampleLessons[libraryGrade][i];librarySele
 
 function globalSearch(){const q=$('#globalSearch').value.trim();if(!q)return;render('dictionary');$('#dictSearch').value=q;activeDictGrade=$('#gradeFilter').value;renderDict()}
 function bindDynamic(){
+if(currentView==='about'){const saved=localStorage.getItem('mathbridge_about_feedback')||'';const match=saved.match(/Nội dung góp ý:\n([\s\S]*)$/);if(match&&$('#aboutFeedback'))$('#aboutFeedback').value=match[1];$('#saveAboutFeedback')?.addEventListener('click',saveAboutFeedback);$('#downloadAboutFeedback')?.addEventListener('click',downloadAboutFeedback);}
 if(currentView==='training'){const saved=localStorage.getItem('mathbridge_training_activity');if(saved){const match=saved.match(/Kế hoạch của giáo viên:\n([\s\S]*)$/);if(match&&$('#trainingTeacherPlan'))$('#trainingTeacherPlan').value=match[1];}$('#saveTraining')?.addEventListener('click',saveTrainingActivity);$('#downloadTraining')?.addEventListener('click',downloadTrainingActivity);}
 
 if(currentView==='worksheets'){wsBind()}
