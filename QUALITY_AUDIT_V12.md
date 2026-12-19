@@ -58,3 +58,10 @@ v12 hiện là nhánh nâng cấp và kiểm thử. Việc thêm PWA không đ�
 - Có cấu trúc tiêu đề, đoạn, bảng, chữ đậm/nghiêng và ngắt trang giữa các tiết; định dạng mặc định Times New Roman 13pt, khổ A4.
 - Đã kiểm tra cú pháp JavaScript và kiểm tra tĩnh các thành phần gói ZIP/XML trong mã nguồn.
 - CHƯA kiểm thử mở tệp bằng Microsoft Word/LibreOffice thực tế; cần kiểm tra ở môi trường preview trước khi tuyên bố hoàn tất phát hành.
+
+
+## 10. Kiểm thử tự động trước Preview
+- Đã thêm `.github/workflows/quality-check.yml` và `scripts/quality-check.mjs` trên nhánh audit.
+- Phạm vi kiểm tra: `node --check app.js`, parse JSON của dữ liệu/manifest, sự tồn tại của tệp lõi và icon, sự đồng bộ APP_SHELL với service worker, và sự hiện diện của bộ xuất DOCX.
+- Tại thời điểm rà soát, chưa nhận được workflow run cho commit mới; chưa thể đánh dấu CI là PASS. Cần xác nhận GitHub Actions đã bật và có run thành công.
+- Kiểm thử giao diện trên trình duyệt, mở tệp DOCX bằng Word/LibreOffice và deploy Preview HTTPS vẫn chưa thực hiện trong môi trường này.
