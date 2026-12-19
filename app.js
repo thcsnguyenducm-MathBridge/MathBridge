@@ -320,7 +320,7 @@ function planText(p,english=false){
  const lessonTerms=(DATA.dictionary||[]).filter(x=>Number(x.grade)===Number(p.g)&&Array.isArray(x.lessons)&&x.lessons.some(l=>Number(l.number)===Number(p.n)));
  const vocab=lessonTerms.map(x=>({en:x.term,vi:x.vi,example:x.example||'',ipa:x.ipa||''}));
  const candidates=(PPCT[String(p.g)]?.lessons||[]).map(item=>{
-   const target=words(p.title+' '+p.chapter);
+   const target=words(p.title+' '+p.chapter+' '+lessonTerms.map(x=>x.vi).join(' '));
    const hay=new Set(words(item.title+' '+item.outcomes));
    const score=target.reduce((n,w)=>n+(hay.has(w)?1:0),0);
    return {...item,_score:score};
