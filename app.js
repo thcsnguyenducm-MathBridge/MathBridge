@@ -68,7 +68,32 @@ async function init(){
  registerAppWorker();
 }
 function bindNav(){document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.view);document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===b.dataset.view));$('#mainNav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}))}
-function render(view){currentView=view;document.body.classList.toggle('dictionary-mode',view==='dictionary');const map={home:home,curriculum:curriculum,dictionary:dictionary,lessonvocab:lessonVocabulary,worksheets:worksheets,quiz:quiz,lab:lab,lessonplan:lessonplan,slides:slides,library:library};root.innerHTML=(map[view]||home)();bindDynamic();if(view==='curriculum')openGrade(6)}
+function render(view){currentView=view;document.body.classList.toggle('dictionary-mode',view==='dictionary');const map={home:home,curriculum:curriculum,dictionary:dictionary,lessonvocab:lessonVocabulary,worksheets:worksheets,quiz:quiz,lab:lab,lessonplan:lessonplan,slides:slides,library:library,training:training};root.innerHTML=(map[view]||home)();bindDynamic();if(view==='curriculum')openGrade(6)}
+function training(){
+ return `<section class="page-banner"><div><h2>Tập huấn giáo viên</h2><p>Thiết kế hoạt động song ngữ theo ba mức sử dụng tiếng Anh.</p></div><button class="btn gold-btn" onclick="render('lessonplan')">＋ Thiết kế kế hoạch bài dạy</button></section>
+ <section class="panel training-panel"><div class="training-fields">
+ <label>Chủ đề thực hành<select id="trainingTopic"><option value="fractions">6 · Phân số: quy đồng mẫu số</option></select></label>
+ <label>Mức sử dụng tiếng Anh<select id="trainingLevel"><option value="A">Mức 1 · Làm quen tiếng Anh</option><option value="B" selected>Mức 2 · Tiếng Anh tích hợp</option><option value="C">Mức 3 · Tăng cường tiếng Anh</option></select></label></div>
+ <div id="trainingActivity"><h2>Thiết kế một hoạt động song ngữ</h2><p class="training-description" id="trainingDescription">Học sinh làm việc theo cặp và trình bày bằng tiếng Anh với khung câu. Chỉ dùng tiếng Việt để giải thích thuật ngữ chính.</p>
+ <h3>Nhiệm vụ Toán học</h3><p class="training-english">Calculate 3/4 − 2/3. Explain why we need a common denominator.</p><div class="training-audio"><button class="audio-btn" onclick="speak('Calculate three fourths minus two thirds. Explain why we need a common denominator.')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('Calculate three fourths minus two thirds. Explain why we need a common denominator.')">Nghe chậm</button></div><p class="training-vietnamese">Tính 3/4 − 2/3. Giải thích vì sao cần quy đồng.</p>
+ <h3>Câu hỏi trên lớp</h3><p class="training-english">Why do we need a common denominator?</p><div class="training-audio"><button class="audio-btn" onclick="speak('Why do we need a common denominator?')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('Why do we need a common denominator?')">Nghe chậm</button></div><p class="training-vietnamese">Vì sao cần mẫu số chung?</p>
+ <h3>Khung câu</h3><ul class="training-frames"><li>We need a common denominator because ...</li><li>First we rewrite ... as ... Then we subtract the numerators.</li></ul>
+ <details class="training-solution"><summary>▶ Xem lời giải và gợi ý diễn đạt</summary><ol><li>The common denominator of 4 and 3 is 12.</li><li>3/4 = 9/12 and 2/3 = 8/12.</li><li>9/12 − 8/12 = 1/12.</li></ol><div class="training-tags"><span>common denominator</span><span>numerator</span><span>equivalent fractions</span></div></details></div>
+ <label class="training-teacher-label">Kế hoạch của giáo viên<textarea id="trainingTeacherPlan" placeholder="Ghi cách giao nhiệm vụ, hỗ trợ ngôn ngữ và sản phẩm cần quan sát."></textarea></label>
+ <div class="training-actions"><button class="btn primary" id="saveTraining">Lưu hoạt động</button><button class="btn" id="downloadTraining">Tải hoạt động .txt</button><span id="trainingStatus" class="muted" aria-live="polite"></span></div></section>`;
+}
+function trainingText(){
+ const level=document.getElementById('trainingLevel');
+ const topic=document.getElementById('trainingTopic');
+ const plan=document.getElementById('trainingTeacherPlan');
+ return ['MATHBRIDGE TÂN THÀNH – TẬP HUẤN GIÁO VIÊN','Chủ đề: '+(topic?.selectedOptions[0]?.textContent||''),'Mức sử dụng tiếng Anh: '+(level?.selectedOptions[0]?.textContent||''),'Nhiệm vụ Toán học: Calculate 3/4 − 2/3. Explain why we need a common denominator.','Câu hỏi trên lớp: Why do we need a common denominator?','Khung câu: We need a common denominator because ... / First we rewrite ... as ... Then we subtract the numerators.','Lời giải: 3/4 = 9/12; 2/3 = 8/12; 9/12 − 8/12 = 1/12.','Kế hoạch của giáo viên:',plan?.value||''].join('\n');
+}
+function saveTrainingActivity(){
+ try{localStorage.setItem('mathbridge_training_activity',trainingText());const s=document.getElementById('trainingStatus');if(s)s.textContent='Đã lưu hoạt động trên thiết bị này.';}catch(e){const s=document.getElementById('trainingStatus');if(s)s.textContent='Không thể lưu trên thiết bị này.';}
+}
+function downloadTrainingActivity(){
+ const blob=new Blob([trainingText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MathBridge_Tap_huan_giao_vien.txt';a.click();URL.revokeObjectURL(url);
+}
 function home(){return `<section class="role-entry" aria-label="Lối vào theo nhóm người dùng">
 <div class="role-entry-card"><span class="role-kicker">DÀNH CHO HỌC SINH</span><h3>Học Toán bằng tiếng Anh</h3><p>Tra từ vựng theo bài, luyện tập tương tác và khám phá Math Lab.</p><button class="btn primary" data-view="curriculum">Vào học tập →</button></div>
 <div class="role-entry-card"><span class="role-kicker">DÀNH CHO GIÁO VIÊN</span><h3>Thiết kế học liệu</h3><p>Tham khảo kế hoạch bài dạy, tạo trình chiếu và phiếu bài tập.</p><button class="btn primary" data-view="lessonplan">Vào công cụ giáo viên →</button></div>
@@ -408,6 +433,8 @@ function openLibrarySample(i){const x=sampleLessons[libraryGrade][i];librarySele
 
 function globalSearch(){const q=$('#globalSearch').value.trim();if(!q)return;render('dictionary');$('#dictSearch').value=q;activeDictGrade=$('#gradeFilter').value;renderDict()}
 function bindDynamic(){
+if(currentView==='training'){const saved=localStorage.getItem('mathbridge_training_activity');if(saved){const match=saved.match(/Kế hoạch của giáo viên:\n([\s\S]*)$/);if(match&&$('#trainingTeacherPlan'))$('#trainingTeacherPlan').value=match[1];}$('#saveTraining')?.addEventListener('click',saveTrainingActivity);$('#downloadTraining')?.addEventListener('click',downloadTrainingActivity);}
+
 if(currentView==='worksheets'){wsBind()}
 if($('#markLessonDone')) $('#markLessonDone').onclick = () => saveLessonProgress(Number($('#markLessonDone').dataset.grade), Number($('#markLessonDone').dataset.lesson));
 if(currentView==='quiz'){if($('#iqGrade'))$('#iqGrade').onchange=e=>{iqGrade=Number(e.target.value);iqLesson=0;$('#iqLesson').innerHTML=iqLessons[iqGrade].map((x,i)=>`<option value="${i}">${i+1}. ${x}</option>`).join('')};if($('#iqLesson'))$('#iqLesson').onchange=e=>iqLesson=Number(e.target.value);if($('#iqStart'))$('#iqStart').onclick=()=>{iqQuestionIndex=0;iqScore=0;iqMakeVocab()};if($('#iqMathCheck'))$('#iqMathCheck').onclick=iqCheckMath;if($('#iqMathNew'))$('#iqMathNew').onclick=iqNewMath;if($('#iqMathAnswer'))$('#iqMathAnswer').onkeydown=e=>{if(e.key==='Enter')iqCheckMath()};document.querySelector('[data-speak-math]')?.addEventListener('click',()=>iqSpeak(iqMath?.eq||'Solve four x plus six equals fourteen',false));document.querySelector('[data-speak-math-slow]')?.addEventListener('click',()=>iqSpeak(iqMath?.eq||'Solve four x plus six equals fourteen',true));iqNewMath()}
