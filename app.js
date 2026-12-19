@@ -300,7 +300,7 @@ function lessonplan(){return `<section class="page-banner"><div><h2>Thiết kế
 <label>Bài / chủ đề (theo PPCT)<select id="lpLesson"></select></label>
 <label>Thời lượng mỗi tiết (phút)<select id="lpDuration">${[35,40,45,50].map(n=>`<option ${n===45?'selected':''}>${n}</option>`).join('')}</select></label>
 <label>Trình độ lớp<select id="lpLevel"><option value="A">Mức A – Làm quen tiếng Anh</option><option value="B" selected>Mức B – Tiếng Anh được tích hợp</option><option value="C">Mức C – Tăng cường tiếng Anh</option></select></label>
-<label>Tiết (theo PPCT)<input id="lpPeriod" type="number" min="1" placeholder="Ví dụ: 21"></label>
+<div class="ppct-note" id="lpPeriodInfo">Số tiết và tuần được lấy tự động từ PPCT của bài/chủ đề đã chọn.</div>
 <label>Giáo viên<input id="lpTeacher" placeholder="Họ và tên"></label>
 <label>Bản KHBD hiển thị<select id="lpLanguage"><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option><option value="bi">Song ngữ Việt – Anh</option></select></label>
 <label>Mục tiêu<input id="lpObjective" placeholder="Nhập mục tiêu bổ sung (nếu có)"></label>
