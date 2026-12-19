@@ -19,13 +19,13 @@ function openGrade(g){
  const vocabGradeData=VOCAB?.grades?.[String(g)];
  const lessonVocabCount=(lessonNumber)=>{
    const record=vocabGradeData?.lessons?.find(item=>{
-     const match=String(item.lesson||'').match(/LESSON\\s+(\\d+)/i);
+     const match=String(item.lesson||'').match(/LESSON\s+(\d+)/i);
      return match && Number(match[1])===Number(lessonNumber);
    });
    // Đếm theo các thuật ngữ thực tế được lưu cho bài, không dùng số khối lớp làm số mặc định.
    return Array.isArray(record?.vocabulary_rows) ? record.vocabulary_rows.length : 0;
  };
- detail.innerHTML=`<div class="curriculum-meta"><b>Toán lớp ${g}</b><span>${grade.chapters.length} chương · ${grade.lesson_count} bài học</span></div>${grade.chapters.map((c,i)=>`<section class="curriculum-chapter"><h3>Chương ${i+1}. ${c.title.replace(/^Chapter\\s*\\d+\\.\\s*/i,'')}</h3><div class="curriculum-lessons">${c.lessons.map(l=>{const count=lessonVocabCount(l.number);return `<div class="curriculum-lesson"><span class="lesson-name">Bài ${l.number}. ${l.title}</span><div class="lesson-actions"><button class="outline-btn" onclick="openLessonVocab(${g},${l.number},${JSON.stringify(l.title).replace(/"/g,'&quot;')})">📖 Từ vựng (${count})</button><button class="outline-btn" onclick="showLesson(${g},${l.number})">Thiết kế</button></div></div>`}).join('')}</div></section>`).join('')}`;
+ detail.innerHTML=`<div class="curriculum-meta"><b>Toán lớp ${g}</b><span>${grade.chapters.length} chương · ${grade.lesson_count} bài học</span></div>${grade.chapters.map((c,i)=>`<section class="curriculum-chapter"><h3>Chương ${i+1}. ${c.title.replace(/^Chapter\s*\d+\.\s*/i,'')}</h3><div class="curriculum-lessons">${c.lessons.map(l=>{const count=lessonVocabCount(l.number);return `<div class="curriculum-lesson"><span class="lesson-name">Bài ${l.number}. ${l.title}</span><div class="lesson-actions"><button class="outline-btn" onclick="openLessonVocab(${g},${l.number},${JSON.stringify(l.title).replace(/"/g,'&quot;')})">📖 Từ vựng (${count})</button><button class="outline-btn" onclick="showLesson(${g},${l.number})">Thiết kế</button></div></div>`}).join('')}</div></section>`).join('')}`;
  window.scrollTo({top:0,behavior:'smooth'});
 }
 let vocabGrade=6,vocabLesson=1,vocabTitle='';
