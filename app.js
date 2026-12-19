@@ -100,69 +100,35 @@ function escHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 function openLessonVocab(g,n,title){vocabGrade=Number(g);vocabLesson=Number(n);vocabTitle=title||'';render('lessonvocab');}
 function lessonVocabulary(){
  const grade=VOCAB?.grades?.[String(vocabGrade)];
- const record=grade?.lessons?.find(x=>{const m=String(x.lesson||'').match(/LESSON\s+(\d+)/i);return m&&Number(m[1])===vocabLesson;});
+ const record=grade?.lessons?.find(x=>{const m=String(x.lesson||'').match(/LESSON\\s+(\\d+)/i);return m&&Number(m[1])===vocabLesson;});
  const title=record?.lesson||vocabTitle||`Bài ${vocabLesson}`;
  const rows=record?.vocabulary_rows||[];
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const body=rows.length?`<div class="dict-table-wrap"><table class="dict-table lesson-vocabulary-table"><thead><tr><th>Thuật ngữ tiếng Anh</th><th>Nghĩa tiếng Việt</th><th>Ví dụ trong bài</th><th>Nghe</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${safe(r.term)}</b><div class="ipa">${safe(r.ipa||'IPA đang cập nhật')}</div></td><td>${safe(r.vi)}</td><td>${safe(r.example||'')}</td><td><button class="audio-btn" onclick="speak('${safe(r.term).replace(/'/g,"\\'")}')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('${safe(r.term).replace(/'/g,"\\'")}')">Nghe chậm</button> \${cambridgeLookupLinks(r.term)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="notice">Bài này chưa có bảng từ vựng được trích xuất từ tài liệu nguồn. Cần đối chiếu tài liệu gốc trước khi bổ sung.</div>`;
- return `<section class="page-banner"><div><h2>Từ vựng theo bài học</h2><p>Thuật ngữ trích từ mục Key Vocabulary trong tài liệu hướng dẫn dạy học Toán bằng tiếng Anh.</p></div><button class="btn" onclick="openGrade(${vocabGrade})">← Quay lại chương trình lớp ${vocabGrade}</button></section><div class="panel lesson-vocab-panel"><div class="vocab-head"><span class="pill">TOÁN LỚP ${vocabGrade}</span><span class="pill">${rows.length} THUẬT NGỮ</span></div><h2>${safe(title)}</h2><p class="muted">${safe(grade?.source_file||'Tài liệu nguồn do nhà trường cung cấp')}</p>${body}<div class="progress-actions"><button class="btn primary" id="markLessonDone" data-grade="${vocabGrade}" data-lesson="${vocabLesson}">✓ Đánh dấu đã học bài này</button><span id="lessonProgressState" class="muted"></span></div><div class="notice">Số lượng thuật ngữ được giữ theo từng bài trong tài liệu; không áp dụng định mức cố định. Nút nghe máy sử dụng giọng đọc tiếng Anh của thiết bị; nút Cambridge mở trang tra cứu để nghe giọng UK/US thu âm tại Cambridge khi thuật ngữ có dữ liệu. Phiên âm IPA sẽ hiển thị khi được chuẩn hóa và đối chiếu từ điển phát âm.</div></div>`;
+ const body=rows.length?`<div class="dict-table-wrap"><table class="dict-table lesson-vocabulary-table"><thead><tr><th>Thuật ngữ</th><th>Phát âm (IPA, Anh–Anh)</th><th>Nghĩa</th><th>Nghe</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${safe(r.term)}</b></td><td class="ipa">${r.ipa?safe(r.ipa):'<a class="cambridge-ipa" target="_blank" rel="noopener" href="'+cambridgeSearchUrl(r.term)+'">Tra IPA Cambridge ↗</a>'}</td><td>${safe(r.vi)}</td><td><button class="audio-btn" onclick="speak('${safe(r.term).replace(/'/g,"\\'")}')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('${safe(r.term).replace(/'/g,"\\'")}')">Nghe chậm</button> ${cambridgeLookupLinks(r.term)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="notice">Bài này chưa có bảng từ vựng được trích xuất từ tài liệu nguồn. Cần đối chiếu tài liệu gốc trước khi bổ sung.</div>`;
+ return `<section class="page-banner"><div><h2>Từ vựng theo bài học</h2><p>Thuật ngữ, IPA Anh–Anh, nghĩa tiếng Việt và liên kết nghe Cambridge.</p></div><button class="btn" onclick="openGrade(${vocabGrade})">← Quay lại chương trình lớp ${vocabGrade}</button></section><div class="panel lesson-vocab-panel"><div class="vocab-head"><span class="pill">TOÁN LỚP ${vocabGrade}</span><span class="pill">${rows.length} THUẬT NGỮ</span></div><h2>${safe(title)}</h2><p class="muted">${safe(grade?.source_file||'Tài liệu nguồn do nhà trường cung cấp')}</p>${body}<div class="progress-actions"><button class="btn primary" id="markLessonDone" data-grade="${vocabGrade}" data-lesson="${vocabLesson}">✓ Đánh dấu đã học bài này</button><span id="lessonProgressState" class="muted"></span></div><div class="notice">IPA ưu tiên dữ liệu đã có; mục chưa có IPA sẽ mở tra cứu Cambridge. Liên kết Cambridge được tạo trực tiếp, không kiểm tra trước sự tồn tại của mục từ.</div></div>`;
 }
 function showLesson(g,n){const chapter=DATA.grades[g].chapters.find(c=>c.lessons.some(l=>l.number===n));const lesson=chapter.lessons.find(l=>l.number===n);root.innerHTML=`<button class="btn" onclick="openGrade(${g})">← Quay lại lớp ${g}</button><h2 class="section-title" style="margin-top:18px">Toán ${g} · Bài ${n}</h2><div class="panel"><span class="pill">${chapter.title}</span><h2>${lesson.title}</h2><p class="muted">Học liệu tham chiếu theo tài liệu hướng dẫn triển khai dạy học môn Toán bằng tiếng Anh cấp THCS. Nội dung chi tiết của bài cần được đối chiếu, biên tập theo SGK Kết nối tri thức đang sử dụng tại trường.</p><div class="grid tools"><div class="card"><h3>Vocabulary</h3><p>Từ vựng trọng tâm Anh - Việt của bài học.</p><button class="btn" onclick="render('dictionary')">Mở từ điển</button></div><div class="card"><h3>Worksheet</h3><p>Phiếu luyện tập theo chủ đề.</p><button class="btn" onclick="render('worksheets')">Mở phiếu bài tập</button></div><div class="card"><h3>Lesson plan</h3><p>Gợi ý tổ chức hoạt động học tập.</p><button class="btn" onclick="render('lessonplan')">Xem kế hoạch</button></div></div><div class="notice" style="margin-top:16px">Lưu ý biên tập: Danh mục chương/bài đã được dựng từ tài liệu hướng dẫn Toán tiếng Anh thầy cung cấp. Cần đối chiếu phân phối chương trình và tên bài trong SGK bản trường đang sử dụng trước khi công bố chính thức.</div></div>`;window.scrollTo(0,0)}
 function dictionary(){return `<div class="dictionary-page"><div class="dictionary-banner"><div><h1>Tiếng Anh Toán học</h1><p>Tra cứu kí hiệu, từ vựng và mẫu câu. Phiên âm IPA Anh–Anh nằm dưới cách đọc tiếng Anh.</p></div><button class="dictionary-cta" data-view="lessonplan">＋ Thiết kế kế hoạch bài dạy</button></div><div class="dictionary-body"><div class="dict-tabs"><button class="dict-tab active" data-dict-tab="terms">Từ điển</button><button class="dict-tab" data-dict-tab="classroom">Tiếng Anh lớp học</button><button class="dict-tab" data-dict-tab="symbols">Kí hiệu Toán</button></div><div id="dictTermPanel"><div class="dict-controls"><input id="dictSearch" placeholder="Tìm thuật ngữ..."><div class="grade-chips"><button class="grade-chip active" data-grade="all">Tất cả</button>${[6,7,8,9].map(g=>`<button class="grade-chip" data-grade="${g}">Khối lớp ${g}</button>`).join('')}</div></div><p class="dict-count" id="dictCount"></p><div class="dict-table-wrap"><table class="dict-table"><thead><tr><th>Thuật ngữ / IPA Anh–Anh</th><th>Nghĩa</th><th>Có trong bài</th><th>Audio</th></tr></thead><tbody id="dictRows"></tbody></table></div></div><div id="dictClassroomPanel" class="dict-table-wrap" hidden><table class="dict-table"><thead><tr><th>Mẫu câu tiếng Anh</th><th>Nghĩa tiếng Việt</th><th>Ngữ cảnh</th><th>Audio</th></tr></thead><tbody>${DATA.classroom_english.map(x=>`<tr><td><b>${x.en}</b></td><td>${x.vi}</td><td>${x.group}</td><td><button class="audio-btn" onclick="speak('${x.en.replace(/'/g,"\\'")}')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('${x.en.replace(/'/g,"\\'")}')">Nghe chậm</button></td></tr>`).join('')}</tbody></table></div><div id="dictSymbolsPanel" class="panel symbol-panel" hidden><p class="muted">Chọn kí hiệu để nghe cách đọc tiếng Anh hoặc sao chép vào bài học.</p><div class="symbol-grid">${[['+','plus','cộng'],['−','minus','trừ'],['×','times','nhân'],['÷','divided by','chia'],['=','equals','bằng'],['≠','not equal to','khác'],['≤','less than or equal to','nhỏ hơn hoặc bằng'],['≥','greater than or equal to','lớn hơn hoặc bằng'],['√','square root','căn bậc hai'],['π','pi','pi'],['∠','angle','góc'],['⊥','perpendicular','vuông góc'],['∥','parallel','song song'],['∞','infinity','vô cực'],['∈','belongs to','thuộc'],['∪','union','hợp']].map(x=>`<div class="symbol-tile"><strong>${x[0]}</strong><span>${x[1]}</span><small>${x[2]}</small><button class="audio-btn" onclick="speak('${x[1]}')">🔊 Nghe</button><button class="audio-btn" onclick="navigator.clipboard?.writeText('${x[0]}');toast('Đã sao chép ${x[0]}')">Sao chép</button></div>`).join('')}</div></div></div></div>`}
 // Cambridge: tách các cách gọi đồng nghĩa trong cùng một thuật ngữ (dấu /) để tra từng mục riêng.
-function cambridgeLookupLinks(term, label='Tra & nghe Cambridge'){
+function cambridgeSearchUrl(term){
+ return 'https://dictionary.cambridge.org/search/direct/?datasetsearch=english&q='+encodeURIComponent(String(term||'').trim());
+}
+function cambridgeLookupLinks(term){
  const candidates=[...new Set(String(term||'').split('/').map(x=>x.trim()).filter(Boolean))];
- return candidates.map((x,i)=>{
-   const url='https://dictionary.cambridge.org/search/english/direct/?q='+encodeURIComponent(x);
-   return '<a class="audio-btn cambridge-audio-link" target="_blank" rel="noopener" href="'+url+'">'+(candidates.length>1?label+' '+(i+1):label)+'</a>';
- }).join(' ');
+ return candidates.map((x,i)=>'<a class="audio-btn cambridge-audio-link" target="_blank" rel="noopener" href="'+cambridgeSearchUrl(x)+'">Cambridge'+(candidates.length>1?' '+(i+1):'')+' ↗</a>').join(' ');
 }
 let activeDictGrade='all';
 function renderDict(){
-  const q = ($('#dictSearch')?.value || '').toLowerCase().trim();
-  const g = activeDictGrade;
-  const rows = (DATA.dictionary || []).filter(x =>
-    (g === 'all' || String(x.grade) === String(g)) &&
-    (String(x.term || '') + ' ' + String(x.vi || '') + ' ' + String(x.example || '')).toLowerCase().includes(q)
-  );
-
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-  }[c]));
-
-  $('#dictCount').textContent =
-    rows.length + ' thuật ngữ (trong ' + DATA.dictionary.length + ' thuật ngữ hiện có)';
-
-  $('#dictRows').innerHTML = rows.length ? rows.map(x => {
-    // Dùng đúng danh sách bài học đã gắn với từng thuật ngữ trong content.json.
-    const lessonList = Array.isArray(x.lessons) ? x.lessons : [];
-    const lessonTags = lessonList.length
-      ? lessonList.map(lesson =>
-          '<span class="lesson-tag">Khối ' + esc(x.grade) +
-          ' · Bài ' + esc(lesson.number) + '</span>'
-        ).join(' ')
-      : '<span class="muted">Chưa xác định bài học</span>';
-
-    const term = String(x.term || '');
-    return '<tr>' +
-      '<td><b class="term-title">' + esc(term) + '</b>' +
-      '<div class="ipa">' + esc(x.ipa || 'IPA đang cập nhật') + '</div></td>' +
-      '<td>' + esc(x.vi || '') + '</td>' +
-      '<td>' + lessonTags + '</td>' +
-      '<td>' +
-        '<button class="audio-btn dict-audio" data-audio="normal" data-term="' + esc(term) + '">Nghe chuẩn</button>' +
-        '<button class="audio-btn dict-audio" data-audio="slow" data-term="' + esc(term) + '">Nghe chậm</button>' +
-        cambridgeLookupLinks(term) +
-      '</td></tr>';
-  }).join('') : '<tr><td colspan="4" class="empty">Không tìm thấy thuật ngữ phù hợp.</td></tr>';
-
-  document.querySelectorAll('#dictRows .dict-audio').forEach(button => {
-    button.onclick = () => {
-      const term = button.dataset.term || '';
-      if (button.dataset.audio === 'slow') speakSlow(term);
-      else speak(term);
-    };
-  });
+ const q=($('#dictSearch')?.value||'').toLowerCase().trim(),g=activeDictGrade;
+ const rows=(DATA.dictionary||[]).filter(x=>(g==='all'||String(x.grade)===String(g))&&(String(x.term||'')+' '+String(x.vi||'')+' '+String(x.example||'')).toLowerCase().includes(q));
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ $('#dictCount').textContent=rows.length+' thuật ngữ (trong '+DATA.dictionary.length+' thuật ngữ hiện có)';
+ $('#dictRows').innerHTML=rows.length?rows.map(x=>{
+  const term=String(x.term||'');
+  const ipa=x.ipa?esc(x.ipa):'<a class="cambridge-ipa" target="_blank" rel="noopener" href="'+cambridgeSearchUrl(term)+'">Tra IPA Cambridge ↗</a>';
+  return '<tr><td><b class="term-title">'+esc(term)+'</b></td><td class="ipa">'+ipa+'</td><td>'+esc(x.vi||'')+'</td><td><button class="audio-btn dict-audio" data-audio="normal" data-term="'+esc(term)+'">Nghe chuẩn</button><button class="audio-btn dict-audio" data-audio="slow" data-term="'+esc(term)+'">Nghe chậm</button>'+cambridgeLookupLinks(term)+'</td></tr>';
+ }).join(''):'<tr><td colspan="4" class="empty">Không tìm thấy thuật ngữ phù hợp.</td></tr>';
+ document.querySelectorAll('#dictRows .dict-audio').forEach(button=>{button.onclick=()=>{const term=button.dataset.term||'';if(button.dataset.audio==='slow')speakSlow(term);else speak(term);};});
 }
 function speakDictionaryTerm(text,slow=false){
  const phrase=String(text||'').trim();
@@ -172,9 +138,9 @@ function speakDictionaryTerm(text,slow=false){
  synth.cancel();
  const play=()=>{
    const utterance=new SpeechSynthesisUtterance(phrase);
-   utterance.lang='en-US';
+   utterance.lang='en-GB';
    // Tốc độ chậm vừa phải để giữ độ tự nhiên; tốc độ cực thấp thường làm giọng iOS méo và khó nghe.
-   utterance.rate=slow?0.62:0.88;
+   utterance.rate=slow?0.68:0.84;
    utterance.pitch=1;
    utterance.volume=1;
    const voices=synth.getVoices();
@@ -182,9 +148,9 @@ function speakDictionaryTerm(text,slow=false){
    // Ưu tiên giọng tiếng Anh chất lượng cao có sẵn trên thiết bị; nếu không có thì dùng giọng Mỹ/Anh mặc định.
    const preferredNames=/ava|samantha|daniel|karen|moira|serena|alex|premium|enhanced/i;
    const voice=english.find(v=>preferredNames.test(v.name)&&/^en-US/i.test(v.lang))
-     ||english.find(v=>/^en-US/i.test(v.lang))
-     ||english.find(v=>preferredNames.test(v.name))
      ||english.find(v=>/^en-GB/i.test(v.lang))
+     ||english.find(v=>preferredNames.test(v.name))
+     ||english.find(v=>/^en-US/i.test(v.lang))
      ||english[0];
    if(voice)utterance.voice=voice;
    utterance.onerror=event=>console.warn('Pronunciation playback:',event.error);
