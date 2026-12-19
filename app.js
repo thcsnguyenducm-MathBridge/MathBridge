@@ -160,21 +160,40 @@ function renderDict(){
   });
 }
 function speakDictionaryTerm(text,slow=false){
+ const phrase=String(text||'').trim();
+ if(!phrase)return;
  if(!('speechSynthesis' in window)){toast('Trình duyệt chưa hỗ trợ phát âm.');return;}
  const synth=window.speechSynthesis;
  synth.cancel();
- const utterance=new SpeechSynthesisUtterance(String(text||'').trim());
- utterance.lang='en-US';
- // Tốc độ 0.45 tạo khác biệt rõ với chế độ chuẩn trên Safari/iOS.
- utterance.rate=slow?0.45:0.92;
- utterance.pitch=1;
- utterance.volume=1;
- const voices=synth.getVoices();
- const voice=voices.find(v=>/^en-US/i.test(v.lang)&&!v.localService)||voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en-GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
- if(voice)utterance.voice=voice;
- utterance.onerror=event=>console.warn('Pronunciation playback:',event.error);
- // Safari trên iPhone đôi khi bỏ qua speak() nếu gọi ngay sau cancel().
- window.setTimeout(()=>{synth.resume();synth.speak(utterance);},80);
+ const play=()=>{
+   const utterance=new SpeechSynthesisUtterance(phrase);
+   utterance.lang='en-US';
+   // Tốc độ chậm vừa phải để giữ độ tự nhiên; tốc độ cực thấp thường làm giọng iOS méo và khó nghe.
+   utterance.rate=slow?0.62:0.88;
+   utterance.pitch=1;
+   utterance.volume=1;
+   const voices=synth.getVoices();
+   const english=voices.filter(v=>/^en(-|$)/i.test(v.lang));
+   // Ưu tiên giọng tiếng Anh chất lượng cao có sẵn trên thiết bị; nếu không có thì dùng giọng Mỹ/Anh mặc định.
+   const preferredNames=/ava|samantha|daniel|karen|moira|serena|alex|premium|enhanced/i;
+   const voice=english.find(v=>preferredNames.test(v.name)&&/^en-US/i.test(v.lang))
+     ||english.find(v=>/^en-US/i.test(v.lang))
+     ||english.find(v=>preferredNames.test(v.name))
+     ||english.find(v=>/^en-GB/i.test(v.lang))
+     ||english[0];
+   if(voice)utterance.voice=voice;
+   utterance.onerror=event=>console.warn('Pronunciation playback:',event.error);
+   synth.resume();
+   synth.speak(utterance);
+ };
+ // iOS có thể trả danh sách giọng đọc trễ; đợi danh sách sẵn sàng rồi mới phát.
+ if(synth.getVoices().length){window.setTimeout(play,120);}
+ else{
+   let finished=false;
+   const onVoices=()=>{if(finished)return;finished=true;synth.removeEventListener?.('voiceschanged',onVoices);play();};
+   synth.addEventListener?.('voiceschanged',onVoices);
+   window.setTimeout(()=>{if(!finished){finished=true;synth.removeEventListener?.('voiceschanged',onVoices);play();}},700);
+ }
 }
 function speakSlow(s){speakDictionaryTerm(s,true)}
 function speak(s){speakDictionaryTerm(s,false)}
