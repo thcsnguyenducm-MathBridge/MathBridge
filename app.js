@@ -124,9 +124,10 @@ function renderDict(){
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  $('#dictCount').textContent=rows.length+' thuật ngữ (trong '+DATA.dictionary.length+' thuật ngữ hiện có)';
  $('#dictRows').innerHTML=rows.length?rows.map(x=>{
-  const term=String(x.term||'');
+  const term=String(x.term||''), lessons=Array.isArray(x.lessons)?x.lessons:[];
+  const tags=lessons.length?lessons.map(l=>'<span class="lesson-tag">Khối lớp '+esc(x.grade)+' · Bài '+esc(l.number)+'</span>').join(' '):'<span class="muted">Chưa xác định</span>';
   const ipa=x.ipa?esc(x.ipa):'<a class="cambridge-ipa" target="_blank" rel="noopener" href="'+cambridgeSearchUrl(term)+'">Tra IPA Cambridge ↗</a>';
-  return '<tr><td><b class="term-title">'+esc(term)+'</b></td><td class="ipa">'+ipa+'</td><td>'+esc(x.vi||'')+'</td><td><button class="audio-btn dict-audio" data-audio="normal" data-term="'+esc(term)+'">Nghe chuẩn</button><button class="audio-btn dict-audio" data-audio="slow" data-term="'+esc(term)+'">Nghe chậm</button>'+cambridgeLookupLinks(term)+'</td></tr>';
+  return '<tr><td><b class="term-title">'+esc(term)+'</b><div class="ipa">'+ipa+'</div></td><td>'+esc(x.vi||'')+'</td><td>'+tags+'</td><td><button class="audio-btn dict-audio" data-audio="normal" data-term="'+esc(term)+'">Nghe chuẩn</button><button class="audio-btn dict-audio" data-audio="slow" data-term="'+esc(term)+'">Nghe chậm</button>'+cambridgeLookupLinks(term)+'</td></tr>';
  }).join(''):'<tr><td colspan="4" class="empty">Không tìm thấy thuật ngữ phù hợp.</td></tr>';
  document.querySelectorAll('#dictRows .dict-audio').forEach(button=>{button.onclick=()=>{const term=button.dataset.term||'';if(button.dataset.audio==='slow')speakSlow(term);else speak(term);};});
 }
