@@ -296,3 +296,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .hero h1{font-size:34px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* v12: clear entry paths for learners and teachers */
+.role-entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 28px}
+.role-entry-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.role-kicker{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+.role-entry-card h3{font-size:18px;margin:8px 0;color:var(--ink)}
+.role-entry-card p{font-size:13px;line-height:1.65;color:var(--muted);min-height:44px}
+@media(max-width:720px){.role-entry{grid-template-columns:1fr;gap:10px}.role-entry-card{padding:16px}.role-entry-card p{min-height:0}}
