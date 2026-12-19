@@ -331,7 +331,8 @@ function createLessonPlan(){
 function planText(p,english=false){
  const norm=v=>String(v||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const words=v=>norm(v).split(/\\s+/).filter(x=>x.length>2&&!['bai','the','and','with','from','into','cua','cac','mot','nhung'].includes(x));
- const ppctNumber=String(p.ppctRow?.title||'').match(/^Bài\\s*(\\d+)/i)?.[1];\n const lessonTerms=ppctNumber?(DATA.dictionary||[]).filter(x=>Number(x.grade)===Number(p.g)&&Array.isArray(x.lessons)&&x.lessons.some(l=>Number(l.number)===Number(ppctNumber))):[];
+ const ppctNumber=String(p.ppctRow?.title||'').match(/^Bài\s*(\d+)/i)?.[1];
+ const lessonTerms=ppctNumber?(DATA.dictionary||[]).filter(x=>Number(x.grade)===Number(p.g)&&Array.isArray(x.lessons)&&x.lessons.some(l=>Number(l.number)===Number(ppctNumber))):[];
  const vocab=lessonTerms.map(x=>({en:x.term,vi:x.vi,example:x.example||'',ipa:x.ipa||''}));
  const candidates=(PPCT[String(p.g)]?.lessons||[]).map(item=>{
    const target=words(p.title+' '+p.chapter+' '+lessonTerms.map(x=>x.vi).join(' '));
