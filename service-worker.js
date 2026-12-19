@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'mathbridge-tan-thanh-';
-const CACHE_VERSION = 'v12-shell-12';
+const CACHE_VERSION = 'v12-shell-13';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const APP_SHELL = [
   '/',
