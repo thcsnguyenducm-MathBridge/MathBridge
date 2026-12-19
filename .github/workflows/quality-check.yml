@@ -1,0 +1,28 @@
+name: MathBridge quality checks
+
+on:
+  push:
+    branches: ["main", "audit/mathbridge-v12"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Validate JSON data
+        run: |
+          node -e "for (const f of ['data/content.json','data/ppct_2026_2027.json','data/vocabulary_by_lesson.json','manifest.webmanifest']) { JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('Valid:',f); }"
+      - name: Validate project shell and local assets
+        run: node scripts/quality-check.mjs

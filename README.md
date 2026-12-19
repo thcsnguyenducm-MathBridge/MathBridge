@@ -35,7 +35,7 @@ HTML, CSS, JavaScript thuần; không cần build step. Có thể triển khai t
 Mục Chương trình dùng tab Khối lớp 6-9, danh sách chương và từng bài học; mỗi bài có nút Từ vựng và Thiết kế theo bố cục tham chiếu do người dùng cung cấp.
 
 ## Thiết kế kế hoạch bài dạy v3
-Đã bổ sung form chọn khối/chương/bài, thời lượng, mức độ tích hợp tiếng Anh, tiết PPCT, giáo viên, ngôn ngữ hiển thị, mục tiêu bổ sung; tạo bản KHBD, bản tiếng Anh, phiếu bài tập, nhập dữ liệu SGK JSON và xuất tệp Word/ in PDF.
+Đã bổ sung form chọn khối/chương/bài, thời lượng, mức độ tích hợp tiếng Anh, tiết PPCT, giáo viên, ngôn ngữ hiển thị, mục tiêu bổ sung; tạo bản KHBD, bản tiếng Anh, phiếu bài tập, nhập dữ liệu SGK JSON và xuất tệp Word .docx có thể chỉnh sửa/ in PDF. Bộ xuất .docx được tạo trực tiếp trên trình duyệt, không cần thư viện CDN bên ngoài.
 
 ## PowerPoint Studio v4
 Giao diện studio theo quy trình 6 bước: chọn bài/nhập giáo án, phân tích mục tiêu và kiến thức, cấu hình ngôn ngữ/số slide/template, biên tập kịch bản, chỉnh sửa và xem trước, xuất PowerPoint .pptx. Có 6 template, 3 tab (Thiết kế bài giảng, My Lessons, Hướng dẫn). My Lessons lưu cục bộ trên trình duyệt. Xuất .pptx sử dụng PptxGenJS từ CDN; cần kết nối Internet khi xuất. PDF/DOCX/PPTX upload chưa được trích xuất tự động trong bản này; hỗ trợ TXT và dán nội dung.
@@ -77,3 +77,34 @@ Giao diện được thiết kế lại theo mẫu tham chiếu: tab Theo bài h
 - Từ điển tổng hợp 1.035 thuật ngữ trích từ mục Key Vocabulary, gắn các bài có xuất hiện thuật ngữ.
 - Mỗi bài có bảng thuật ngữ, nghĩa tiếng Việt, ví dụ và nút nghe chuẩn/nghe chậm.
 - IPA để trống khi chưa có dữ liệu phát âm đã kiểm chứng; không tự tạo phiên âm.
+
+## v12 — PWA, trải nghiệm di động và kiểm soát chất lượng
+- Bổ sung `manifest.webmanifest`, biểu tượng ứng dụng SVG và `service-worker.js`; ứng dụng có thể được cài từ trình duyệt tương thích khi triển khai trên HTTPS.
+- Bổ sung hướng dẫn cài đặt theo nền tảng: Android/Chrome dùng lời nhắc cài đặt của trình duyệt; iPhone/iPad dùng Safari → Chia sẻ → Thêm vào màn hình chính.
+- Service Worker lưu khung ứng dụng và dữ liệu chương trình/từ vựng để hỗ trợ mở lại khi mất kết nối. Nội dung mới có thể cần kết nối mạng để cập nhật; không cam kết toàn bộ tính năng hoạt động ngoại tuyến.
+- Bổ sung lối vào theo nhóm học sinh, giáo viên và quản lý học liệu. Đây là điều hướng theo chức năng, chưa phải hệ thống tài khoản hay phân quyền.
+- Tăng khả năng thao tác trên điện thoại, vùng chạm, trạng thái focus bàn phím và hỗ trợ giảm chuyển động theo thiết lập thiết bị.
+- Các mục từ vựng chưa có IPA/ví dụ hoặc chưa gắn được với bài học được liệt kê trong `QUALITY_AUDIT_V12.md`; không tự suy diễn thành dữ liệu đã kiểm chứng.
+- Chưa bật đăng nhập, phân quyền, đồng bộ kết quả hoặc lưu dữ liệu học sinh trên máy chủ. Không nhập thông tin cá nhân nhạy cảm của học sinh vào website cho đến khi hoàn tất xác thực, cơ sở dữ liệu và chính sách bảo vệ dữ liệu.
+- Trước khi đưa lên website chính thức, cần deploy preview HTTPS và kiểm thử thực tế trên Android Chrome, iPhone Safari, máy tính; kiểm tra cập nhật service worker, cài đặt, cache, điều hướng và các chức năng hiện hữu.
+
+
+## v12.1 — Bổ sung nội dung và theo dõi tiến độ
+- Bổ sung ví dụ tiếng Anh cho các dòng từ vựng bị thiếu; từ “scale” được cập nhật tại các bài có xuất hiện trong lớp 6 và lớp 8.
+- Liên kết mục từ điển lớp 9 “linear equation” tới Bài 1 (linear equations and systems in two variables), “square root” tới Bài 7 (square roots and square root expressions).
+- Bổ sung đánh dấu hoàn thành bài học và thanh tiến độ 151 bài. Dữ liệu tiến độ hiện chỉ lưu cục bộ trên trình duyệt, chưa đồng bộ.
+- Bổ sung supabase/schema.sql làm cấu trúc khởi tạo an toàn cho hồ sơ, tiến độ và kết quả luyện tập; bật RLS và chính sách truy cập theo người dùng.
+- CHƯA HOÀN TẤT: 1.035 dòng từ điển chưa có IPA được kiểm chứng. Chưa kích hoạt đăng nhập và đồng bộ trực tuyến vì chưa có Supabase Project URL và anon key của trường. Không đưa service-role key vào frontend.
+
+
+## Cập nhật bộ xuất giáo án Word — 19/12/2026
+- Đã thay bộ xuất HTML giả lập .doc bằng gói Office Open XML .docx thực, tạo trực tiếp trong trình duyệt.
+- Tệp .docx giữ cấu trúc tiêu đề, đoạn văn, chữ đậm/nghiêng, bảng và ngắt trang theo tiết; dùng Times New Roman cỡ 13pt, khổ A4.
+- Hai nút tải giáo án và phiếu bài tập đều xuất .docx; không phụ thuộc CDN.
+- Cần kiểm thử mở tệp trên Microsoft Word và LibreOffice ở bước preview trước khi phát hành.
+
+
+## Kiểm tra chất lượng tự động
+- Đã bổ sung workflow GitHub Actions `.github/workflows/quality-check.yml` để kiểm tra cú pháp JavaScript, cú pháp JSON và tính toàn vẹn các tệp chính khi push hoặc tạo pull request.
+- Script `scripts/quality-check.mjs` kiểm tra các tệp lõi, tài nguyên PWA, biểu tượng trong manifest và các thành phần xuất DOCX.
+- Workflow đã được thêm vào nhánh audit; cần xác nhận Actions được bật và có lần chạy xanh trong GitHub trước khi xem đây là kiểm thử tự động đã thông qua.
