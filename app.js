@@ -137,7 +137,8 @@ function renderDict(){
 
     const term = String(x.term || '');
     // Cambridge khuyến nghị endpoint tìm kiếm chính thức cho cả từ đơn và cụm từ.
-    const cambridgeUrl = 'https://dictionary.cambridge.org/search/english/direct/?q=' + encodeURIComponent(term);
+    const cambridgeSlug = term.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const cambridgeUrl = 'https://dictionary.cambridge.org/dictionary/english/' + encodeURIComponent(cambridgeSlug) + '?q=' + encodeURIComponent(term);
     return '<tr>' +
       '<td><b class="term-title">' + esc(term) + '</b>' +
       '<div class="ipa">' + esc(x.ipa || 'IPA đang cập nhật') + '</div></td>' +
@@ -164,16 +165,16 @@ function speakDictionaryTerm(text,slow=false){
  synth.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text||'').trim());
  utterance.lang='en-US';
- utterance.rate=slow?.68:.92;
+ // Tốc độ 0.45 tạo khác biệt rõ với chế độ chuẩn trên Safari/iOS.
+ utterance.rate=slow?0.45:0.92;
  utterance.pitch=1;
  utterance.volume=1;
  const voices=synth.getVoices();
- const voice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en-GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+ const voice=voices.find(v=>/^en-US/i.test(v.lang)&&!v.localService)||voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en-GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
  if(voice)utterance.voice=voice;
  utterance.onerror=event=>console.warn('Pronunciation playback:',event.error);
- // Gọi resume sau cancel để xử lý trạng thái speech queue bị treo trên một số trình duyệt di động.
- synth.resume();
- synth.speak(utterance);
+ // Safari trên iPhone đôi khi bỏ qua speak() nếu gọi ngay sau cancel().
+ window.setTimeout(()=>{synth.resume();synth.speak(utterance);},80);
 }
 function speakSlow(s){speakDictionaryTerm(s,true)}
 function speak(s){speakDictionaryTerm(s,false)}
