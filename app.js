@@ -136,7 +136,8 @@ function renderDict(){
       : '<span class="muted">Chưa xác định bài học</span>';
 
     const term = String(x.term || '');
-    const encodedTerm = encodeURIComponent(term.toLowerCase().replace(/ /g, '-'));
+    // Cambridge khuyến nghị endpoint tìm kiếm chính thức cho cả từ đơn và cụm từ.
+    const cambridgeUrl = 'https://dictionary.cambridge.org/search/english/direct/?q=' + encodeURIComponent(term);
     return '<tr>' +
       '<td><b class="term-title">' + esc(term) + '</b>' +
       '<div class="ipa">' + esc(x.ipa || 'IPA đang cập nhật') + '</div></td>' +
@@ -145,7 +146,7 @@ function renderDict(){
       '<td>' +
         '<button class="audio-btn dict-audio" data-audio="normal" data-term="' + esc(term) + '">Nghe chuẩn</button>' +
         '<button class="audio-btn dict-audio" data-audio="slow" data-term="' + esc(term) + '">Nghe chậm</button>' +
-        '<a class="audio-btn" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/' + encodedTerm + '">Cambridge ↗</a>' +
+        '<a class="audio-btn" target="_blank" rel="noopener" href="' + cambridgeUrl + '">Cambridge ↗</a>' +
       '</td></tr>';
   }).join('') : '<tr><td colspan="4" class="empty">Không tìm thấy thuật ngữ phù hợp.</td></tr>';
 
@@ -157,8 +158,25 @@ function renderDict(){
     };
   });
 }
-function speakSlow(s){if(!('speechSynthesis'in window)){toast('Trình duyệt chưa hỗ trợ phát âm.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.72;speechSynthesis.speak(u)}
-function speak(s){if(!('speechSynthesis'in window)){toast('Trình duyệt chưa hỗ trợ phát âm.');return}let u=new SpeechSynthesisUtterance(s);u.lang='en-US';speechSynthesis.speak(u)}
+function speakDictionaryTerm(text,slow=false){
+ if(!('speechSynthesis' in window)){toast('Trình duyệt chưa hỗ trợ phát âm.');return;}
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ const utterance=new SpeechSynthesisUtterance(String(text||'').trim());
+ utterance.lang='en-US';
+ utterance.rate=slow?.68:.92;
+ utterance.pitch=1;
+ utterance.volume=1;
+ const voices=synth.getVoices();
+ const voice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en-GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+ if(voice)utterance.voice=voice;
+ utterance.onerror=event=>console.warn('Pronunciation playback:',event.error);
+ // Gọi resume sau cancel để xử lý trạng thái speech queue bị treo trên một số trình duyệt di động.
+ synth.resume();
+ synth.speak(utterance);
+}
+function speakSlow(s){speakDictionaryTerm(s,true)}
+function speak(s){speakDictionaryTerm(s,false)}
 let wsGrade=6,wsChapter=0,wsLesson=0,wsCount=8,wsMode='lesson',wsType='mixed',wsGenerated=false,wsItems=[];
 function wsGradeData(){return PPCT[String(wsGrade)]}
 function wsGroups(){return [...new Set(wsGradeData().lessons.map(x=>x.subject))]}
