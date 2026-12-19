@@ -3,7 +3,44 @@ let DATA, PPCT, VOCAB, currentView='home';
 const root=document.getElementById('viewRoot');
 const $=s=>document.querySelector(s);
 const toast=(s)=>{const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
-async function init(){[DATA,PPCT,VOCAB]=await Promise.all([fetch(DATA_URL).then(r=>r.json()),fetch('data/ppct_2026_2027.json').then(r=>r.json()),fetch('data/vocabulary_by_lesson.json').then(r=>r.json())]);render('home');bindNav();$('#themeBtn').onclick=()=>document.body.classList.toggle('dark');$('#menuToggle').onclick=()=>$('#mainNav').classList.toggle('open');$('#searchBtn').onclick=globalSearch;$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter')globalSearch()});$('#installBtn').onclick=()=>toast('Có thể cài website sau khi cấu hình PWA và triển khai HTTPS.');$('#langBtn').onclick=()=>toast('Bản thử nghiệm hiện ưu tiên giao diện tiếng Việt, học liệu song ngữ.')}
+let deferredInstallPrompt=null;
+function isIOSDevice(){return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+async function registerAppWorker(){
+ if(!('serviceWorker' in navigator))return;
+ try{await navigator.serviceWorker.register('/service-worker.js',{scope:'/'});}catch(error){console.warn('MathBridge offline setup:',error);}
+}
+async function installMathBridge(){
+ if(isStandalone()){toast('MathBridge đã được cài trên thiết bị này.');return;}
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  if(choice?.outcome==='accepted')toast('Đã bắt đầu cài đặt MathBridge.');
+  else toast('Bạn có thể cài MathBridge bất cứ lúc nào bằng nút Cài app.');
+  return;
+ }
+ if(isIOSDevice()){
+  toast('Trên iPhone/iPad: mở bằng Safari → Chia sẻ → Thêm vào màn hình chính → Thêm.');
+  return;
+ }
+ if(!window.isSecureContext){toast('Để cài ứng dụng, hãy mở MathBridge bằng đường dẫn HTTPS sau khi website được triển khai.');return;}
+ toast('Nếu trình duyệt hỗ trợ, hãy chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính trong menu trình duyệt.');
+}
+async function init(){
+ [DATA,PPCT,VOCAB]=await Promise.all([fetch(DATA_URL).then(r=>r.json()),fetch('data/ppct_2026_2027.json').then(r=>r.json()),fetch('data/vocabulary_by_lesson.json').then(r=>r.json())]);
+ render('home');bindNav();
+ $('#themeBtn').onclick=()=>document.body.classList.toggle('dark');
+ $('#menuToggle').onclick=()=>$('#mainNav').classList.toggle('open');
+ $('#searchBtn').onclick=globalSearch;
+ $('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter')globalSearch()});
+ $('#installBtn').onclick=installMathBridge;
+ $('#langBtn').onclick=()=>toast('Bản thử nghiệm hiện ưu tiên giao diện tiếng Việt, học liệu song ngữ.');
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;$('#installBtn').textContent='↓ Cài ứng dụng';});
+ window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;toast('MathBridge đã được cài đặt thành công.');});
+ if(isStandalone())$('#installBtn').textContent='✓ Đã cài app';
+ registerAppWorker();
+}
 function bindNav(){document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.view);document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===b.dataset.view));$('#mainNav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}))}
 function render(view){currentView=view;document.body.classList.toggle('dictionary-mode',view==='dictionary');const map={home:home,curriculum:curriculum,dictionary:dictionary,lessonvocab:lessonVocabulary,worksheets:worksheets,quiz:quiz,lab:lab,lessonplan:lessonplan,slides:slides,library:library};root.innerHTML=(map[view]||home)();bindDynamic();if(view==='curriculum')openGrade(6)}
 function home(){return `<h2 class="section-title">Khám phá MathBridge Tân Thành</h2><div class="intro-grid"><div><div class="steps">
