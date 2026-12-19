@@ -77,3 +77,13 @@ Giao diện được thiết kế lại theo mẫu tham chiếu: tab Theo bài h
 - Từ điển tổng hợp 1.035 thuật ngữ trích từ mục Key Vocabulary, gắn các bài có xuất hiện thuật ngữ.
 - Mỗi bài có bảng thuật ngữ, nghĩa tiếng Việt, ví dụ và nút nghe chuẩn/nghe chậm.
 - IPA để trống khi chưa có dữ liệu phát âm đã kiểm chứng; không tự tạo phiên âm.
+
+## v12 — PWA, trải nghiệm di động và kiểm soát chất lượng
+- Bổ sung `manifest.webmanifest`, biểu tượng ứng dụng SVG và `service-worker.js`; ứng dụng có thể được cài từ trình duyệt tương thích khi triển khai trên HTTPS.
+- Bổ sung hướng dẫn cài đặt theo nền tảng: Android/Chrome dùng lời nhắc cài đặt của trình duyệt; iPhone/iPad dùng Safari → Chia sẻ → Thêm vào màn hình chính.
+- Service Worker lưu khung ứng dụng và dữ liệu chương trình/từ vựng để hỗ trợ mở lại khi mất kết nối. Nội dung mới có thể cần kết nối mạng để cập nhật; không cam kết toàn bộ tính năng hoạt động ngoại tuyến.
+- Bổ sung lối vào theo nhóm học sinh, giáo viên và quản lý học liệu. Đây là điều hướng theo chức năng, chưa phải hệ thống tài khoản hay phân quyền.
+- Tăng khả năng thao tác trên điện thoại, vùng chạm, trạng thái focus bàn phím và hỗ trợ giảm chuyển động theo thiết lập thiết bị.
+- Các mục từ vựng chưa có IPA/ví dụ hoặc chưa gắn được với bài học được liệt kê trong `QUALITY_AUDIT_V12.md`; không tự suy diễn thành dữ liệu đã kiểm chứng.
+- Chưa bật đăng nhập, phân quyền, đồng bộ kết quả hoặc lưu dữ liệu học sinh trên máy chủ. Không nhập thông tin cá nhân nhạy cảm của học sinh vào website cho đến khi hoàn tất xác thực, cơ sở dữ liệu và chính sách bảo vệ dữ liệu.
+- Trước khi đưa lên website chính thức, cần deploy preview HTTPS và kiểm thử thực tế trên Android Chrome, iPhone Safari, máy tính; kiểm tra cập nhật service worker, cài đặt, cache, điều hướng và các chức năng hiện hữu.
