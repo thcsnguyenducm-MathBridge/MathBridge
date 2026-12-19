@@ -137,8 +137,8 @@ function renderDict(){
 
     const term = String(x.term || '');
     // Cambridge khuyến nghị endpoint tìm kiếm chính thức cho cả từ đơn và cụm từ.
-    const cambridgeSlug = term.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    const cambridgeUrl = 'https://dictionary.cambridge.org/dictionary/english/' + encodeURIComponent(cambridgeSlug) + '?q=' + encodeURIComponent(term);
+    // Dùng đúng endpoint tìm kiếm do Cambridge công bố; không tự ghép URL trang từ điển theo slug.
+    const cambridgeUrl = 'https://dictionary.cambridge.org/search/english/direct/?q=' + encodeURIComponent(term);
     return '<tr>' +
       '<td><b class="term-title">' + esc(term) + '</b>' +
       '<div class="ipa">' + esc(x.ipa || 'IPA đang cập nhật') + '</div></td>' +
