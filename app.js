@@ -164,7 +164,8 @@ function showLesson(g,n){const chapter=DATA.grades[g].chapters.find(c=>c.lessons
 function dictionary(){return `<div class="dictionary-page"><div class="dictionary-banner"><div><h1>Tiếng Anh Toán học</h1><p>Tra cứu kí hiệu, từ vựng và mẫu câu. Phiên âm IPA Anh–Anh nằm dưới cách đọc tiếng Anh.</p></div><button class="dictionary-cta" data-view="lessonplan">＋ Thiết kế kế hoạch bài dạy</button></div><div class="dictionary-body"><div class="dict-tabs"><button class="dict-tab active" data-dict-tab="terms">Từ điển</button><button class="dict-tab" data-dict-tab="classroom">Tiếng Anh lớp học</button><button class="dict-tab" data-dict-tab="symbols">Kí hiệu Toán</button></div><div id="dictTermPanel"><div class="dict-controls"><input id="dictSearch" placeholder="Tìm thuật ngữ..."><div class="grade-chips"><button class="grade-chip active" data-grade="all">Tất cả</button>${[6,7,8,9].map(g=>`<button class="grade-chip" data-grade="${g}">Khối lớp ${g}</button>`).join('')}</div></div><p class="dict-count" id="dictCount"></p><div class="dict-table-wrap"><table class="dict-table"><thead><tr><th>Thuật ngữ / IPA Anh–Anh</th><th>Nghĩa</th><th>Có trong bài</th><th>Audio</th></tr></thead><tbody id="dictRows"></tbody></table></div></div><div id="dictClassroomPanel" class="dict-table-wrap" hidden><table class="dict-table"><thead><tr><th>Mẫu câu tiếng Anh</th><th>Nghĩa tiếng Việt</th><th>Ngữ cảnh</th><th>Audio</th></tr></thead><tbody>${DATA.classroom_english.map(x=>`<tr><td><b>${x.en}</b></td><td>${x.vi}</td><td>${x.group}</td><td><button class="audio-btn" onclick="speak('${x.en.replace(/'/g,"\\'")}')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('${x.en.replace(/'/g,"\\'")}')">Nghe chậm</button></td></tr>`).join('')}</tbody></table></div><div id="dictSymbolsPanel" class="panel symbol-panel" hidden><p class="muted">Chọn kí hiệu để nghe cách đọc tiếng Anh hoặc sao chép vào bài học.</p><div class="symbol-grid">${[['+','plus','cộng'],['−','minus','trừ'],['×','times','nhân'],['÷','divided by','chia'],['=','equals','bằng'],['≠','not equal to','khác'],['≤','less than or equal to','nhỏ hơn hoặc bằng'],['≥','greater than or equal to','lớn hơn hoặc bằng'],['√','square root','căn bậc hai'],['π','pi','pi'],['∠','angle','góc'],['⊥','perpendicular','vuông góc'],['∥','parallel','song song'],['∞','infinity','vô cực'],['∈','belongs to','thuộc'],['∪','union','hợp']].map(x=>`<div class="symbol-tile"><strong>${x[0]}</strong><span>${x[1]}</span><small>${x[2]}</small><button class="audio-btn" onclick="speak('${x[1]}')">🔊 Nghe</button><button class="audio-btn" onclick="navigator.clipboard?.writeText('${x[0]}');toast('Đã sao chép ${x[0]}')">Sao chép</button></div>`).join('')}</div></div></div></div>`}
 // Cambridge: tách các cách gọi đồng nghĩa trong cùng một thuật ngữ (dấu /) để tra từng mục riêng.
 function cambridgeSearchUrl(term){
- return 'https://dictionary.cambridge.org/search/direct/?datasetsearch=english&q='+encodeURIComponent(String(term||'').trim());
+ // Dùng đúng endpoint tìm kiếm tiếng Anh do Cambridge công bố cho search widget.
+ return 'https://dictionary.cambridge.org/us/search/english/direct/?q='+encodeURIComponent(String(term||'').trim());
 }
 function cambridgeLookupLinks(term){
  const candidates=[...new Set(String(term||'').split('/').map(x=>x.trim()).filter(Boolean))];
@@ -193,17 +194,17 @@ function speakDictionaryTerm(text,slow=false){
  const play=()=>{
    const utterance=new SpeechSynthesisUtterance(phrase);
    utterance.lang='en-GB';
-   // Tốc độ chậm vừa phải để giữ độ tự nhiên; tốc độ cực thấp thường làm giọng iOS méo và khó nghe.
-   utterance.rate=slow?0.68:0.84;
+   // Đọc rõ hơn trên điện thoại; âm lượng Web Speech API tối đa là 1 (100%).
+   utterance.rate=slow?0.76:0.96;
    utterance.pitch=1;
    utterance.volume=1;
    const voices=synth.getVoices();
    const english=voices.filter(v=>/^en(-|$)/i.test(v.lang));
-   // Ưu tiên giọng tiếng Anh chất lượng cao có sẵn trên thiết bị; nếu không có thì dùng giọng Mỹ/Anh mặc định.
-   const preferredNames=/ava|samantha|daniel|karen|moira|serena|alex|premium|enhanced/i;
-   const voice=english.find(v=>preferredNames.test(v.name)&&/^en-US/i.test(v.lang))
+   // Ưu tiên giọng tiếng Anh chất lượng cao; trên iPhone/iPad thường có Samantha hoặc Daniel.
+   const preferredNames=/samantha|daniel|ava|karen|moira|serena|alex|premium|enhanced/i;
+   const voice=english.find(v=>preferredNames.test(v.name)&&/^en-GB/i.test(v.lang))
+     ||english.find(v=>preferredNames.test(v.name)&&/^en-US/i.test(v.lang))
      ||english.find(v=>/^en-GB/i.test(v.lang))
-     ||english.find(v=>preferredNames.test(v.name))
      ||english.find(v=>/^en-US/i.test(v.lang))
      ||english[0];
    if(voice)utterance.voice=voice;
