@@ -51,3 +51,10 @@ Từ điển tổng hợp có 1.035 dòng theo cặp khối lớp–thuật ng�
 
 ## 8. Kết luận
 v12 hiện là nhánh nâng cấp và kiểm thử. Việc thêm PWA không đồng nghĩa website đã được phát hành/cài đặt thành công trên thiết bị. Chỉ xác nhận khả năng cài sau khi triển khai HTTPS và kiểm thử trên thiết bị thật. Dữ liệu IPA và đăng nhập/đồng bộ vẫn là các hạng mục chưa hoàn tất.
+
+
+## 9. Cập nhật xuất giáo án DOCX — 19/12/2026
+- Đã triển khai bộ tạo gói Office Open XML .docx phía trình duyệt, không dùng tệp HTML đổi đuôi.
+- Có cấu trúc tiêu đề, đoạn, bảng, chữ đậm/nghiêng và ngắt trang giữa các tiết; định dạng mặc định Times New Roman 13pt, khổ A4.
+- Đã kiểm tra cú pháp JavaScript và kiểm tra tĩnh các thành phần gói ZIP/XML trong mã nguồn.
+- CHƯA kiểm thử mở tệp bằng Microsoft Word/LibreOffice thực tế; cần kiểm tra ở môi trường preview trước khi tuyên bố hoàn tất phát hành.
