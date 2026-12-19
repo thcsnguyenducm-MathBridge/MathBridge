@@ -296,9 +296,9 @@ function lessonplan(){return `<section class="page-banner"><div><h2>Thiết kế
 <div class="panel lesson-builder">
 <div class="form-grid">
 <label>Khối lớp<select id="lpGrade" onchange="updateLessonOptions()">${[6,7,8,9].map(g=>`<option value="${g}">${g}</option>`).join('')}</select></label>
-<label>Chương<select id="lpChapter" onchange="updateLessonOptions()"></select></label>
-<label>Bài học<select id="lpLesson"></select></label>
-<label>Thời lượng (phút)<select id="lpDuration">${[35,40,45,50,60,90].map(n=>`<option ${n===45?'selected':''}>${n}</option>`).join('')}</select></label>
+<label>Phân môn<select id="lpChapter" onchange="updateLessonOptions()"></select></label>
+<label>Bài / chủ đề (theo PPCT)<select id="lpLesson"></select></label>
+<label>Thời lượng mỗi tiết (phút)<select id="lpDuration">${[35,40,45,50].map(n=>`<option ${n===45?'selected':''}>${n}</option>`).join('')}</select></label>
 <label>Trình độ lớp<select id="lpLevel"><option value="A">Mức A – Làm quen tiếng Anh</option><option value="B" selected>Mức B – Tiếng Anh được tích hợp</option><option value="C">Mức C – Tăng cường tiếng Anh</option></select></label>
 <label>Tiết (theo PPCT)<input id="lpPeriod" type="number" min="1" placeholder="Ví dụ: 21"></label>
 <label>Giáo viên<input id="lpTeacher" placeholder="Họ và tên"></label>
@@ -310,10 +310,24 @@ function lessonplan(){return `<section class="page-banner"><div><h2>Thiết kế
 <div class="sgk-upload"><p id="sgkStatus">Chưa nạp dữ liệu SGK: kế hoạch sử dụng khung nội dung mẫu. Nạp tệp dữ liệu SGK dạng JSON để cá thể hóa mục tiêu, trang và bài tập.</p><label class="btn pale" for="sgkFile">▣ Nạp dữ liệu SGK (.json)</label><input id="sgkFile" type="file" accept=".json,application/json" hidden></div>
 <button class="btn primary" id="createPlanBtn" onclick="createLessonPlan()">Tạo giáo án</button>
 </div><div id="lessonPlanOutput"></div>`}
-function updateLessonOptions(){const g=Number($('#lpGrade').value),grade=DATA.grades[String(g)],ch=$('#lpChapter');ch.innerHTML=grade.chapters.map((c,i)=>`<option value="${i}">${i+1}. ${c.title.replace(/^Chapter\s*\d+\.\s*/i,'')}</option>`).join('');updateLessonList();updateLevelInfo()}
-function updateLessonList(){const g=Number($('#lpGrade').value),ci=Number($('#lpChapter').value||0),lessons=DATA.grades[String(g)].chapters[ci].lessons;$('#lpLesson').innerHTML=lessons.map(l=>`<option value="${l.number}">${l.number}. ${l.title}</option>`).join('')}
+function updateLessonOptions(){
+ const g=Number($('#lpGrade').value),rows=PPCT[String(g)].lessons,subjects=[...new Set(rows.map(x=>x.subject||'Chưa phân loại'))],ch=$('#lpChapter');
+ ch.innerHTML=subjects.map((name,i)=>`<option value="${i}">${name}</option>`).join('');
+ updateLessonList();updateLevelInfo();
+}
+function updateLessonList(){
+ const g=Number($('#lpGrade').value),rows=PPCT[String(g)].lessons,subjects=[...new Set(rows.map(x=>x.subject||'Chưa phân loại'))],subject=subjects[Number($('#lpChapter').value||0)];
+ const lessons=rows.map((x,index)=>({...x,index})).filter(x=>(x.subject||'Chưa phân loại')===subject);
+ $('#lpLesson').innerHTML=lessons.map(l=>`<option value="${l.index}">${l.title} · ${l.periods.length} tiết</option>`).join('');
+}
 function updateLevelInfo(){const level=$('#lpLevel').value,info={A:['A','Mức A – Làm quen tiếng Anh','Giáo viên sử dụng chủ yếu tiếng Việt; giới thiệu từ khóa và câu lệnh tiếng Anh ngắn.','Vai trò của tiếng Anh','Từ khóa, thuật ngữ và câu lệnh quen thuộc','Yêu cầu với học sinh','Nhận biết, nhắc lại từ/cụm từ đơn giản','Học sinh sử dụng tiếng Anh','Có hỗ trợ trực quan và mẫu câu'],B:['B','Mức B – Tiếng Anh được tích hợp','GV chủ động đưa tiếng Anh vào một số hoạt động học. HS đọc, nghe, trả lời, mô tả, giải thích hoặc trao đổi một phần bằng tiếng Anh.','Vai trò của tiếng Anh','Một phần có chủ đích của hoạt động học','Yêu cầu với giáo viên','Vừa','Yêu cầu đối với học sinh','Thấp – vừa','Học sinh sử dụng tiếng Anh','Có, trong nhiệm vụ được lựa chọn'],C:['C','Mức C – Tăng cường tiếng Anh','Tăng thời lượng sử dụng tiếng Anh trong giao tiếp học tập; vẫn bảo đảm học sinh hiểu và đạt mục tiêu Toán học.','Vai trò của tiếng Anh','Ngôn ngữ hỗ trợ thường xuyên trong hoạt động học','Yêu cầu với giáo viên','Khá','Yêu cầu đối với học sinh','Vừa – khá','Học sinh sử dụng tiếng Anh','Thường xuyên, có giàn giáo ngôn ngữ']}[level];$('#lpLevelInfo').innerHTML=`<div class="level-head"><b class="level-letter">${info[0]}</b><div><strong>${info[1]}</strong><p>${info[2]}</p></div></div><div class="level-facts"><div><small>${info[3]}</small><b>${info[4]}</b></div><div><small>${info[5]}</small><b>${info[6]}</b></div><div><small>${info[7]}</small><b>${info[8]}</b></div><div><small>Học sinh sử dụng tiếng Anh</small><b>${info[9]}</b></div></div>`}
-function createLessonPlan(){const g=Number($('#lpGrade').value),ci=Number($('#lpChapter').value||0),n=Number($('#lpLesson').value),grade=DATA.grades[String(g)],chapter=grade.chapters[ci],lesson=chapter.lessons.find(x=>x.number===n),title=$('#lpCustom').value.trim()||lesson.title,mins=Number($('#lpDuration').value),level=$('#lpLevel').value,period=$('#lpPeriod').value,teacher=$('#lpTeacher').value||'................................',obj=$('#lpObjective').value.trim();generatedPlan={g,ci,n,title,chapter:chapter.title,mins,level,period,teacher,obj,lang:$('#lpLanguage').value,sgk:sgkData};planTab=generatedPlan.lang==='en'?'en':'vi';$('#lessonPlanOutput').innerHTML=renderGeneratedPlan(generatedPlan);bindPlanOutput();$('#lessonPlanOutput').scrollIntoView({behavior:'smooth',block:'start'})}
+function createLessonPlan(){
+ const g=Number($('#lpGrade').value),index=Number($('#lpLesson').value),row=PPCT[String(g)].lessons[index];
+ if(!row){toast('Vui lòng chọn bài/chủ đề trong PPCT.');return;}
+ const title=$('#lpCustom').value.trim()||row.title,mins=Number($('#lpDuration').value),level=$('#lpLevel').value,teacher=$('#lpTeacher').value||'................................',obj=$('#lpObjective').value.trim();
+ generatedPlan={g,index,n:index+1,title,chapter:row.subject||'',ppctRow:row,periods:row.periods||[],weeks:row.weeks||[],totalPeriods:(row.periods||[]).length,mins,level,teacher,obj,lang:$('#lpLanguage').value,sgk:sgkData};
+ planTab=generatedPlan.lang==='en'?'en':'vi';$('#lessonPlanOutput').innerHTML=renderGeneratedPlan(generatedPlan);bindPlanOutput();$('#lessonPlanOutput').scrollIntoView({behavior:'smooth',block:'start'});
+}
 function planText(p,english=false){
  const norm=v=>String(v||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const words=v=>norm(v).split(/\\s+/).filter(x=>x.length>2&&!['bai','the','and','with','from','into','cua','cac','mot','nhung'].includes(x));
