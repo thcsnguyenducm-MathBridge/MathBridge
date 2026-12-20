@@ -153,7 +153,7 @@ function escHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 function openLessonVocab(g,n,title){vocabGrade=Number(g);vocabLesson=Number(n);vocabTitle=title||'';render('lessonvocab');}
 function lessonVocabulary(){
  const grade=VOCAB?.grades?.[String(vocabGrade)];
- const record=grade?.lessons?.find(x=>{const m=String(x.lesson||'').match(/LESSON\\s+(\\d+)/i);return m&&Number(m[1])===vocabLesson;});
+ const record=grade?.lessons?.find(x=>{const m=String(x.lesson||'').match(/LESSON\s+(\d+)/i);return m&&Number(m[1])===vocabLesson;});
  const title=record?.lesson||vocabTitle||`Bài ${vocabLesson}`;
  const rows=record?.vocabulary_rows||[];
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
