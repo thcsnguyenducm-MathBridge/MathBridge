@@ -379,11 +379,11 @@ function createLessonPlan(){
  planTab=generatedPlan.lang==='en'?'en':'vi';$('#lessonPlanOutput').innerHTML=renderGeneratedPlan(generatedPlan);bindPlanOutput();$('#lessonPlanOutput').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function planText(p,english=false){
- const norm=v=>String(v||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
- const words=v=>norm(v).split(/\\s+/).filter(x=>x.length>2&&!['bai','the','and','with','from','into','cua','cac','mot','nhung'].includes(x));
+ const norm=v=>String(v||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const words=v=>norm(v).split(/\s+/).filter(x=>x.length>2&&!['bai','the','and','with','from','into','cua','cac','mot','nhung'].includes(x));
  const ppctNumber=String(p.ppctRow?.title||'').match(/^Bài\s*(\d+)/i)?.[1];
  const vocabRecords=VOCAB?.grades?.[String(p.g)]?.lessons||[];
- const vocabRecord=ppctNumber?vocabRecords.find(item=>Number(String(item.lesson||'').match(/LESSON\\s+(\\d+)/i)?.[1])===Number(ppctNumber)):null;
+ const vocabRecord=ppctNumber?vocabRecords.find(item=>Number(String(item.lesson||'').match(/LESSON\s+(\d+)/i)?.[1])===Number(ppctNumber)):null;
  const sourceRows=Array.isArray(vocabRecord?.vocabulary_rows)?vocabRecord.vocabulary_rows:[];
  const lessonTerms=sourceRows.map(v=>({term:v.term,vi:v.vi,example:v.example||'',ipa:v.ipa||'',grade:Number(p.g)}));
  const vocab=lessonTerms.map(x=>({en:x.term,vi:x.vi,example:x.example||'',ipa:x.ipa||''}));
@@ -397,7 +397,7 @@ function planText(p,english=false){
  const mins=p.mins,half=Math.max(3,Math.round(mins*.1)),form=Math.round(mins*.48),practice=Math.round(mins*.25),apply=Math.max(3,mins-half-form-practice);
  const periods=Array.isArray(p.periods)&&p.periods.length?p.periods:['Chưa ghi số tiết'];
  const objectives=p.obj||ppct?.outcomes||'Chưa có yêu cầu cần đạt được đối chiếu tự động với bài đã chọn. Giáo viên cần bổ sung mục tiêu cụ thể từ SGK/PPCT trước khi sử dụng.';
- const outcomeItems=String(objectives).split(/\\s+-\\s+/).map(x=>x.trim()).filter(Boolean);
+ const outcomeItems=String(objectives).split(/\s+-\s+/).map(x=>x.trim()).filter(Boolean);
  const periodOutcomes=periods.map((_,i)=>{
    if(!outcomeItems.length)return objectives;
    const start=Math.floor(i*outcomeItems.length/periods.length),end=Math.max(start+1,Math.floor((i+1)*outcomeItems.length/periods.length));
