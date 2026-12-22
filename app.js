@@ -238,7 +238,7 @@ function wsMakeQuestions(){
   if(/tập hợp|set|element/i.test(topic)){
    const n=4+i%5,values=Array.from({length:n},(_,k)=>k+1),extra=values.concat([n+2]);
    if(variant===0){question=`Let A = {${values.join(', ')}}. How many elements does set A have?`;ans=n;explain=`The set contains ${n} distinct elements.`;add(question,ans,explain,'short')}
-   else if(variant===1){question=`Which statement is TRUE for A = {${values.join(', ')}}?`;ans=`The number ${values[0]} belongs to A.`;explain=`${values[0]} is listed in set A, so it belongs to A.`;add(question,ans,explain,'multiple-choice')}
+   else if(variant===1){question=`Choose the TRUE statement for A = {${values.join(', ')}}: (A) ${values[0]} ∈ A; (B) ${n+1} ∈ A; (C) A has ${n+1} elements.`;ans=`A: ${values[0]} ∈ A`;explain=`${values[0]} is listed in set A, so it belongs to A.`;add(question,ans,explain,'multiple-choice')}
    else if(variant===2){question=`Complete the statement: ${n+1} ___ A, where A = {${values.join(', ')}}.`;ans='∉';explain=`${n+1} is not an element of A.`;add(question,ans,explain,'fill-in')}
    else{question=`A = {${values.join(', ')}} and B = {${extra.join(', ')}}. Is A a subset of B? Explain your answer.`;ans='Yes, A ⊂ B.';explain='Every element of A is also an element of B.';add(question,ans,explain,'explain')}
   }
@@ -302,7 +302,7 @@ function wsMakeQuestions(){
   else if(/chia hết|ước|bội|nguyên tố|divisib|factor|multiple/i.test(topic)){
    a=3+i%7;b=2+i%5;ans=a*b;
    if(variant===0){question=`Find a positive multiple of ${a} that is not greater than ${ans}.`;explain=`${a} × ${b} = ${ans}, so ${ans} is a multiple of ${a}.`;add(question,ans,explain,'short')}
-   else if(variant===1){question=`Is ${ans} divisible by ${a}? Explain.`;ans='Yes.';explain=`${ans} = ${a} × ${b}.`;add(question,ans,explain,'verify')}
+   else if(variant===1){question=`Is ${a*b} divisible by ${a}? Explain.`;ans='Yes.';explain=`${a*b} = ${a} × ${b}.`;add(question,ans,explain,'verify')}
    else if(variant===2){question=`Complete: ${a} × __ = ${ans}.`;ans=b;explain=`${ans} ÷ ${a} = ${b}.`;add(question,ans,explain,'fill-in')}
    else{question=`Give one factor pair of ${ans}.`;ans=`${a} and ${b}`;explain=`${a} × ${b} = ${ans}.`;add(question,ans,explain,'short')}
   }
