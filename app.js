@@ -306,6 +306,55 @@ function wsMakeQuestions(){
    else if(variant===2){question=`Complete: ${a} × __ = ${ans}.`;ans=b;explain=`${ans} ÷ ${a} = ${b}.`;add(question,ans,explain,'fill-in')}
    else{question=`Give one factor pair of ${ans}.`;ans=`${a} and ${b}`;explain=`${a} × ${b} = ${ans}.`;add(question,ans,explain,'short')}
   }
+  else if(/số tự nhiên|số nguyên|số hữu tỉ|số thực|natural number|integer|rational number|real number|thứ tự|so sánh|ordering/i.test(topic)){
+   a=12+i*3;b=4+i%5;const small=Math.min(a,b),large=Math.max(a,b);
+   if(variant===0){question=`Compare ${small} and ${large} using <, > or =.`;ans='<';explain=`${small} is less than ${large}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Arrange these numbers in ascending order: ${large}, ${small}, ${small+2}.`;ans=[small,small+2,large].join(', ');explain='Ascending order means from the smallest to the largest.';add(question,ans,explain,'ordering')}
+   else if(variant===2){question=`Which number is the greatest: ${small}, ${large}, or ${small+1}?`;ans=large;explain=`${large} is greater than the other two numbers.`;add(question,ans,explain,'multiple-choice')}
+   else{question=`Represent the number ${small} on a number line and state its position relative to 0.`;ans=`${small} is to the right of 0.`;explain='Positive numbers are located to the right of zero on a number line.';add(question,ans,explain,'explain')}
+  }
+  else if(/cộng|trừ|nhân|chia|phép tính|operations|arithmetic/i.test(topic)){
+   a=14+i*2;b=3+i%6;
+   if(variant===0){question=`Calculate ${a} + ${b}.`;ans=a+b;explain=`${a} + ${b} = ${a+b}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Calculate ${a+b} - ${b}.`;ans=a;explain=`${a+b} - ${b} = ${a}.`;add(question,ans,explain,'short')}
+   else if(variant===2){question=`Fill in the missing number: ${b} × __ = ${a*b}.`;ans=a;explain=`${a*b} ÷ ${b} = ${a}.`;add(question,ans,explain,'fill-in')}
+   else{question=`A box contains ${a} items. How many items are there in ${b} such boxes?`;ans=a*b;explain=`Multiply the number of items by the number of boxes: ${a} × ${b} = ${a*b}.`;add(question,ans,explain,'application')}
+  }
+  else if(/tỉ lệ|tỉ số|proportion|ratio/i.test(topic)){
+   a=2+i%5;b=3+i%4;const c=a*b;
+   if(variant===0){question=`If 1 notebook costs ${a} dollars, how much do ${b} notebooks cost at the same rate?`;ans=c;explain=`${a} × ${b} = ${c} dollars.`;add(question,ans,explain,'application')}
+   else if(variant===1){question=`Complete the equivalent ratio: ${a} : 1 = ${c} : __.`;ans=b;explain=`Both terms are multiplied by ${b}.`;add(question,ans,explain,'fill-in')}
+   else if(variant===2){question=`Are the ratios ${a}:${b} and ${c}:${b*b} equivalent?`;ans='Yes.';explain=`Both terms of the first ratio are multiplied by ${b}.`;add(question,ans,explain,'verify')}
+   else{question=`A map uses a scale of 1 cm to ${b} km. What real distance does ${a} cm represent?`;ans=`${c} km`;explain=`${a} × ${b} = ${c} km.`;add(question,ans,explain,'application')}
+  }
+  else if(/hàm số|đồ thị|function|graph/i.test(topic)){
+   a=1+i%4;b=2+i%5;const y=a*2+b;
+   if(variant===0){question=`For y = ${a}x + ${b}, find y when x = 2.`;ans=y;explain=`Substitute x = 2: y = ${a} × 2 + ${b} = ${y}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Which point lies on the graph y = ${a}x + ${b}: (2, ${y}) or (2, 0)?`;ans=`(2, ${y})`;explain=`When x = 2, the function value is y = ${y}.`;add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question=`Complete the table for y = ${a}x + ${b}: when x = 0, y = __.`;ans=b;explain=`Substitute x = 0: y = ${b}.`;add(question,ans,explain,'fill-in')}
+   else{question=`Explain how to find the y-intercept of the line y = ${a}x + ${b}.`;ans=b;explain=`Set x = 0. The y-intercept is (0, ${b}).`;add(question,ans,explain,'explain')}
+  }
+  else if(/pythagore|pythagorean/i.test(topic)){
+   a=3+i%3;b=4+i%2;const c=Math.sqrt(a*a+b*b);
+   if(variant===0){question=`A right triangle has legs ${a} cm and ${b} cm. Find the hypotenuse.`;ans=`${Number.isInteger(c)?c.toFixed(0):c.toFixed(2)} cm`;explain=`By the Pythagorean theorem, c² = ${a}² + ${b}² = ${a*a+b*b}.`;add(question,ans,explain,'application')}
+   else if(variant===1){question=`Which theorem relates the three sides of a right triangle?`;ans='The Pythagorean theorem.';explain='For legs a, b and hypotenuse c: a² + b² = c².';add(question,ans,explain,'short')}
+   else if(variant===2){question=`Complete: a² + b² = __² in a right triangle.`;ans='c';explain='The hypotenuse is denoted by c.';add(question,ans,explain,'fill-in')}
+   else{question=`A right triangle has legs 6 cm and 8 cm. Find its hypotenuse.`;ans='10 cm';explain='c² = 6² + 8² = 100, so c = 10 cm.';add(question,ans,explain,'solve')}
+  }
+  else if(/đường tròn|circle|hình tròn/i.test(topic)){
+   const radius=2+i%5;
+   if(variant===0){question=`Find the diameter of a circle with radius ${radius} cm.`;ans=`${2*radius} cm`;explain=`The diameter is twice the radius: d = 2 × ${radius} = ${2*radius} cm.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Find the circumference of a circle with radius ${radius} cm. Give your answer in terms of π.`;ans=`${2*radius}π cm`;explain=`C = 2πr = 2π × ${radius} = ${2*radius}π cm.`;add(question,ans,explain,'solve')}
+   else if(variant===2){question=`Complete: the diameter is __ times the radius.`;ans='2';explain='The diameter consists of two radii.';add(question,ans,explain,'fill-in')}
+   else{question=`A circle has diameter ${2*radius} cm. Find its radius.`;ans=`${radius} cm`;explain=`The radius is half the diameter: ${2*radius} ÷ 2 = ${radius} cm.`;add(question,ans,explain,'short')}
+  }
+  else if(/thống kê|xác suất|data|probability|statistics/i.test(topic)){
+   const values=[2,3,3,4,4,4,5+i%3];
+   if(variant===0){question=`Find the mean of the data set: ${values.join(', ')}.`;ans=(values.reduce((x,y)=>x+y,0)/values.length).toFixed(2);explain=`Add all values and divide by ${values.length}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Find the mode of the data set: ${values.join(', ')}.`;ans='4';explain='The value 4 occurs most frequently.';add(question,ans,explain,'short')}
+   else if(variant===2){question=`A fair coin is tossed once. What is the probability of getting heads?`;ans='1/2';explain='There are two equally likely outcomes and one is heads.';add(question,ans,explain,'application')}
+   else{question=`True or false: a probability is always between 0 and 1 inclusive.`;ans='True.';explain='A probability cannot be less than 0 or greater than 1.';add(question,ans,explain,'true-false')}
+  }
   else{return {topic,questions:[],unsupported:true,message:'This lesson does not yet have a verified question bank. Please provide or approve source exercises before generating questions.'}}
  }
  return {topic,questions:q};
