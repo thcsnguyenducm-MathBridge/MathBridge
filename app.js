@@ -229,23 +229,89 @@ function wsGroups(){return [...new Set(wsGradeData().lessons.map(x=>x.subject))]
 function wsLessons(){const group=wsGroups()[wsChapter];return wsGradeData().lessons.filter(x=>x.subject===group)}
 function worksheets(){return `<section class="page-banner"><div><h2>Phiếu bài tập & đề</h2><p>Phiếu bài tập và đề kiểm tra song ngữ, có đáp án · Bám sát PPCT Toán 2026–2027</p></div><button class="btn gold-btn" data-view="lessonplan">＋ Thiết kế kế hoạch bài dạy</button></section><section class="panel ws-builder"><div class="ws-tabs"><button class="grade-tab ${wsMode==='lesson'?'active':''}" data-ws-mode="lesson">Theo bài học</button><button class="grade-tab ${wsMode==='type'?'active':''}" data-ws-mode="type">Theo dạng toán</button></div><div class="ws-fields">${wsMode==='lesson'?`<label>Khối lớp<select id="wsGrade">${[6,7,8,9].map(g=>`<option value="${g}" ${g===wsGrade?'selected':''}>${g}</option>`).join('')}</select></label><label>Chương / phân môn<select id="wsChapter">${wsGroups().map((c,i)=>`<option value="${i}" ${i===wsChapter?'selected':''}>${c}</option>`).join('')}</select></label><label>Bài học<select id="wsLesson">${wsLessons().map((l,i)=>`<option value="${i}" ${i===wsLesson?'selected':''}>${l.title}</option>`).join('')}</select></label>`:`<label>Khối lớp<select id="wsGrade">${[6,7,8,9].map(g=>`<option value="${g}" ${g===wsGrade?'selected':''}>${g}</option>`).join('')}</select></label><label>Dạng toán<select id="wsType">${wsTypes(wsGrade).map(x=>`<option value="${x}">${x}</option>`).join('')}</select></label>`}<label>Số câu<select id="wsCount">${[5,8,10,15,20].map(n=>`<option value="${n}" ${n===wsCount?'selected':''}>${n}</option>`).join('')}</select></label></div><p class="ws-hint" id="wsHint">${wsMode==='lesson'?'Danh sách bài học được lấy từ PPCT chính thức của Trường THCS Tân Thành năm học 2026–2027. Phiếu có câu hỏi, đáp án và lời giải tham khảo.':'Chọn dạng toán để tạo phiếu luyện tập theo chủ đề, có đáp án và lời giải tham khảo.'}</p><button class="btn primary" id="wsGenerate">Tạo phiếu bài tập</button></section><div id="wsOutput"></div>`}
 function wsTypes(g){return ({6:['Tập hợp và phần tử','Số tự nhiên và thứ tự','Phép tính với số tự nhiên','Lũy thừa','Dấu hiệu chia hết','Ước và bội','Phân số cơ bản','Hình học trực quan'],7:['Số hữu tỉ','Phép tính số hữu tỉ','Lũy thừa số hữu tỉ','Số thực','Tỉ lệ thức','Đại lượng tỉ lệ thuận, nghịch','Góc và đường thẳng song song','Tam giác'],8:['Đơn thức và đa thức','Hằng đẳng thức','Phân tích đa thức thành nhân tử','Phân thức đại số','Phương trình bậc nhất','Định lí Pythagore','Tứ giác','Hàm số và đồ thị'],9:['Phương trình bậc nhất','Hệ hai phương trình','Phương trình bậc hai','Hàm số bậc hai','Tỉ số lượng giác','Đường tròn','Góc nội tiếp','Hệ thức Viète']})[g]}
-function wsMakeQuestions(){let topic=wsMode==='type'?$('#wsType').value:wsLessons()[wsLesson]?.title||'Ôn tập';let count=wsCount;let q=[];let g=wsGrade;
-for(let i=0;i<count;i++){let a,b,ans,question,explain;
-if(/tập hợp/i.test(topic)){let n=4+i%5;question=`Cho A = {${Array.from({length:n},(_,k)=>k+1).join('; ')}}. Tập hợp A có bao nhiêu phần tử?`;ans=n;explain=`Tập hợp A có ${n} phần tử phân biệt.`}
-else if(/phân số/i.test(topic)){a=1+i%5;b=a+2+i%4;let k=2+i%3;let d=wsGcd(a*k,b*k);question=`Rút gọn phân số ${a*k}/${b*k}.`;ans=`${a*k/d}/${b*k/d}`;explain=`Chia cả tử và mẫu cho ${d}, được ${ans}.`}
-else if(/lũy thừa/i.test(topic)){a=2+i%3;b=2+(i%3);ans=a**b;question=`Tính ${a}^${b}.`;explain=`${a}^${b} = ${ans}.`}
-else if(/tỉ số lượng giác/i.test(topic)){let angles=[30,45,60];let angle=angles[i%3];let vals={30:'1/2',45:'√2/2',60:'√3/2'};question=`Tính sin ${angle}°.`;ans=vals[angle];explain=`Theo bảng giá trị lượng giác của các góc đặc biệt, sin ${angle}° = ${ans}.`}
-else if(/hệ hai phương trình|hệ phương trình/i.test(topic)){let x=1+i,y=2+i,a1=1+i%3,b1=1+(i+1)%3,a2=2,b2=1;let c1=a1*x+b1*y,c2=a2*x+b2*y;question=`Giải hệ: ${a1}x + ${b1}y = ${c1}; ${a2}x + ${b2}y = ${c2}.`;ans=`x=${x}; y=${y}`;explain=`Thay x=${x}, y=${y} vào hai phương trình đều thỏa mãn.`}
-else if(/phương trình bậc hai|viète|viet/i.test(topic)){let r1=2+i%4,r2=3+i%3;let sum=r1+r2,prod=r1*r2;question=`Tìm hai nghiệm của phương trình x² - ${sum}x + ${prod} = 0.`;ans=`${r1}; ${r2}`;explain=`Ta có x² - ${sum}x + ${prod} = (x-${r1})(x-${r2}) = 0.`}
-else if(/phương trình|bất phương trình/i.test(topic)){a=2+i%5;b=1+i%4;let x=2+i;let c=a*x+b;question=`Giải phương trình ${a}x + ${b} = ${c}.`;ans=x;explain=`${a}x = ${c}-${b} = ${a*x}; suy ra x = ${x}.`}
-else if(/đơn thức|đa thức|biểu thức đại số/i.test(topic)){a=2+i%5;b=3+i%4;ans=`${a+b}x`;question=`Thu gọn biểu thức ${a}x + ${b}x.`;explain=`Cộng các hệ số: (${a} + ${b})x = ${a+b}x.`}
-else if(/góc|tam giác|tứ giác|hình vuông|hình chữ nhật/i.test(topic)){a=35+i%5*5;b=65-i%5*5;ans=180-a-b;question=`Một tam giác có hai góc lần lượt là ${a}° và ${b}°. Tính góc còn lại.`;explain=`Tổng ba góc trong một tam giác bằng 180°, góc còn lại là 180° - ${a}° - ${b}° = ${ans}°.`}
-else if(/chia hết|ước|bội|nguyên tố/i.test(topic)){a=3+i%7;b=2+i%5;ans=a*b;question=`Tìm một bội dương của ${a} không vượt quá ${a*b}.`;explain=`${a} × ${b} = ${ans}, nên ${ans} là một bội của ${a}.`}
-else{return {topic,questions:[],unsupported:true,message:'Chủ đề này chưa có bộ câu hỏi được kiểm chứng. MathBridge không tự tạo câu hỏi thay thế vì có thể lệch nội dung bài học.'}}
-q.push({question,answer:String(ans),explain,kind:i%3===0?'short':'choice'})}
-return {topic,questions:q}}
+function wsMakeQuestions(){
+ const topic=wsMode==='type'?$('#wsType').value:wsLessons()[wsLesson]?.title||'Review';
+ const count=wsCount,g=wsGrade,q=[];
+ const add=(question,answer,explain,kind)=>q.push({question,answer:String(answer),explain,kind});
+ for(let i=0;i<count;i++){
+  let a,b,ans,question,explain,variant=i%4;
+  if(/tập hợp|set|element/i.test(topic)){
+   const n=4+i%5,values=Array.from({length:n},(_,k)=>k+1),extra=values.concat([n+2]);
+   if(variant===0){question=`Let A = {${values.join(', ')}}. How many elements does set A have?`;ans=n;explain=`The set contains ${n} distinct elements.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Which statement is TRUE for A = {${values.join(', ')}}?`;ans=`The number ${values[0]} belongs to A.`;explain=`${values[0]} is listed in set A, so it belongs to A.`;add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question=`Complete the statement: ${n+1} ___ A, where A = {${values.join(', ')}}.`;ans='∉';explain=`${n+1} is not an element of A.`;add(question,ans,explain,'fill-in')}
+   else{question=`A = {${values.join(', ')}} and B = {${extra.join(', ')}}. Is A a subset of B? Explain your answer.`;ans='Yes, A ⊂ B.';explain='Every element of A is also an element of B.';add(question,ans,explain,'explain')}
+  }
+  else if(/phân số|fraction/i.test(topic)){
+   a=1+i%5;b=a+2+i%4;const k=2+i%3,d=wsGcd(a*k,b*k),num=a*k/d,den=b*k/d;
+   if(variant===0){question=`Simplify the fraction ${a*k}/${b*k}.`;ans=`${num}/${den}`;explain=`Divide the numerator and denominator by ${d}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Choose an equivalent fraction to ${a*k}/${b*k}: ${num}/${den}, ${num+1}/${den}, or ${num}/${den+1}.`;ans=`${num}/${den}`;explain='Equivalent fractions have the same value.';add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question=`Fill in the missing number: ${a*k}/${b*k} = ${num}/__.`;ans=den;explain=`The simplified denominator is ${den}.`;add(question,ans,explain,'fill-in')}
+   else{question=`Compare ${a*k}/${b*k} and ${num}/${den}. Are they equal? Give a reason.`;ans='They are equal.';explain=`Dividing numerator and denominator by ${d} gives ${num}/${den}.`;add(question,ans,explain,'explain')}
+  }
+  else if(/lũy thừa|power/i.test(topic)){
+   a=2+i%3;b=2+i%3;ans=a**b;
+   if(variant===0){question=`Evaluate ${a}^${b}.`;explain=`${a}^${b} = ${ans}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Write ${a}^${b} as a product of equal factors.`;ans=Array(b).fill(a).join(' × ');explain='A power represents repeated multiplication.';add(question,ans,explain,'fill-in')}
+   else if(variant===2){question=`Is ${a}^${b} equal to ${ans+1}? Explain.`;ans='No.';explain=`${a}^${b} = ${ans}, not ${ans+1}.`;add(question,ans,explain,'true-false')}
+   else{question=`Find the value of ${a}^${b} + 1.`;ans=ans+1;explain=`First calculate ${a}^${b} = ${ans-1}, then add 1.`;add(question,ans,explain,'application')}
+  }
+  else if(/tỉ số lượng giác|trigonometric/i.test(topic)){
+   const angle=[30,45,60][i%3],vals={30:'1/2',45:'√2/2',60:'√3/2'};ans=vals[angle];
+   if(variant===0){question=`Find sin ${angle}°.`;explain=`From the special-angle values, sin ${angle}° = ${ans}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Choose the value of sin ${angle}°: ${ans}, 1, or 0.`;explain='Use the standard trigonometric values.';add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question=`Complete: sin ${angle}° = __.`;explain=`The standard value is ${ans}.`;add(question,ans,explain,'fill-in')}
+   else{question=`A right triangle has an acute angle of ${angle}°. What is the sine of this angle?`;explain=`The sine is the ratio of the opposite side to the hypotenuse, equal to ${ans}.`;add(question,ans,explain,'application')}
+  }
+  else if(/hệ hai phương trình|hệ phương trình|system/i.test(topic)){
+   const x=1+i,y=2+i,a1=1+i%3,b1=1+(i+1)%3,a2=2,b2=1,c1=a1*x+b1*y,c2=a2*x+b2*y;
+   ans=`x = ${x}, y = ${y}`;
+   if(variant===0){question=`Solve the system: ${a1}x + ${b1}y = ${c1}; ${a2}x + ${b2}y = ${c2}.`;explain=`Substitution gives x = ${x} and y = ${y}; both equations are satisfied.`;add(question,ans,explain,'solve')}
+   else if(variant===1){question=`Which ordered pair satisfies both equations: (${x}, ${y}) or (0, 0)?`;explain=`Substituting (${x}, ${y}) makes both equations true.`;add(question,`(${x}, ${y})`,explain,'multiple-choice')}
+   else if(variant===2){question=`Complete the solution: x = ${x}, y = __.`;explain=`Substitute x = ${x} into the system to obtain y = ${y}.`;add(question,y,explain,'fill-in')}
+   else{question=`Verify whether (${x}, ${y}) is a solution of the system.`;ans='Yes.';explain='Substitution shows that both equations are satisfied.';add(question,ans,explain,'verify')}
+  }
+  else if(/phương trình bậc hai|viète|viet|quadratic/i.test(topic)){
+   const r1=2+i%4,r2=3+i%3,sum=r1+r2,prod=r1*r2;
+   if(variant===0){question=`Solve the quadratic equation x² - ${sum}x + ${prod} = 0.`;ans=`x = ${r1} or x = ${r2}`;explain=`Factor: (x - ${r1})(x - ${r2}) = 0.`;add(question,ans,explain,'solve')}
+   else if(variant===1){question=`Find the sum of the roots of x² - ${sum}x + ${prod} = 0.`;ans=sum;explain=`By Viète's formulas, the sum of the roots is ${sum}.`;add(question,ans,explain,'short')}
+   else if(variant===2){question=`Find the product of the roots of x² - ${sum}x + ${prod} = 0.`;ans=prod;explain=`By Viète's formulas, the product is ${prod}.`;add(question,ans,explain,'short')}
+   else{question=`Check whether x = ${r1} is a root of x² - ${sum}x + ${prod} = 0.`;ans='Yes.';explain=`Substitution gives ${r1*r1} - ${sum*r1} + ${prod} = 0.`;add(question,ans,explain,'verify')}
+  }
+  else if(/phương trình|equation/i.test(topic)){
+   a=2+i%5;b=1+i%4;const x=2+i,c=a*x+b;
+   if(variant===0){question=`Solve the equation ${a}x + ${b} = ${c}.`;ans=x;explain=`Subtract ${b}, then divide by ${a}: x = ${x}.`;add(question,ans,explain,'solve')}
+   else if(variant===1){question=`Is x = ${x} a solution of ${a}x + ${b} = ${c}? Explain.`;ans='Yes.';explain=`Substitution gives ${a*x} + ${b} = ${c}.`;add(question,ans,explain,'verify')}
+   else if(variant===2){question=`Complete the equation: ${a}x = ${a*x}, so x = __.`;ans=x;explain=`Divide both sides by ${a}.`;add(question,ans,explain,'fill-in')}
+   else{question=`Create a one-step equation whose solution is x = ${x}.`;ans=`${a}x = ${a*x}`;explain=`Dividing both sides by ${a} gives x = ${x}.`;add(question,ans,explain,'create')}
+  }
+  else if(/đơn thức|đa thức|biểu thức đại số|polynomial/i.test(topic)){
+   a=2+i%5;b=3+i%4;ans=`${a+b}x`;
+   if(variant===0){question=`Simplify the expression ${a}x + ${b}x.`;explain=`Combine like terms: (${a} + ${b})x = ${ans}.`;add(question,ans,explain,'simplify')}
+   else if(variant===1){question=`What is the coefficient of x in ${a}x + ${b}x?`;ans=a+b;explain=`The coefficient is ${a} + ${b} = ${a+b}.`;add(question,ans,explain,'short')}
+   else if(variant===2){question=`True or false: ${a}x and ${b}x are like terms.`;ans='True.';explain='They have the same variable part, x.';add(question,ans,explain,'true-false')}
+   else{question=`Evaluate ${a}x + ${b}x when x = 2.`;ans=2*(a+b);explain=`First simplify to ${a+b}x, then substitute x = 2.`;add(question,ans,explain,'application')}
+  }
+  else if(/góc|tam giác|tứ giác|hình vuông|hình chữ nhật|triangle|angle/i.test(topic)){
+   a=35+i%5*5;b=65-i%5*5;ans=180-a-b;
+   if(variant===0){question=`A triangle has two angles measuring ${a}° and ${b}°. Find the third angle.`;explain=`The angles in a triangle sum to 180°: 180° - ${a}° - ${b}° = ${ans}°.`;add(question,`${ans}°`,explain,'short')}
+   else if(variant===1){question=`True or false: the interior angles of a triangle add up to 180°.`;ans='True.';explain='This is the angle-sum property of a triangle.';add(question,ans,explain,'true-false')}
+   else if(variant===2){question=`Complete: 180° - ${a}° - ${b}° = __°.`;explain='Subtract the two known angles from 180°.';add(question,`${ans}`,explain,'fill-in')}
+   else{question=`Explain which property you use to find the third angle of a triangle.`;ans='The triangle angle-sum property.';explain=`The three interior angles sum to 180°, so the missing angle is ${ans}°.`;add(question,ans,explain,'explain')}
+  }
+  else if(/chia hết|ước|bội|nguyên tố|divisib|factor|multiple/i.test(topic)){
+   a=3+i%7;b=2+i%5;ans=a*b;
+   if(variant===0){question=`Find a positive multiple of ${a} that is not greater than ${ans}.`;explain=`${a} × ${b} = ${ans}, so ${ans} is a multiple of ${a}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Is ${ans} divisible by ${a}? Explain.`;ans='Yes.';explain=`${ans} = ${a} × ${b}.`;add(question,ans,explain,'verify')}
+   else if(variant===2){question=`Complete: ${a} × __ = ${ans}.`;ans=b;explain=`${ans} ÷ ${a} = ${b}.`;add(question,ans,explain,'fill-in')}
+   else{question=`Give one factor pair of ${ans}.`;ans=`${a} and ${b}`;explain=`${a} × ${b} = ${ans}.`;add(question,ans,explain,'short')}
+  }
+  else{return {topic,questions:[],unsupported:true,message:'This lesson does not yet have a verified question bank. Please provide or approve source exercises before generating questions.'}}
+ }
+ return {topic,questions:q};
+}
 function wsGcd(a,b){return b?wsGcd(b,a%b):a}
-function wsGenerate(){const generated=wsMakeQuestions();if(generated.unsupported){$('#wsOutput').innerHTML=`<section class="panel ws-output"><h2>Chưa có ngân hàng câu hỏi cho chủ đề này</h2><p>${generated.message}</p><p>Thầy/cô có thể chọn một dạng toán đã được hỗ trợ hoặc bổ sung nguồn bài tập/SGK để xây dựng ngân hàng câu hỏi chính xác.</p></section>`;return;}wsItems=generated.questions;let lesson=wsMode==='lesson'?wsLessons()[wsLesson]:null;let lessonTitle=lesson?.title||$('#wsType').value;let heading=`PHIẾU BÀI TẬP TOÁN ${wsGrade} · ${lessonTitle}`;$('#wsOutput').innerHTML=`<section class="panel ws-output"><div class="ws-output-head"><div><span class="pill">MATHBRIDGE TÂN THÀNH</span><h2>${heading}</h2><p>Họ và tên: ................................................ Lớp: ............ Ngày: ....../....../..........</p></div><div class="ws-actions"><button class="btn pale" id="wsShowAnswers">Hiện đáp án</button><button class="btn primary" id="wsPrint">In / Lưu PDF</button></div></div><div class="ws-ppct-meta"><b>Phân môn:</b> ${lesson?.subject||"Theo dạng toán"} ${lesson?.periods?.length?` · <b>Tiết PPCT:</b> ${lesson.periods.join(", ")}`:""}<p><b>Yêu cầu cần đạt:</b> ${lesson?.outcomes||"Luyện tập và củng cố kiến thức theo chủ đề đã chọn."}</p>${lesson?.digital_competency?`<p><b>Tích hợp năng lực số:</b> ${lesson.digital_competency}</p>`:""}${lesson?.ai_integration?`<p><b>Tích hợp AI:</b> ${lesson.ai_integration}</p>`:""}</div><div class="ws-instructions">I. BÀI TẬP · EXERCISES</div>${wsItems.map((q,i)=>`<div class="ws-question"><b>Câu ${i+1}.</b> ${q.question}<div class="ws-answer-line">Trả lời: ........................................................................................................</div></div>`).join('')}<div class="ws-answer-key" id="wsAnswerKey"><h3>II. ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI</h3>${wsItems.map((q,i)=>`<p><b>Câu ${i+1}.</b> Đáp án: <b>${q.answer}</b>. ${q.explain}</p>`).join('')}</div><div class="ws-footer">Sản phẩm hỗ trợ dạy học · Thầy Ninh Ngọc Vinh · Trường THCS Tân Thành</div></section>`;$('#wsShowAnswers').onclick=()=>$('#wsAnswerKey').classList.toggle('visible');$('#wsPrint').onclick=()=>window.print();$('#wsOutput').scrollIntoView({behavior:'smooth',block:'start'})}
+function wsGenerate(){const generated=wsMakeQuestions();if(generated.unsupported){$('#wsOutput').innerHTML=`<section class="panel ws-output"><h2>Chưa có ngân hàng câu hỏi cho chủ đề này</h2><p>${generated.message}</p><p>Thầy/cô có thể chọn một dạng toán đã được hỗ trợ hoặc bổ sung nguồn bài tập/SGK để xây dựng ngân hàng câu hỏi chính xác.</p></section>`;return;}wsItems=generated.questions;let lesson=wsMode==='lesson'?wsLessons()[wsLesson]:null;let lessonTitle=lesson?.title||$('#wsType').value;let heading=`PHIẾU BÀI TẬP TOÁN ${wsGrade} · ${lessonTitle}`;$('#wsOutput').innerHTML=`<section class="panel ws-output"><div class="ws-output-head"><div><span class="pill">MATHBRIDGE TÂN THÀNH</span><h2>${heading}</h2><p>Họ và tên: ................................................ Lớp: ............ Ngày: ....../....../..........</p></div><div class="ws-actions"><button class="btn pale" id="wsShowAnswers">Hiện đáp án</button><button class="btn primary" id="wsPrint">In / Lưu PDF</button></div></div><div class="ws-ppct-meta"><b>Phân môn:</b> ${lesson?.subject||"Theo dạng toán"} ${lesson?.periods?.length?` · <b>Tiết PPCT:</b> ${lesson.periods.join(", ")}`:""}<p><b>Yêu cầu cần đạt:</b> ${lesson?.outcomes||"Luyện tập và củng cố kiến thức theo chủ đề đã chọn."}</p>${lesson?.digital_competency?`<p><b>Tích hợp năng lực số:</b> ${lesson.digital_competency}</p>`:""}${lesson?.ai_integration?`<p><b>Tích hợp AI:</b> ${lesson.ai_integration}</p>`:""}</div><div class="ws-instructions">I. EXERCISES · QUESTIONS IN ENGLISH</div>${wsItems.map((q,i)=>`<div class="ws-question"><span class="ws-question-type">${({short:"Short answer", "multiple-choice":"Multiple choice", "fill-in":"Fill in the blank",explain:"Explain",verify:"Verification",solve:"Solve",application:"Application",create:"Create",simplify:"Simplify","true-false":"True / False"})[q.kind]||"Exercise"}</span> <b>Question ${i+1}.</b> ${q.question}<div class="ws-answer-line">Trả lời: ........................................................................................................</div></div>`).join('')}<div class="ws-answer-key" id="wsAnswerKey"><h3>II. ANSWER KEY AND SOLUTIONS</h3>${wsItems.map((q,i)=>`<p><b>Question ${i+1}.</b> Answer: <b>${q.answer}</b>. ${q.explain}</p>`).join('')}</div><div class="ws-footer">Sản phẩm hỗ trợ dạy học · Thầy Ninh Ngọc Vinh · Trường THCS Tân Thành</div></section>`;$('#wsShowAnswers').onclick=()=>$('#wsAnswerKey').classList.toggle('visible');$('#wsPrint').onclick=()=>window.print();$('#wsOutput').scrollIntoView({behavior:'smooth',block:'start'})}
 function wsBind(){document.querySelectorAll('[data-ws-mode]').forEach(b=>b.onclick=()=>{wsMode=b.dataset.wsMode;wsGenerated=false;render('worksheets')});if($('#wsGrade'))$('#wsGrade').onchange=e=>{wsGrade=Number(e.target.value);wsChapter=0;wsLesson=0;render('worksheets')};if($('#wsChapter'))$('#wsChapter').onchange=e=>{wsChapter=Number(e.target.value);wsLesson=0;$('#wsLesson').innerHTML=wsLessons().map((l,i)=>`<option value="${i}">${l.title}</option>`).join('')};if($('#wsLesson'))$('#wsLesson').onchange=e=>wsLesson=Number(e.target.value);if($('#wsCount'))$('#wsCount').onchange=e=>wsCount=Number(e.target.value);if($('#wsType'))$('#wsType').onchange=e=>{};if($('#wsGenerate'))$('#wsGenerate').onclick=wsGenerate}
 
 let iqGrade=6,iqLesson=0,iqQuestionIndex=0,iqScore=0,iqCurrent=null,iqMath=null;
