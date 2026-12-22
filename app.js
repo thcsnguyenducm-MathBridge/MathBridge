@@ -3,10 +3,130 @@ let DATA, PPCT, VOCAB, currentView='home';
 const root=document.getElementById('viewRoot');
 const $=s=>document.querySelector(s);
 const toast=(s)=>{const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
-async function init(){[DATA,PPCT,VOCAB]=await Promise.all([fetch(DATA_URL).then(r=>r.json()),fetch('data/ppct_2026_2027.json').then(r=>r.json()),fetch('data/vocabulary_by_lesson.json').then(r=>r.json())]);render('home');bindNav();$('#themeBtn').onclick=()=>document.body.classList.toggle('dark');$('#menuToggle').onclick=()=>$('#mainNav').classList.toggle('open');$('#searchBtn').onclick=globalSearch;$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter')globalSearch()});$('#installBtn').onclick=()=>toast('Có thể cài website sau khi cấu hình PWA và triển khai HTTPS.');$('#langBtn').onclick=()=>toast('Bản thử nghiệm hiện ưu tiên giao diện tiếng Việt, học liệu song ngữ.')}
+let deferredInstallPrompt=null;
+function isIOSDevice(){return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+async function registerAppWorker(){
+ if(!('serviceWorker' in navigator))return;
+ try{await navigator.serviceWorker.register('/service-worker.js',{scope:'/'});}catch(error){console.warn('MathBridge offline setup:',error);}
+}
+async function installMathBridge(){
+ if(isStandalone()){toast('MathBridge đã được cài trên thiết bị này.');return;}
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  if(choice?.outcome==='accepted')toast('Đã bắt đầu cài đặt MathBridge.');
+  else toast('Bạn có thể cài MathBridge bất cứ lúc nào bằng nút Cài app.');
+  return;
+ }
+ if(isIOSDevice()){
+  toast('Trên iPhone/iPad: mở bằng Safari → Chia sẻ → Thêm vào màn hình chính → Thêm.');
+  return;
+ }
+ if(!window.isSecureContext){toast('Để cài ứng dụng, hãy mở MathBridge bằng đường dẫn HTTPS sau khi website được triển khai.');return;}
+ toast('Nếu trình duyệt hỗ trợ, hãy chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính trong menu trình duyệt.');
+}
+
+const PROGRESS_KEY = 'mathbridge.learning.progress.v1';
+function readProgress(){
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveLessonProgress(grade, lesson){
+  const progress = readProgress();
+  progress[grade] = Array.isArray(progress[grade]) ? progress[grade] : [];
+  if (!progress[grade].includes(Number(lesson))) progress[grade].push(Number(lesson));
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+  renderProgressSummary();
+  const state = $('#lessonProgressState');
+  if (state) state.textContent = 'Đã ghi nhận trên thiết bị này.';
+}
+function renderProgressSummary(){
+  const progress = readProgress();
+  const total = 151;
+  const done = Object.values(progress).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+  const percent = Math.min(100, Math.round(done / total * 100));
+  const summary = $('#progressSummary');
+  const bar = $('#progressBar');
+  if (summary) summary.textContent = 'Đã đánh dấu ' + done + ' / ' + total + ' bài học (' + percent + '%). Tiến độ lưu trên trình duyệt của thiết bị này.';
+  if (bar) bar.style.width = percent + '%';
+}
+
+async function init(){
+ [DATA,PPCT,VOCAB]=await Promise.all([fetch(DATA_URL).then(r=>r.json()),fetch('data/ppct_2026_2027.json').then(r=>r.json()),fetch('data/vocabulary_by_lesson.json').then(r=>r.json())]);
+ render('home');renderProgressSummary();bindNav();
+ $('#themeBtn').onclick=()=>document.body.classList.toggle('dark');
+ $('#menuToggle').onclick=()=>$('#mainNav').classList.toggle('open');
+ $('#searchBtn').onclick=globalSearch;
+ $('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter')globalSearch()});
+ $('#installBtn').onclick=installMathBridge;
+ $('#langBtn').onclick=()=>toast('Bản thử nghiệm hiện ưu tiên giao diện tiếng Việt, học liệu song ngữ.');
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;$('#installBtn').textContent='↓ Cài ứng dụng';});
+ window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;toast('MathBridge đã được cài đặt thành công.');});
+ if(isStandalone())$('#installBtn').textContent='✓ Đã cài app';
+ registerAppWorker();
+}
 function bindNav(){document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.view);document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===b.dataset.view));$('#mainNav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}))}
-function render(view){currentView=view;document.body.classList.toggle('dictionary-mode',view==='dictionary');const map={home:home,curriculum:curriculum,dictionary:dictionary,lessonvocab:lessonVocabulary,worksheets:worksheets,quiz:quiz,lab:lab,lessonplan:lessonplan,slides:slides,library:library};root.innerHTML=(map[view]||home)();bindDynamic();if(view==='curriculum')openGrade(6)}
-function home(){return `<h2 class="section-title">Khám phá MathBridge Tân Thành</h2><div class="intro-grid"><div><div class="steps">
+function render(view){currentView=view;document.body.classList.toggle('dictionary-mode',view==='dictionary');const map={home:home,curriculum:curriculum,dictionary:dictionary,lessonvocab:lessonVocabulary,worksheets:worksheets,quiz:quiz,lab:lab,lessonplan:lessonplan,slides:slides,library:library,training:training,sources:sources,about:about};root.innerHTML=(map[view]||home)();bindDynamic();if(view==='curriculum')openGrade(6)}
+function about(){
+ const lessons=Object.values(DATA.grades).reduce((n,g)=>n+g.lesson_count,0);
+ const terms=DATA.dictionary?.length||0;
+ const samples=Object.values(sampleLessons||{}).reduce((n,a)=>n+(a?.length||0),0);
+ return `<section class="about-hero"><div class="about-kicker">Sản phẩm của Trường THCS Tân Thành · Việt Nam</div><h1>Cầu nối giữa Toán và tiếng Anh</h1><p>MathBridge giúp giáo viên Toán chuẩn bị, tổ chức và phát triển bài dạy bằng tiếng Anh: từ vựng có phiên âm và âm thanh, kế hoạch bài dạy 4 bước, trình chiếu, mô phỏng và bài tập tương tác.</p></section>
+ <section class="panel about-panel"><h2>Trang gồm những gì</h2><ul class="about-feature-list"><li>${lessons} bài học của lớp 6–9 theo chương trình MathBridge và bộ sách Kết nối tri thức với cuộc sống.</li><li>${terms.toLocaleString('vi-VN')} mục từ vựng Toán học Anh–Việt, hỗ trợ tra cứu và nghe phát âm.</li><li>${samples} bài mẫu tham khảo được tổ chức theo khối lớp.</li><li>Các mô phỏng và công cụ thực hành trong Math Lab.</li><li>Bài tập tương tác, phiếu bài tập song ngữ và tập huấn giáo viên.</li></ul></section>
+ <section class="panel about-panel"><h2>Nguyên tắc</h2><ul class="about-feature-list"><li>Tiếng Anh phục vụ việc học Toán, không thay thế Toán.</li><li>Bám sát thuật ngữ và nội dung trong tài liệu nguồn được sử dụng.</li><li>Giáo viên luôn là người kiểm tra và quyết định nội dung cuối cùng.</li><li>MathBridge là công cụ hỗ trợ; người dùng cần đối chiếu học liệu với chương trình và tài liệu chính thức.</li></ul></section>
+ <section class="panel about-panel about-contact"><img src="assets/logo-thcs-tan-thanh.png" alt="Logo Trường THCS Tân Thành"><h2>Giới thiệu và liên hệ</h2><h3>Thầy Ninh Ngọc Vinh</h3><p>Trường THCS Tân Thành</p><p>Điện thoại: <a href="tel:0913853084">0913853084</a></p><p>Email: <a href="mailto:ninhngocvinh@gmail.com">ninhngocvinh@gmail.com</a></p><p class="about-muted">Mọi góp ý, đề xuất bổ sung bài học, thuật ngữ, lỗi phiên âm hoặc nội dung cần điều chỉnh, xin gửi thông tin qua phần góp ý bên dưới hoặc liên hệ trực tiếp.</p></section>
+ <section class="panel about-panel"><h2>Góp ý cho trang</h2><p class="about-muted">Ghi góp ý (thiếu từ vựng, lỗi phiên âm, bài cần bổ sung...). Nội dung được lưu trên thiết bị này; tải về để gửi cho người quản lý trang.</p><textarea id="aboutFeedback" class="about-feedback" placeholder="Góp ý của bạn..."></textarea><div class="about-feedback-actions"><button class="btn primary" id="saveAboutFeedback">Lưu góp ý</button><button class="btn" id="downloadAboutFeedback">Tải về .txt</button><span id="aboutFeedbackStatus" class="muted" aria-live="polite"></span></div></section>`;
+}
+function aboutFeedbackText(){return ['GÓP Ý CHO MATHBRIDGE TÂN THÀNH','Người gửi:','Ngày: '+new Date().toLocaleString('vi-VN'),'Nội dung góp ý:',document.getElementById('aboutFeedback')?.value||''].join('\n');}
+function saveAboutFeedback(){try{localStorage.setItem('mathbridge_about_feedback',aboutFeedbackText());const s=document.getElementById('aboutFeedbackStatus');if(s)s.textContent='Đã lưu góp ý trên thiết bị này.';}catch(e){const s=document.getElementById('aboutFeedbackStatus');if(s)s.textContent='Không thể lưu trên thiết bị này.';}}
+function downloadAboutFeedback(){const blob=new Blob([aboutFeedbackText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Gop_y_MathBridge_Tan_Thanh.txt';a.click();URL.revokeObjectURL(url);}
+function sources(){
+ const vocab=VOCAB?.grades||{};
+ const rows=[6,7,8,9].map(g=>{
+  const grade=DATA.grades[String(g)], lessons=grade.chapters.reduce((n,c)=>n+c.lessons.length,0);
+  const terms=DATA.dictionary.filter(item=>String(item.grade)===String(g)).length;
+  return {g,chapters:grade.chapters.length,lessons,terms};
+ });
+ return `<section class="page-banner"><div><h2>Nguồn &amp; hướng dẫn</h2><p>Phạm vi dữ liệu, tài liệu tham chiếu và hướng dẫn sử dụng.</p></div><button class="btn gold-btn" onclick="render('lessonplan')">＋ Thiết kế kế hoạch bài dạy</button></section>
+ <section class="panel source-panel"><h2>Phạm vi dữ liệu</h2><div class="source-table-wrap"><table class="source-table"><thead><tr><th>Khối lớp</th><th>Tài liệu nguồn</th><th>Chương</th><th>Bài</th><th>Thuật ngữ</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${r.g}</th><td>Tài liệu hướng dẫn triển khai dạy học THCS bằng tiếng Anh · Môn Toán khối ${r.g} (Bộ GD&amp;ĐT, Hà Nội 2026)</td><td>${r.chapters}</td><td>${r.lessons}</td><td>${r.terms}</td></tr>`).join('')}</tbody></table></div><p class="source-note">Số mục từ vựng được thống kê theo dữ liệu từ điển hiện có của từng khối lớp; số lượng có thể thay đổi khi học liệu được cập nhật. Số liệu có thể thay đổi khi nhà trường cập nhật học liệu.</p></section>
+ <section class="panel source-panel"><h2>Tài liệu tham chiếu</h2><ul class="source-list"><li><b>Chương trình Toán THCS:</b> nội dung được tổ chức theo khối lớp, chương và bài học của bộ sách Kết nối tri thức với cuộc sống.</li><li><b>Tài liệu hướng dẫn dạy học Toán bằng tiếng Anh:</b> nguồn tham chiếu cho thuật ngữ, cách diễn đạt và hoạt động song ngữ theo từng bài.</li><li><b>Kế hoạch giáo dục / PPCT:</b> dữ liệu bài học, số tiết và tuần học được sử dụng trong các công cụ thiết kế kế hoạch và phiếu bài tập.</li></ul><p class="source-note">MathBridge là công cụ hỗ trợ học tập và biên soạn học liệu. Giáo viên cần đối chiếu nội dung với tài liệu chính thức và kế hoạch giáo dục đang áp dụng tại đơn vị.</p></section>
+ <section class="panel source-panel"><h2>Hướng dẫn sử dụng</h2><div class="source-guides"><article><h3>1. Học sinh</h3><p>Chọn <b>Chương trình</b>, chọn khối lớp và bài học để xem từ vựng. Sử dụng nút nghe chuẩn, nghe chậm hoặc mở Cambridge để tra cứu phát âm.</p></article><article><h3>2. Giáo viên</h3><p>Vào <b>Soạn giáo án</b>, chọn khối lớp, phân môn, bài/chủ đề theo PPCT và mức độ tích hợp tiếng Anh để xây dựng kế hoạch bài dạy.</p></article><article><h3>3. Tập huấn</h3><p>Vào <b>Tập huấn giáo viên</b>, chọn hoạt động thực hành, đọc nhiệm vụ song ngữ, xem lời giải và ghi kế hoạch tổ chức hoạt động. Có thể lưu trên thiết bị hoặc tải tệp TXT.</p></article><article><h3>4. Khai thác học liệu</h3><p>Sử dụng <b>PowerPoint Studio</b>, <b>Thư viện bài mẫu</b>, <b>Math Lab</b>, <b>Bài tập tương tác</b> và <b>Phiếu bài tập &amp; đáp án</b> để tham khảo, thực hành và điều chỉnh theo đối tượng học sinh.</p></article></div></section>`;
+}
+const trainingTopics=[
+{ id:'g6-fraction',grade:6,title:'Phân số: quy đồng mẫu số',task:'Calculate \\(3/4 - 2/3\\). Explain why we need a common denominator.',vi:'Tính 3/4 − 2/3. Giải thích vì sao cần quy đồng mẫu số.',question:'Why do we need a common denominator?',qvi:'Vì sao chúng ta cần mẫu số chung?',answer:['The common denominator of 4 and 3 is 12.','3/4 = 9/12 and 2/3 = 8/12.','9/12 − 8/12 = 1/12.'],frames:['We need a common denominator because ...','First, we rewrite ... as ... Then we subtract the numerators.'],terms:['common denominator','numerator','equivalent fractions']},
+{ id:'g6-integer',grade:6,title:'Số nguyên: cộng và trừ',task:'Calculate (−7) + 12 and 5 − 9. Explain the meaning of the signs.',vi:'Tính (−7) + 12 và 5 − 9. Giải thích ý nghĩa của dấu trong phép tính.',question:'How can a number line help us add integers?',qvi:'Trục số giúp chúng ta cộng các số nguyên như thế nào?',answer:['Start at −7 and move 12 units to the right: the result is 5.','Start at 5 and move 9 units to the left: the result is −4.'],frames:['Start at ... on the number line.','Move ... units to the left/right. The result is ...'],terms:['integer','number line','positive number','negative number']},
+{ id:'g7-rational',grade:7,title:'Số hữu tỉ: các phép tính',task:'Calculate (−3/4) + 5/6. Show each step.',vi:'Tính (−3/4) + 5/6 và trình bày từng bước.',question:'How do we add two fractions with different denominators?',qvi:'Làm thế nào để cộng hai phân số khác mẫu?',answer:['The least common denominator of 4 and 6 is 12.','−3/4 = −9/12 and 5/6 = 10/12.','−9/12 + 10/12 = 1/12.'],frames:['The common denominator is ...','We rewrite ... as ...','Therefore, the sum is ...'],terms:['rational number','least common denominator','sum','fraction']},
+{ id:'g7-parallel',grade:7,title:'Hai đường thẳng song song',task:'A transversal cuts two parallel lines. One pair of corresponding angles measures 65°. Find the other corresponding angle and explain.',vi:'Một đường thẳng cắt hai đường thẳng song song. Một góc đồng vị bằng 65°. Tìm góc đồng vị còn lại và giải thích.',question:'What can we say about corresponding angles when two parallel lines are cut by a transversal?',qvi:'Ta có thể kết luận gì về hai góc đồng vị khi một đường thẳng cắt hai đường thẳng song song?',answer:['Corresponding angles are equal when the two lines are parallel.','The other corresponding angle is 65°.'],frames:['The two lines are parallel, so ...','The corresponding angle is ... degrees.'],terms:['parallel lines','transversal','corresponding angles']},
+{ id:'g8-monomial',grade:8,title:'Đơn thức và thu gọn đơn thức',task:'Simplify 3x²y × (−2xy³). State the coefficient and the degree.',vi:'Thu gọn 3x²y × (−2xy³). Xác định hệ số và bậc của đơn thức.',question:'How do we multiply powers with the same base?',qvi:'Ta nhân các lũy thừa cùng cơ số như thế nào?',answer:['Multiply the coefficients: 3 × (−2) = −6.','Add the exponents of the same variables: x² × x = x³ and y × y³ = y⁴.','The result is −6x³y⁴. Its degree is 3 + 4 = 7.'],frames:['First, multiply the coefficients: ...','For the same base, we ... the exponents.','The simplified monomial is ...'],terms:['monomial','coefficient','exponent','degree of a monomial']},
+{ id:'g8-parallelogram',grade:8,title:'Hình bình hành',task:'In parallelogram ABCD, angle A is 70°. Find angles B, C and D. Explain your reasoning.',vi:'Cho hình bình hành ABCD có góc A bằng 70°. Tính các góc B, C, D và giải thích.',question:'What are the properties of opposite angles in a parallelogram?',qvi:'Các góc đối trong hình bình hành có tính chất gì?',answer:['Opposite angles in a parallelogram are equal, so angle C = 70°.','Adjacent angles are supplementary, so angle B = angle D = 180° − 70° = 110°.'],frames:['Opposite angles are ...','Adjacent angles add up to ... degrees.','Therefore, angle ... equals ...'],terms:['parallelogram','opposite angles','adjacent angles','supplementary angles']},
+{ id:'g9-system',grade:9,title:'Hệ phương trình bậc nhất hai ẩn',task:'Solve the system: x + y = 7; x − y = 1. Explain the elimination method.',vi:'Giải hệ x + y = 7; x − y = 1 bằng phương pháp cộng đại số.',question:'Why can we add the two equations in this system?',qvi:'Vì sao ta có thể cộng hai phương trình trong hệ này?',answer:['Add the equations: 2x = 8, so x = 4.','Substitute x = 4 into x + y = 7: y = 3.','The solution is (x, y) = (4, 3).'],frames:['When we add the equations, the ... terms cancel.','Solving for x gives ...','Substitute this value to find ...'],terms:['system of linear equations','variable','elimination method','solution']},
+{ id:'g9-trigonometry',grade:9,title:'Tỉ số lượng giác của góc nhọn',task:'In a right triangle, the side opposite angle A is 3 cm and the hypotenuse is 5 cm. Find sin A.',vi:'Trong tam giác vuông, cạnh đối diện góc A dài 3 cm, cạnh huyền dài 5 cm. Tính sin A.',question:'How do we define the sine of an acute angle in a right triangle?',qvi:'Ta định nghĩa sin của góc nhọn trong tam giác vuông như thế nào?',answer:['Sine equals the opposite side divided by the hypotenuse.','sin A = 3/5 = 0.6.'],frames:['The opposite side is ... and the hypotenuse is ...','Sine is the ratio of ... to ...','Therefore, sin A = ...'],terms:['sine','opposite side','hypotenuse','right triangle']}
+];
+function training(){
+ return `<section class="page-banner"><div><h2>Tập huấn giáo viên</h2><p>Thiết kế hoạt động song ngữ theo ba mức sử dụng tiếng Anh. Có thể chọn chủ đề thực hành thuộc cả bốn khối lớp.</p></div><button class="btn gold-btn" onclick="render('lessonplan')">＋ Thiết kế kế hoạch bài dạy</button></section>
+ <section class="panel training-panel"><div class="training-fields"><label>Chủ đề thực hành<select id="trainingTopic">${trainingTopics.map(t=>`<option value="${t.id}">${t.grade} · ${t.title}</option>`).join('')}</select></label><label>Mức sử dụng tiếng Anh<select id="trainingLevel"><option value="A">Mức 1 · Làm quen tiếng Anh</option><option value="B" selected>Mức 2 · Tiếng Anh tích hợp</option><option value="C">Mức 3 · Tăng cường tiếng Anh</option></select></label></div>
+ <div id="trainingActivity"></div><label class="training-teacher-label">Kế hoạch của giáo viên<textarea id="trainingTeacherPlan" placeholder="Ghi cách giao nhiệm vụ, hỗ trợ ngôn ngữ và sản phẩm cần quan sát."></textarea></label><div class="training-actions"><button class="btn primary" id="saveTraining">Lưu hoạt động</button><button class="btn" id="downloadTraining">Tải hoạt động .txt</button><span id="trainingStatus" class="muted" aria-live="polite"></span></div></section>`;
+}
+function renderTrainingActivity(){
+ const t=trainingTopics.find(x=>x.id===$('#trainingTopic')?.value)||trainingTopics[0], level=$('#trainingLevel')?.value||'B';
+ const descriptions={A:'Giáo viên giới thiệu thuật ngữ và mẫu câu ngắn; học sinh có thể trao đổi chủ yếu bằng tiếng Việt, sử dụng tiếng Anh ở từ khóa và câu trả lời ngắn.',B:'Học sinh làm việc theo cặp, giải quyết nhiệm vụ Toán học và trình bày bằng tiếng Anh với khung câu gợi ý. Giáo viên hỗ trợ tiếng Việt khi cần làm rõ thuật ngữ.',C:'Học sinh thảo luận, giải thích lập luận và trình bày kết quả chủ yếu bằng tiếng Anh; giáo viên đặt câu hỏi mở và yêu cầu học sinh bảo vệ cách giải.'};
+ const frames=level==='A'?t.frames.map(x=>x.replace('Therefore,','So,')).slice(0,2):level==='C'?[...t.frames,'Can you justify your answer in another way?']:t.frames;
+ const speech=s=>`<div class="training-audio"><button class="audio-btn" data-training-speak="${escHTML(s)}" data-slow="0">Nghe chuẩn</button><button class="audio-btn" data-training-speak="${escHTML(s)}" data-slow="1">Nghe chậm</button></div>`;
+ $('#trainingActivity').innerHTML=`<h2>Thiết kế một hoạt động song ngữ</h2><p class="training-description">${descriptions[level]}</p><h3>Nhiệm vụ Toán học</h3><p class="training-english">${escHTML(t.task)}</p>${speech(t.task)}<p class="training-vietnamese">${escHTML(t.vi)}</p><h3>Câu hỏi trên lớp</h3><p class="training-english">${escHTML(t.question)}</p>${speech(t.question)}<p class="training-vietnamese">${escHTML(t.qvi)}</p><h3>Khung câu</h3><ul class="training-frames">${frames.map(x=>`<li>${escHTML(x)}</li>`).join('')}</ul><details class="training-solution"><summary>▶ Xem lời giải và gợi ý diễn đạt</summary><ol>${t.answer.map(x=>`<li>${escHTML(x)}</li>`).join('')}</ol><div class="training-tags">${t.terms.map(x=>`<span>${escHTML(x)}</span>`).join('')}</div></details>`;
+}
+function trainingText(){
+ const t=trainingTopics.find(x=>x.id===$('#trainingTopic')?.value)||trainingTopics[0],level=$('#trainingLevel');
+ return ['MATHBRIDGE TÂN THÀNH – TẬP HUẤN GIÁO VIÊN','Chủ đề: Khối '+t.grade+' · '+t.title,'Mức sử dụng tiếng Anh: '+(level?.selectedOptions[0]?.textContent||''),'Nhiệm vụ: '+t.task,'Dịch nghĩa: '+t.vi,'Câu hỏi: '+t.question,'Dịch nghĩa câu hỏi: '+t.qvi,'Khung câu: '+t.frames.join(' / '),'Lời giải: '+t.answer.join(' '),'Thuật ngữ: '+t.terms.join(', '),'Kế hoạch của giáo viên:',$('#trainingTeacherPlan')?.value||''].join('\n');
+}
+function saveTrainingActivity(){try{localStorage.setItem('mathbridge_training_activity',trainingText());const s=$('#trainingStatus');if(s)s.textContent='Đã lưu hoạt động trên thiết bị này.';}catch(e){const s=$('#trainingStatus');if(s)s.textContent='Không thể lưu trên thiết bị này.';}}
+function downloadTrainingActivity(){const blob=new Blob([trainingText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MathBridge_Tap_huan_giao_vien.txt';a.click();URL.revokeObjectURL(url);}
+function home(){return `<section class="role-entry" aria-label="Lối vào theo nhóm người dùng">
+<div class="role-entry-card"><span class="role-kicker">DÀNH CHO HỌC SINH</span><h3>Học Toán bằng tiếng Anh</h3><p>Tra từ vựng theo bài, luyện tập tương tác và khám phá Math Lab.</p><button class="btn primary" data-view="curriculum">Vào học tập →</button></div>
+<div class="role-entry-card"><span class="role-kicker">DÀNH CHO GIÁO VIÊN</span><h3>Thiết kế học liệu</h3><p>Tham khảo kế hoạch bài dạy, tạo trình chiếu và phiếu bài tập.</p><button class="btn primary" data-view="lessonplan">Vào công cụ giáo viên →</button></div>
+<div class="role-entry-card"><span class="role-kicker">QUẢN LÝ HỌC LIỆU</span><h3>Kiểm soát nội dung</h3><p>Xem trạng thái nguồn và mức độ đối chiếu trước khi chia sẻ học liệu.</p><button class="btn" data-view="library">Xem thư viện →</button></div>
+</section><section class="progress-panel panel"><div><span class="role-kicker">TIẾN ĐỘ TRÊN THIẾT BỊ NÀY</span><h3>Hành trình học tập</h3><p id="progressSummary" class="muted">Chưa có tiến độ được ghi nhận.</p><div class="progress-track"><span id="progressBar"></span></div></div><button class="btn" data-view="curriculum">Tiếp tục học →</button></section><h2 class="section-title">Khám phá MathBridge Tân Thành</h2><div class="intro-grid"><div><div class="steps">
 ${[['1','Chọn bài trong chương trình','Xem từ vựng, nghe phát âm và khám phá nội dung theo từng khối.'],['2','Soạn giáo án 4 bước','Tham khảo tiến trình dạy học, mục tiêu và hoạt động học tập.'],['3','Trình chiếu bài mẫu','Khám phá bài mẫu song ngữ và hoạt động tương tác.'],['4','Phát phiếu bài tập','Luyện từ vựng, bài tập có đáp án và phần luyện nói.'],['5','Khám phá Math Lab','Thử công cụ tính toán và kí hiệu Toán học.'],['6','Theo dõi tiến độ','Chuẩn bị nền tảng cho quản lý học tập trực tuyến.']].map(x=>`<div class="step"><b class="num">${x[0]}</b><div><strong>${x[1]}</strong><p>${x[2]}</p></div></div>`).join('')}</div></div><aside class="feature"><h3>MathBridge Tân Thành</h3><p>Không gian kết nối Toán học và tiếng Anh cho học sinh THCS, dựa trên bộ sách Kết nối tri thức với cuộc sống và tài liệu hướng dẫn dạy học bằng tiếng Anh.</p><button class="btn dark" data-view="curriculum">Khám phá chương trình →</button><div class="stats"><span><b>4</b><small>Khối lớp</small></span><span><b>${Object.values(DATA.grades).reduce((a,g)=>a+g.lesson_count,0)}</b><small>Bài học</small></span><span><b>${DATA.dictionary.length}</b><small>Thuật ngữ mẫu</small></span></div></aside></div>
 <h3 class="sub-title">Học liệu theo khối lớp</h3><div class="grid cards">${[6,7,8,9].map(g=>{let x=DATA.grades[g];return `<article class="card grade-card"><span class="pill">THCS</span><h3>Lớp ${g}</h3><div class="meta">${x.chapters.length} chương · ${x.lesson_count} bài</div><button class="btn" onclick="openGrade(${g})">Mở học liệu</button></article>`}).join('')}</div>
 <h3 class="sub-title">Công cụ cho thầy cô và học sinh</h3><div class="grid tools">${[['Aa','Từ điển Toán Anh–Việt','Tra cứu thuật ngữ, ví dụ và nghe phát âm.','dictionary'],['△','Math Lab','Công cụ tính toán và kí hiệu Toán học.','lab'],['✓','Bài tập tương tác','Câu hỏi mẫu có phản hồi ngay.','quiz'],['▣','Thiết kế kế hoạch bài dạy','Khung tham khảo giáo án và hoạt động.','lessonplan']].map(t=>`<article class="card tool-card"><div class="iconbox">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><button class="btn" data-view="${t[3]}">Mở</button></article>`).join('')}</div>`}
@@ -37,86 +157,210 @@ function lessonVocabulary(){
  const title=record?.lesson||vocabTitle||`Bài ${vocabLesson}`;
  const rows=record?.vocabulary_rows||[];
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const body=rows.length?`<div class="dict-table-wrap"><table class="dict-table lesson-vocabulary-table"><thead><tr><th>Thuật ngữ tiếng Anh</th><th>Nghĩa tiếng Việt</th><th>Ví dụ trong bài</th><th>Nghe</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${safe(r.term)}</b><div class="ipa">${safe(r.ipa||'IPA đang cập nhật')}</div></td><td>${safe(r.vi)}</td><td>${safe(r.example||'')}</td><td><button class="audio-btn" onclick="speak('${safe(r.term).replace(/'/g,"\\'")}')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('${safe(r.term).replace(/'/g,"\\'")}')">Nghe chậm</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="notice">Bài này chưa có bảng từ vựng được trích xuất từ tài liệu nguồn. Cần đối chiếu tài liệu gốc trước khi bổ sung.</div>`;
- return `<section class="page-banner"><div><h2>Từ vựng theo bài học</h2><p>Thuật ngữ trích từ mục Key Vocabulary trong tài liệu hướng dẫn dạy học Toán bằng tiếng Anh.</p></div><button class="btn" onclick="openGrade(${vocabGrade})">← Quay lại chương trình lớp ${vocabGrade}</button></section><div class="panel lesson-vocab-panel"><div class="vocab-head"><span class="pill">TOÁN LỚP ${vocabGrade}</span><span class="pill">${rows.length} THUẬT NGỮ</span></div><h2>${safe(title)}</h2><p class="muted">${safe(grade?.source_file||'Tài liệu nguồn do nhà trường cung cấp')}</p>${body}<div class="notice">Số lượng thuật ngữ được giữ theo từng bài trong tài liệu; không áp dụng định mức cố định. Nút nghe sử dụng giọng đọc tiếng Anh của trình duyệt. Phiên âm IPA sẽ hiển thị khi được chuẩn hóa và đối chiếu từ điển phát âm.</div></div>`;
+ const body=rows.length?`<div class="dict-table-wrap"><table class="dict-table lesson-vocabulary-table"><thead><tr><th>Thuật ngữ</th><th>Phát âm (IPA, Anh–Anh)</th><th>Nghĩa</th><th>Nghe</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${safe(r.term)}</b></td><td class="ipa">${r.ipa?safe(r.ipa):'<a class="cambridge-ipa" target="_blank" rel="noopener" href="'+cambridgeSearchUrl(r.term)+'">Tra IPA Cambridge ↗</a>'}</td><td>${safe(r.vi)}</td><td><button class="audio-btn" onclick="speak('${safe(r.term).replace(/'/g,"\\'")}')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('${safe(r.term).replace(/'/g,"\\'")}')">Nghe chậm</button> ${cambridgeLookupLinks(r.term)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="notice">Bài này chưa có bảng từ vựng được trích xuất từ tài liệu nguồn. Cần đối chiếu tài liệu gốc trước khi bổ sung.</div>`;
+ return `<section class="page-banner"><div><h2>Từ vựng theo bài học</h2><p>Thuật ngữ, IPA Anh–Anh, nghĩa tiếng Việt và liên kết nghe Cambridge.</p></div><button class="btn" onclick="openGrade(${vocabGrade})">← Quay lại chương trình lớp ${vocabGrade}</button></section><div class="panel lesson-vocab-panel"><div class="vocab-head"><span class="pill">TOÁN LỚP ${vocabGrade}</span><span class="pill">${rows.length} THUẬT NGỮ</span></div><h2>${safe(title)}</h2><p class="muted">${safe(grade?.source_file||'Tài liệu nguồn do nhà trường cung cấp')}</p>${body}<div class="progress-actions"><button class="btn primary" id="markLessonDone" data-grade="${vocabGrade}" data-lesson="${vocabLesson}">✓ Đánh dấu đã học bài này</button><span id="lessonProgressState" class="muted"></span></div><div class="notice">IPA ưu tiên dữ liệu đã có; mục chưa có IPA sẽ mở tra cứu Cambridge. Liên kết Cambridge được tạo trực tiếp, không kiểm tra trước sự tồn tại của mục từ.</div></div>`;
 }
 function showLesson(g,n){const chapter=DATA.grades[g].chapters.find(c=>c.lessons.some(l=>l.number===n));const lesson=chapter.lessons.find(l=>l.number===n);root.innerHTML=`<button class="btn" onclick="openGrade(${g})">← Quay lại lớp ${g}</button><h2 class="section-title" style="margin-top:18px">Toán ${g} · Bài ${n}</h2><div class="panel"><span class="pill">${chapter.title}</span><h2>${lesson.title}</h2><p class="muted">Học liệu tham chiếu theo tài liệu hướng dẫn triển khai dạy học môn Toán bằng tiếng Anh cấp THCS. Nội dung chi tiết của bài cần được đối chiếu, biên tập theo SGK Kết nối tri thức đang sử dụng tại trường.</p><div class="grid tools"><div class="card"><h3>Vocabulary</h3><p>Từ vựng trọng tâm Anh - Việt của bài học.</p><button class="btn" onclick="render('dictionary')">Mở từ điển</button></div><div class="card"><h3>Worksheet</h3><p>Phiếu luyện tập theo chủ đề.</p><button class="btn" onclick="render('worksheets')">Mở phiếu bài tập</button></div><div class="card"><h3>Lesson plan</h3><p>Gợi ý tổ chức hoạt động học tập.</p><button class="btn" onclick="render('lessonplan')">Xem kế hoạch</button></div></div><div class="notice" style="margin-top:16px">Lưu ý biên tập: Danh mục chương/bài đã được dựng từ tài liệu hướng dẫn Toán tiếng Anh thầy cung cấp. Cần đối chiếu phân phối chương trình và tên bài trong SGK bản trường đang sử dụng trước khi công bố chính thức.</div></div>`;window.scrollTo(0,0)}
 function dictionary(){return `<div class="dictionary-page"><div class="dictionary-banner"><div><h1>Tiếng Anh Toán học</h1><p>Tra cứu kí hiệu, từ vựng và mẫu câu. Phiên âm IPA Anh–Anh nằm dưới cách đọc tiếng Anh.</p></div><button class="dictionary-cta" data-view="lessonplan">＋ Thiết kế kế hoạch bài dạy</button></div><div class="dictionary-body"><div class="dict-tabs"><button class="dict-tab active" data-dict-tab="terms">Từ điển</button><button class="dict-tab" data-dict-tab="classroom">Tiếng Anh lớp học</button><button class="dict-tab" data-dict-tab="symbols">Kí hiệu Toán</button></div><div id="dictTermPanel"><div class="dict-controls"><input id="dictSearch" placeholder="Tìm thuật ngữ..."><div class="grade-chips"><button class="grade-chip active" data-grade="all">Tất cả</button>${[6,7,8,9].map(g=>`<button class="grade-chip" data-grade="${g}">Khối lớp ${g}</button>`).join('')}</div></div><p class="dict-count" id="dictCount"></p><div class="dict-table-wrap"><table class="dict-table"><thead><tr><th>Thuật ngữ / IPA Anh–Anh</th><th>Nghĩa</th><th>Có trong bài</th><th>Audio</th></tr></thead><tbody id="dictRows"></tbody></table></div></div><div id="dictClassroomPanel" class="dict-table-wrap" hidden><table class="dict-table"><thead><tr><th>Mẫu câu tiếng Anh</th><th>Nghĩa tiếng Việt</th><th>Ngữ cảnh</th><th>Audio</th></tr></thead><tbody>${DATA.classroom_english.map(x=>`<tr><td><b>${x.en}</b></td><td>${x.vi}</td><td>${x.group}</td><td><button class="audio-btn" onclick="speak('${x.en.replace(/'/g,"\\'")}')">Nghe chuẩn</button><button class="audio-btn" onclick="speakSlow('${x.en.replace(/'/g,"\\'")}')">Nghe chậm</button></td></tr>`).join('')}</tbody></table></div><div id="dictSymbolsPanel" class="panel symbol-panel" hidden><p class="muted">Chọn kí hiệu để nghe cách đọc tiếng Anh hoặc sao chép vào bài học.</p><div class="symbol-grid">${[['+','plus','cộng'],['−','minus','trừ'],['×','times','nhân'],['÷','divided by','chia'],['=','equals','bằng'],['≠','not equal to','khác'],['≤','less than or equal to','nhỏ hơn hoặc bằng'],['≥','greater than or equal to','lớn hơn hoặc bằng'],['√','square root','căn bậc hai'],['π','pi','pi'],['∠','angle','góc'],['⊥','perpendicular','vuông góc'],['∥','parallel','song song'],['∞','infinity','vô cực'],['∈','belongs to','thuộc'],['∪','union','hợp']].map(x=>`<div class="symbol-tile"><strong>${x[0]}</strong><span>${x[1]}</span><small>${x[2]}</small><button class="audio-btn" onclick="speak('${x[1]}')">🔊 Nghe</button><button class="audio-btn" onclick="navigator.clipboard?.writeText('${x[0]}');toast('Đã sao chép ${x[0]}')">Sao chép</button></div>`).join('')}</div></div></div></div>`}
+// Cambridge: tách các cách gọi đồng nghĩa trong cùng một thuật ngữ (dấu /) để tra từng mục riêng.
+function cambridgeSearchUrl(term){
+ // Dùng đúng endpoint tìm kiếm tiếng Anh do Cambridge công bố cho search widget.
+ return 'https://dictionary.cambridge.org/us/search/english/direct/?q='+encodeURIComponent(String(term||'').trim());
+}
+function cambridgeLookupLinks(term){
+ const candidates=[...new Set(String(term||'').split('/').map(x=>x.trim()).filter(Boolean))];
+ return candidates.map((x,i)=>'<a class="audio-btn cambridge-audio-link" target="_blank" rel="noopener" href="'+cambridgeSearchUrl(x)+'">Cambridge'+(candidates.length>1?' '+(i+1):'')+' ↗</a>').join(' ');
+}
 let activeDictGrade='all';
 function renderDict(){
-  const q = ($('#dictSearch')?.value || '').toLowerCase().trim();
-  const g = activeDictGrade;
-  const rows = (DATA.dictionary || []).filter(x =>
-    (g === 'all' || String(x.grade) === String(g)) &&
-    (String(x.term || '') + ' ' + String(x.vi || '') + ' ' + String(x.example || '')).toLowerCase().includes(q)
-  );
-
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-  }[c]));
-
-  $('#dictCount').textContent =
-    rows.length + ' thuật ngữ (trong ' + DATA.dictionary.length + ' thuật ngữ hiện có)';
-
-  $('#dictRows').innerHTML = rows.length ? rows.map(x => {
-    // Dùng đúng danh sách bài học đã gắn với từng thuật ngữ trong content.json.
-    const lessonList = Array.isArray(x.lessons) ? x.lessons : [];
-    const lessonTags = lessonList.length
-      ? lessonList.map(lesson =>
-          '<span class="lesson-tag">Khối ' + esc(x.grade) +
-          ' · Bài ' + esc(lesson.number) + '</span>'
-        ).join(' ')
-      : '<span class="muted">Chưa xác định bài học</span>';
-
-    const term = String(x.term || '');
-    const encodedTerm = encodeURIComponent(term.toLowerCase().replace(/ /g, '-'));
-    return '<tr>' +
-      '<td><b class="term-title">' + esc(term) + '</b>' +
-      '<div class="ipa">' + esc(x.ipa || 'IPA đang cập nhật') + '</div></td>' +
-      '<td>' + esc(x.vi || '') + '</td>' +
-      '<td>' + lessonTags + '</td>' +
-      '<td>' +
-        '<button class="audio-btn dict-audio" data-audio="normal" data-term="' + esc(term) + '">Nghe chuẩn</button>' +
-        '<button class="audio-btn dict-audio" data-audio="slow" data-term="' + esc(term) + '">Nghe chậm</button>' +
-        '<a class="audio-btn" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/' + encodedTerm + '">Cambridge ↗</a>' +
-      '</td></tr>';
-  }).join('') : '<tr><td colspan="4" class="empty">Không tìm thấy thuật ngữ phù hợp.</td></tr>';
-
-  document.querySelectorAll('#dictRows .dict-audio').forEach(button => {
-    button.onclick = () => {
-      const term = button.dataset.term || '';
-      if (button.dataset.audio === 'slow') speakSlow(term);
-      else speak(term);
-    };
-  });
+ const q=($('#dictSearch')?.value||'').toLowerCase().trim(),g=activeDictGrade;
+ const rows=(DATA.dictionary||[]).filter(x=>(g==='all'||String(x.grade)===String(g))&&(String(x.term||'')+' '+String(x.vi||'')+' '+String(x.example||'')).toLowerCase().includes(q));
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ $('#dictCount').textContent=rows.length+' thuật ngữ (trong '+DATA.dictionary.length+' thuật ngữ hiện có)';
+ $('#dictRows').innerHTML=rows.length?rows.map(x=>{
+  const term=String(x.term||''), lessons=Array.isArray(x.lessons)?x.lessons:[];
+  const tags=lessons.length?lessons.map(l=>'<span class="lesson-tag">Khối lớp '+esc(x.grade)+' · Bài '+esc(l.number)+'</span>').join(' '):'<span class="muted">Chưa xác định</span>';
+  const ipa=x.ipa?esc(x.ipa):'<a class="cambridge-ipa" target="_blank" rel="noopener" href="'+cambridgeSearchUrl(term)+'">Tra IPA Cambridge ↗</a>';
+  return '<tr><td><b class="term-title">'+esc(term)+'</b><div class="ipa">'+ipa+'</div></td><td>'+esc(x.vi||'')+'</td><td>'+tags+'</td><td><button class="audio-btn dict-audio" data-audio="normal" data-term="'+esc(term)+'">Nghe chuẩn</button><button class="audio-btn dict-audio" data-audio="slow" data-term="'+esc(term)+'">Nghe chậm</button>'+cambridgeLookupLinks(term)+'</td></tr>';
+ }).join(''):'<tr><td colspan="4" class="empty">Không tìm thấy thuật ngữ phù hợp.</td></tr>';
+ document.querySelectorAll('#dictRows .dict-audio').forEach(button=>{button.onclick=()=>{const term=button.dataset.term||'';if(button.dataset.audio==='slow')speakSlow(term);else speak(term);};});
 }
-function speakSlow(s){if(!('speechSynthesis'in window)){toast('Trình duyệt chưa hỗ trợ phát âm.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.72;speechSynthesis.speak(u)}
-function speak(s){if(!('speechSynthesis'in window)){toast('Trình duyệt chưa hỗ trợ phát âm.');return}let u=new SpeechSynthesisUtterance(s);u.lang='en-US';speechSynthesis.speak(u)}
+function speakDictionaryTerm(text,slow=false){
+ const phrase=String(text||'').trim();
+ if(!phrase)return;
+ if(!('speechSynthesis' in window)){toast('Trình duyệt chưa hỗ trợ phát âm.');return;}
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ const play=()=>{
+   const utterance=new SpeechSynthesisUtterance(phrase);
+   utterance.lang='en-GB';
+   // Đọc rõ hơn trên điện thoại; âm lượng Web Speech API tối đa là 1 (100%).
+   utterance.rate=slow?0.76:0.96;
+   utterance.pitch=1;
+   utterance.volume=1;
+   const voices=synth.getVoices();
+   const english=voices.filter(v=>/^en(-|$)/i.test(v.lang));
+   // Ưu tiên giọng tiếng Anh chất lượng cao; trên iPhone/iPad thường có Samantha hoặc Daniel.
+   const preferredNames=/samantha|daniel|ava|karen|moira|serena|alex|premium|enhanced/i;
+   const voice=english.find(v=>preferredNames.test(v.name)&&/^en-GB/i.test(v.lang))
+     ||english.find(v=>preferredNames.test(v.name)&&/^en-US/i.test(v.lang))
+     ||english.find(v=>/^en-GB/i.test(v.lang))
+     ||english.find(v=>/^en-US/i.test(v.lang))
+     ||english[0];
+   if(voice)utterance.voice=voice;
+   utterance.onerror=event=>console.warn('Pronunciation playback:',event.error);
+   synth.resume();
+   synth.speak(utterance);
+ };
+ // iOS có thể trả danh sách giọng đọc trễ; đợi danh sách sẵn sàng rồi mới phát.
+ if(synth.getVoices().length){window.setTimeout(play,120);}
+ else{
+   let finished=false;
+   const onVoices=()=>{if(finished)return;finished=true;synth.removeEventListener?.('voiceschanged',onVoices);play();};
+   synth.addEventListener?.('voiceschanged',onVoices);
+   window.setTimeout(()=>{if(!finished){finished=true;synth.removeEventListener?.('voiceschanged',onVoices);play();}},700);
+ }
+}
+function speakSlow(s){speakDictionaryTerm(s,true)}
+function speak(s){speakDictionaryTerm(s,false)}
 let wsGrade=6,wsChapter=0,wsLesson=0,wsCount=8,wsMode='lesson',wsType='mixed',wsGenerated=false,wsItems=[];
 function wsGradeData(){return PPCT[String(wsGrade)]}
 function wsGroups(){return [...new Set(wsGradeData().lessons.map(x=>x.subject))]}
 function wsLessons(){const group=wsGroups()[wsChapter];return wsGradeData().lessons.filter(x=>x.subject===group)}
 function worksheets(){return `<section class="page-banner"><div><h2>Phiếu bài tập & đề</h2><p>Phiếu bài tập và đề kiểm tra song ngữ, có đáp án · Bám sát PPCT Toán 2026–2027</p></div><button class="btn gold-btn" data-view="lessonplan">＋ Thiết kế kế hoạch bài dạy</button></section><section class="panel ws-builder"><div class="ws-tabs"><button class="grade-tab ${wsMode==='lesson'?'active':''}" data-ws-mode="lesson">Theo bài học</button><button class="grade-tab ${wsMode==='type'?'active':''}" data-ws-mode="type">Theo dạng toán</button></div><div class="ws-fields">${wsMode==='lesson'?`<label>Khối lớp<select id="wsGrade">${[6,7,8,9].map(g=>`<option value="${g}" ${g===wsGrade?'selected':''}>${g}</option>`).join('')}</select></label><label>Chương / phân môn<select id="wsChapter">${wsGroups().map((c,i)=>`<option value="${i}" ${i===wsChapter?'selected':''}>${c}</option>`).join('')}</select></label><label>Bài học<select id="wsLesson">${wsLessons().map((l,i)=>`<option value="${i}" ${i===wsLesson?'selected':''}>${l.title}</option>`).join('')}</select></label>`:`<label>Khối lớp<select id="wsGrade">${[6,7,8,9].map(g=>`<option value="${g}" ${g===wsGrade?'selected':''}>${g}</option>`).join('')}</select></label><label>Dạng toán<select id="wsType">${wsTypes(wsGrade).map(x=>`<option value="${x}">${x}</option>`).join('')}</select></label>`}<label>Số câu<select id="wsCount">${[5,8,10,15,20].map(n=>`<option value="${n}" ${n===wsCount?'selected':''}>${n}</option>`).join('')}</select></label></div><p class="ws-hint" id="wsHint">${wsMode==='lesson'?'Danh sách bài học được lấy từ PPCT chính thức của Trường THCS Tân Thành năm học 2026–2027. Phiếu có câu hỏi, đáp án và lời giải tham khảo.':'Chọn dạng toán để tạo phiếu luyện tập theo chủ đề, có đáp án và lời giải tham khảo.'}</p><button class="btn primary" id="wsGenerate">Tạo phiếu bài tập</button></section><div id="wsOutput"></div>`}
 function wsTypes(g){return ({6:['Tập hợp và phần tử','Số tự nhiên và thứ tự','Phép tính với số tự nhiên','Lũy thừa','Dấu hiệu chia hết','Ước và bội','Phân số cơ bản','Hình học trực quan'],7:['Số hữu tỉ','Phép tính số hữu tỉ','Lũy thừa số hữu tỉ','Số thực','Tỉ lệ thức','Đại lượng tỉ lệ thuận, nghịch','Góc và đường thẳng song song','Tam giác'],8:['Đơn thức và đa thức','Hằng đẳng thức','Phân tích đa thức thành nhân tử','Phân thức đại số','Phương trình bậc nhất','Định lí Pythagore','Tứ giác','Hàm số và đồ thị'],9:['Phương trình bậc nhất','Hệ hai phương trình','Phương trình bậc hai','Hàm số bậc hai','Tỉ số lượng giác','Đường tròn','Góc nội tiếp','Hệ thức Viète']})[g]}
-function wsMakeQuestions(){let topic=wsMode==='type'?$('#wsType').value:wsLessons()[wsLesson]?.title||'Ôn tập';let count=wsCount;let q=[];let g=wsGrade;
-for(let i=0;i<count;i++){let a,b,ans,question,explain;
-if(/tập hợp/i.test(topic)){let n=4+i%5;question=`Cho A = {${Array.from({length:n},(_,k)=>k+1).join('; ')}}. Tập hợp A có bao nhiêu phần tử?`;ans=n;explain=`Tập hợp A có ${n} phần tử phân biệt.`}
-else if(/phân số/i.test(topic)){a=1+i%5;b=a+2+i%4;let k=2+i%3;let d=wsGcd(a*k,b*k);question=`Rút gọn phân số ${a*k}/${b*k}.`;ans=`${a*k/d}/${b*k/d}`;explain=`Chia cả tử và mẫu cho ${d}, được ${ans}.`}
-else if(/lũy thừa/i.test(topic)){a=2+i%3;b=2+(i%3);ans=a**b;question=`Tính ${a}^${b}.`;explain=`${a}^${b} = ${ans}.`}
-else if(/tỉ số lượng giác/i.test(topic)){let angles=[30,45,60];let angle=angles[i%3];let vals={30:'1/2',45:'√2/2',60:'√3/2'};question=`Tính sin ${angle}°.`;ans=vals[angle];explain=`Theo bảng giá trị lượng giác của các góc đặc biệt, sin ${angle}° = ${ans}.`}
-else if(/hệ hai phương trình|hệ phương trình/i.test(topic)){let x=1+i,y=2+i,a1=1+i%3,b1=1+(i+1)%3,a2=2,b2=1;let c1=a1*x+b1*y,c2=a2*x+b2*y;question=`Giải hệ: ${a1}x + ${b1}y = ${c1}; ${a2}x + ${b2}y = ${c2}.`;ans=`x=${x}; y=${y}`;explain=`Thay x=${x}, y=${y} vào hai phương trình đều thỏa mãn.`}
-else if(/phương trình bậc hai|viète|viet/i.test(topic)){let r1=2+i%4,r2=3+i%3;let sum=r1+r2,prod=r1*r2;question=`Tìm hai nghiệm của phương trình x² - ${sum}x + ${prod} = 0.`;ans=`${r1}; ${r2}`;explain=`Ta có x² - ${sum}x + ${prod} = (x-${r1})(x-${r2}) = 0.`}
-else if(/phương trình|bất phương trình/i.test(topic)){a=2+i%5;b=1+i%4;let x=2+i;let c=a*x+b;question=`Giải phương trình ${a}x + ${b} = ${c}.`;ans=x;explain=`${a}x = ${c}-${b} = ${a*x}; suy ra x = ${x}.`}
-else if(/đơn thức|đa thức|biểu thức đại số/i.test(topic)){a=2+i%5;b=3+i%4;ans=`${a+b}x`;question=`Thu gọn biểu thức ${a}x + ${b}x.`;explain=`Cộng các hệ số: (${a} + ${b})x = ${a+b}x.`}
-else if(/góc|tam giác|tứ giác|hình vuông|hình chữ nhật/i.test(topic)){a=35+i%5*5;b=65-i%5*5;ans=180-a-b;question=`Một tam giác có hai góc lần lượt là ${a}° và ${b}°. Tính góc còn lại.`;explain=`Tổng ba góc trong một tam giác bằng 180°, góc còn lại là 180° - ${a}° - ${b}° = ${ans}°.`}
-else if(/chia hết|ước|bội|nguyên tố/i.test(topic)){a=3+i%7;b=2+i%5;ans=a*b;question=`Tìm một bội dương của ${a} không vượt quá ${a*b}.`;explain=`${a} × ${b} = ${ans}, nên ${ans} là một bội của ${a}.`}
-else if(g===6||/số tự nhiên|phép tính/i.test(topic)){a=12+i*3;b=4+i;ans=a+b;question=`Tính ${a} + ${b}.`;explain=`${a} + ${b} = ${ans}.`}
-else if(g===7){a=2+i;b=3+i;ans=a*b;question=`Tính ${a} × ${b} với ${a}, ${b} là hai số hữu tỉ dương.`;explain=`${a} × ${b} = ${ans}.`}
-else{a=2+i%5;b=3+i%4;ans=a+b;question=`Tính ${a} + ${b}.`;explain=`${a} + ${b} = ${ans}.`}
-q.push({question,answer:String(ans),explain,kind:i%3===0?'short':'choice'})}
-return {topic,questions:q}}
+function wsMakeQuestions(){
+ const topic=wsMode==='type'?$('#wsType').value:wsLessons()[wsLesson]?.title||'Review';
+ const count=wsCount,g=wsGrade,q=[];
+ const add=(question,answer,explain,kind)=>q.push({question,answer:String(answer),explain,kind});
+ for(let i=0;i<count;i++){
+  let a,b,ans,question,explain,variant=i%4;
+  if(/tập hợp|set|element/i.test(topic)){
+   const n=4+i%5,values=Array.from({length:n},(_,k)=>k+1),extra=values.concat([n+2]);
+   if(variant===0){question=`Let A = {${values.join(', ')}}. How many elements does set A have?`;ans=n;explain=`The set contains ${n} distinct elements.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Choose the TRUE statement for A = {${values.join(', ')}}: (A) ${values[0]} ∈ A; (B) ${n+1} ∈ A; (C) A has ${n+1} elements.`;ans=`A: ${values[0]} ∈ A`;explain=`${values[0]} is listed in set A, so it belongs to A.`;add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question=`Complete the statement: ${n+1} ___ A, where A = {${values.join(', ')}}.`;ans='∉';explain=`${n+1} is not an element of A.`;add(question,ans,explain,'fill-in')}
+   else{question=`A = {${values.join(', ')}} and B = {${extra.join(', ')}}. Is A a subset of B? Explain your answer.`;ans='Yes, A ⊂ B.';explain='Every element of A is also an element of B.';add(question,ans,explain,'explain')}
+  }
+  else if(/phân số|fraction/i.test(topic)){
+   a=1+i%5;b=a+2+i%4;const k=2+i%3,d=wsGcd(a*k,b*k),num=a*k/d,den=b*k/d;
+   if(variant===0){question=`Simplify the fraction ${a*k}/${b*k}.`;ans=`${num}/${den}`;explain=`Divide the numerator and denominator by ${d}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Choose an equivalent fraction to ${a*k}/${b*k}: ${num}/${den}, ${num+1}/${den}, or ${num}/${den+1}.`;ans=`${num}/${den}`;explain='Equivalent fractions have the same value.';add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question=`Fill in the missing number: ${a*k}/${b*k} = ${num}/__.`;ans=den;explain=`The simplified denominator is ${den}.`;add(question,ans,explain,'fill-in')}
+   else{question=`Compare ${a*k}/${b*k} and ${num}/${den}. Are they equal? Give a reason.`;ans='They are equal.';explain=`Dividing numerator and denominator by ${d} gives ${num}/${den}.`;add(question,ans,explain,'explain')}
+  }
+  else if(/lũy thừa|power/i.test(topic)){
+   a=2+i%3;b=2+i%3;ans=a**b;
+   if(variant===0){question=`Evaluate ${a}^${b}.`;explain=`${a}^${b} = ${ans}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Write ${a}^${b} as a product of equal factors.`;ans=Array(b).fill(a).join(' × ');explain='A power represents repeated multiplication.';add(question,ans,explain,'fill-in')}
+   else if(variant===2){question=`Is ${a}^${b} equal to ${ans+1}? Explain.`;ans='No.';explain=`${a}^${b} = ${ans}, not ${ans+1}.`;add(question,ans,explain,'true-false')}
+   else{question=`Find the value of ${a}^${b} + 1.`;ans=ans+1;explain=`First calculate ${a}^${b} = ${ans-1}, then add 1.`;add(question,ans,explain,'application')}
+  }
+  else if(/tỉ số lượng giác|trigonometric/i.test(topic)){
+   const angle=[30,45,60][i%3],vals={30:'1/2',45:'√2/2',60:'√3/2'};ans=vals[angle];
+   if(variant===0){question=`Find sin ${angle}°.`;explain=`From the special-angle values, sin ${angle}° = ${ans}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Choose the value of sin ${angle}°: ${ans}, 1, or 0.`;explain='Use the standard trigonometric values.';add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question=`Complete: sin ${angle}° = __.`;explain=`The standard value is ${ans}.`;add(question,ans,explain,'fill-in')}
+   else{question=`A right triangle has an acute angle of ${angle}°. What is the sine of this angle?`;explain=`The sine is the ratio of the opposite side to the hypotenuse, equal to ${ans}.`;add(question,ans,explain,'application')}
+  }
+  else if(/hệ hai phương trình|hệ phương trình|system/i.test(topic)){
+   const x=1+i,y=2+i,a1=1+i%3,b1=1+(i+1)%3,a2=2,b2=1,c1=a1*x+b1*y,c2=a2*x+b2*y;
+   ans=`x = ${x}, y = ${y}`;
+   if(variant===0){question=`Solve the system: ${a1}x + ${b1}y = ${c1}; ${a2}x + ${b2}y = ${c2}.`;explain=`Substitution gives x = ${x} and y = ${y}; both equations are satisfied.`;add(question,ans,explain,'solve')}
+   else if(variant===1){question=`Which ordered pair satisfies both equations: (${x}, ${y}) or (0, 0)?`;explain=`Substituting (${x}, ${y}) makes both equations true.`;add(question,`(${x}, ${y})`,explain,'multiple-choice')}
+   else if(variant===2){question=`Complete the solution: x = ${x}, y = __.`;explain=`Substitute x = ${x} into the system to obtain y = ${y}.`;add(question,y,explain,'fill-in')}
+   else{question=`Verify whether (${x}, ${y}) is a solution of the system.`;ans='Yes.';explain='Substitution shows that both equations are satisfied.';add(question,ans,explain,'verify')}
+  }
+  else if(/phương trình bậc hai|viète|viet|quadratic/i.test(topic)){
+   const r1=2+i%4,r2=3+i%3,sum=r1+r2,prod=r1*r2;
+   if(variant===0){question=`Solve the quadratic equation x² - ${sum}x + ${prod} = 0.`;ans=`x = ${r1} or x = ${r2}`;explain=`Factor: (x - ${r1})(x - ${r2}) = 0.`;add(question,ans,explain,'solve')}
+   else if(variant===1){question=`Find the sum of the roots of x² - ${sum}x + ${prod} = 0.`;ans=sum;explain=`By Viète's formulas, the sum of the roots is ${sum}.`;add(question,ans,explain,'short')}
+   else if(variant===2){question=`Find the product of the roots of x² - ${sum}x + ${prod} = 0.`;ans=prod;explain=`By Viète's formulas, the product is ${prod}.`;add(question,ans,explain,'short')}
+   else{question=`Check whether x = ${r1} is a root of x² - ${sum}x + ${prod} = 0.`;ans='Yes.';explain=`Substitution gives ${r1*r1} - ${sum*r1} + ${prod} = 0.`;add(question,ans,explain,'verify')}
+  }
+  else if(/phương trình|equation/i.test(topic)){
+   a=2+i%5;b=1+i%4;const x=2+i,c=a*x+b;
+   if(variant===0){question=`Solve the equation ${a}x + ${b} = ${c}.`;ans=x;explain=`Subtract ${b}, then divide by ${a}: x = ${x}.`;add(question,ans,explain,'solve')}
+   else if(variant===1){question=`Is x = ${x} a solution of ${a}x + ${b} = ${c}? Explain.`;ans='Yes.';explain=`Substitution gives ${a*x} + ${b} = ${c}.`;add(question,ans,explain,'verify')}
+   else if(variant===2){question=`Complete the equation: ${a}x = ${a*x}, so x = __.`;ans=x;explain=`Divide both sides by ${a}.`;add(question,ans,explain,'fill-in')}
+   else{question=`Create a one-step equation whose solution is x = ${x}.`;ans=`${a}x = ${a*x}`;explain=`Dividing both sides by ${a} gives x = ${x}.`;add(question,ans,explain,'create')}
+  }
+  else if(/đơn thức|đa thức|biểu thức đại số|polynomial/i.test(topic)){
+   a=2+i%5;b=3+i%4;ans=`${a+b}x`;
+   if(variant===0){question=`Simplify the expression ${a}x + ${b}x.`;explain=`Combine like terms: (${a} + ${b})x = ${ans}.`;add(question,ans,explain,'simplify')}
+   else if(variant===1){question=`What is the coefficient of x in ${a}x + ${b}x?`;ans=a+b;explain=`The coefficient is ${a} + ${b} = ${a+b}.`;add(question,ans,explain,'short')}
+   else if(variant===2){question=`True or false: ${a}x and ${b}x are like terms.`;ans='True.';explain='They have the same variable part, x.';add(question,ans,explain,'true-false')}
+   else{question=`Evaluate ${a}x + ${b}x when x = 2.`;ans=2*(a+b);explain=`First simplify to ${a+b}x, then substitute x = 2.`;add(question,ans,explain,'application')}
+  }
+  else if(/góc|tam giác|tứ giác|hình vuông|hình chữ nhật|triangle|angle/i.test(topic)){
+   a=35+i%5*5;b=65-i%5*5;ans=180-a-b;
+   if(variant===0){question=`A triangle has two angles measuring ${a}° and ${b}°. Find the third angle.`;explain=`The angles in a triangle sum to 180°: 180° - ${a}° - ${b}° = ${ans}°.`;add(question,`${ans}°`,explain,'short')}
+   else if(variant===1){question=`True or false: the interior angles of a triangle add up to 180°.`;ans='True.';explain='This is the angle-sum property of a triangle.';add(question,ans,explain,'true-false')}
+   else if(variant===2){question=`Complete: 180° - ${a}° - ${b}° = __°.`;explain='Subtract the two known angles from 180°.';add(question,`${ans}`,explain,'fill-in')}
+   else{question=`Explain which property you use to find the third angle of a triangle.`;ans='The triangle angle-sum property.';explain=`The three interior angles sum to 180°, so the missing angle is ${ans}°.`;add(question,ans,explain,'explain')}
+  }
+  else if(/chia hết|ước|bội|nguyên tố|divisib|factor|multiple/i.test(topic)){
+   a=3+i%7;b=2+i%5;ans=a*b;
+   if(variant===0){question=`Find a positive multiple of ${a} that is not greater than ${ans}.`;explain=`${a} × ${b} = ${ans}, so ${ans} is a multiple of ${a}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Is ${a*b} divisible by ${a}? Explain.`;ans='Yes.';explain=`${a*b} = ${a} × ${b}.`;add(question,ans,explain,'verify')}
+   else if(variant===2){question=`Complete: ${a} × __ = ${ans}.`;ans=b;explain=`${ans} ÷ ${a} = ${b}.`;add(question,ans,explain,'fill-in')}
+   else{question=`Give one factor pair of ${ans}.`;ans=`${a} and ${b}`;explain=`${a} × ${b} = ${ans}.`;add(question,ans,explain,'short')}
+  }
+  else if(/số tự nhiên|số nguyên|số hữu tỉ|số thực|natural number|integer|rational number|real number|thứ tự|so sánh|ordering/i.test(topic)){
+   a=12+i*3;b=4+i%5;const small=Math.min(a,b),large=Math.max(a,b);
+   if(variant===0){question=`Compare ${small} and ${large} using <, > or =.`;ans='<';explain=`${small} is less than ${large}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Arrange these numbers in ascending order: ${large}, ${small}, ${small+2}.`;ans=[small,small+2,large].join(', ');explain='Ascending order means from the smallest to the largest.';add(question,ans,explain,'ordering')}
+   else if(variant===2){question=`Which number is the greatest: ${small}, ${large}, or ${small+1}?`;ans=large;explain=`${large} is greater than the other two numbers.`;add(question,ans,explain,'multiple-choice')}
+   else{question=`Represent the number ${small} on a number line and state its position relative to 0.`;ans=`${small} is to the right of 0.`;explain='Positive numbers are located to the right of zero on a number line.';add(question,ans,explain,'explain')}
+  }
+  else if(/cộng|trừ|nhân|chia|phép tính|operations|arithmetic/i.test(topic)){
+   a=14+i*2;b=3+i%6;
+   if(variant===0){question=`Calculate ${a} + ${b}.`;ans=a+b;explain=`${a} + ${b} = ${a+b}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Calculate ${a+b} - ${b}.`;ans=a;explain=`${a+b} - ${b} = ${a}.`;add(question,ans,explain,'short')}
+   else if(variant===2){question=`Fill in the missing number: ${b} × __ = ${a*b}.`;ans=a;explain=`${a*b} ÷ ${b} = ${a}.`;add(question,ans,explain,'fill-in')}
+   else{question=`A box contains ${a} items. How many items are there in ${b} such boxes?`;ans=a*b;explain=`Multiply the number of items by the number of boxes: ${a} × ${b} = ${a*b}.`;add(question,ans,explain,'application')}
+  }
+  else if(/tỉ lệ|tỉ số|proportion|ratio/i.test(topic)){
+   a=2+i%5;b=3+i%4;const c=a*b;
+   if(variant===0){question=`If 1 notebook costs ${a} dollars, how much do ${b} notebooks cost at the same rate?`;ans=c;explain=`${a} × ${b} = ${c} dollars.`;add(question,ans,explain,'application')}
+   else if(variant===1){question=`Complete the equivalent ratio: ${a} : 1 = ${c} : __.`;ans=b;explain=`Both terms are multiplied by ${b}.`;add(question,ans,explain,'fill-in')}
+   else if(variant===2){question=`Are the ratios ${a}:${b} and ${c}:${b*b} equivalent?`;ans='Yes.';explain=`Both terms of the first ratio are multiplied by ${b}.`;add(question,ans,explain,'verify')}
+   else{question=`A map uses a scale of 1 cm to ${b} km. What real distance does ${a} cm represent?`;ans=`${c} km`;explain=`${a} × ${b} = ${c} km.`;add(question,ans,explain,'application')}
+  }
+  else if(/hàm số|đồ thị|function|graph/i.test(topic)){
+   a=1+i%4;b=2+i%5;const y=a*2+b;
+   if(variant===0){question=`For y = ${a}x + ${b}, find y when x = 2.`;ans=y;explain=`Substitute x = 2: y = ${a} × 2 + ${b} = ${y}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Which point lies on the graph y = ${a}x + ${b}: (2, ${y}) or (2, 0)?`;ans=`(2, ${y})`;explain=`When x = 2, the function value is y = ${y}.`;add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question=`Complete the table for y = ${a}x + ${b}: when x = 0, y = __.`;ans=b;explain=`Substitute x = 0: y = ${b}.`;add(question,ans,explain,'fill-in')}
+   else{question=`Explain how to find the y-intercept of the line y = ${a}x + ${b}.`;ans=b;explain=`Set x = 0. The y-intercept is (0, ${b}).`;add(question,ans,explain,'explain')}
+  }
+  else if(/pythagore|pythagorean/i.test(topic)){
+   a=3+i%3;b=4+i%2;const c=Math.sqrt(a*a+b*b);
+   if(variant===0){question=`A right triangle has legs ${a} cm and ${b} cm. Find the hypotenuse.`;ans=`${Number.isInteger(c)?c.toFixed(0):c.toFixed(2)} cm`;explain=`By the Pythagorean theorem, c² = ${a}² + ${b}² = ${a*a+b*b}.`;add(question,ans,explain,'application')}
+   else if(variant===1){question=`Which theorem relates the three sides of a right triangle?`;ans='The Pythagorean theorem.';explain='For legs a, b and hypotenuse c: a² + b² = c².';add(question,ans,explain,'short')}
+   else if(variant===2){question=`Complete: a² + b² = __² in a right triangle.`;ans='c';explain='The hypotenuse is denoted by c.';add(question,ans,explain,'fill-in')}
+   else{question=`A right triangle has legs 6 cm and 8 cm. Find its hypotenuse.`;ans='10 cm';explain='c² = 6² + 8² = 100, so c = 10 cm.';add(question,ans,explain,'solve')}
+  }
+  else if(/đường tròn|circle|hình tròn/i.test(topic)){
+   const radius=2+i%5;
+   if(variant===0){question=`Find the diameter of a circle with radius ${radius} cm.`;ans=`${2*radius} cm`;explain=`The diameter is twice the radius: d = 2 × ${radius} = ${2*radius} cm.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Find the circumference of a circle with radius ${radius} cm. Give your answer in terms of π.`;ans=`${2*radius}π cm`;explain=`C = 2πr = 2π × ${radius} = ${2*radius}π cm.`;add(question,ans,explain,'solve')}
+   else if(variant===2){question=`Complete: the diameter is __ times the radius.`;ans='2';explain='The diameter consists of two radii.';add(question,ans,explain,'fill-in')}
+   else{question=`A circle has diameter ${2*radius} cm. Find its radius.`;ans=`${radius} cm`;explain=`The radius is half the diameter: ${2*radius} ÷ 2 = ${radius} cm.`;add(question,ans,explain,'short')}
+  }
+  else if(/thống kê|xác suất|data|probability|statistics/i.test(topic)){
+   const values=[2,3,3,4,4,4,5+i%3];
+   if(variant===0){question=`Find the mean of the data set: ${values.join(', ')}.`;ans=(values.reduce((x,y)=>x+y,0)/values.length).toFixed(2);explain=`Add all values and divide by ${values.length}.`;add(question,ans,explain,'short')}
+   else if(variant===1){question=`Find the mode of the data set: ${values.join(', ')}.`;ans='4';explain='The value 4 occurs most frequently.';add(question,ans,explain,'short')}
+   else if(variant===2){question=`A fair coin is tossed once. What is the probability of getting heads?`;ans='1/2';explain='There are two equally likely outcomes and one is heads.';add(question,ans,explain,'application')}
+   else{question=`True or false: a probability is always between 0 and 1 inclusive.`;ans='True.';explain='A probability cannot be less than 0 or greater than 1.';add(question,ans,explain,'true-false')}
+  }
+  else{return {topic,questions:[],unsupported:true,message:'This lesson does not yet have a verified question bank. Please provide or approve source exercises before generating questions.'}}
+ }
+ return {topic,questions:q};
+}
 function wsGcd(a,b){return b?wsGcd(b,a%b):a}
-function wsGenerate(){wsItems=wsMakeQuestions().questions;let lesson=wsMode==='lesson'?wsLessons()[wsLesson]:null;let lessonTitle=lesson?.title||$('#wsType').value;let heading=`PHIẾU BÀI TẬP TOÁN ${wsGrade} · ${lessonTitle}`;$('#wsOutput').innerHTML=`<section class="panel ws-output"><div class="ws-output-head"><div><span class="pill">MATHBRIDGE TÂN THÀNH</span><h2>${heading}</h2><p>Họ và tên: ................................................ Lớp: ............ Ngày: ....../....../..........</p></div><div class="ws-actions"><button class="btn pale" id="wsShowAnswers">Hiện đáp án</button><button class="btn primary" id="wsPrint">In / Lưu PDF</button></div></div><div class="ws-ppct-meta"><b>Phân môn:</b> ${lesson?.subject||"Theo dạng toán"} ${lesson?.periods?.length?` · <b>Tiết PPCT:</b> ${lesson.periods.join(", ")}`:""}<p><b>Yêu cầu cần đạt:</b> ${lesson?.outcomes||"Luyện tập và củng cố kiến thức theo chủ đề đã chọn."}</p>${lesson?.digital_competency?`<p><b>Tích hợp năng lực số:</b> ${lesson.digital_competency}</p>`:""}${lesson?.ai_integration?`<p><b>Tích hợp AI:</b> ${lesson.ai_integration}</p>`:""}</div><div class="ws-instructions">I. BÀI TẬP · EXERCISES</div>${wsItems.map((q,i)=>`<div class="ws-question"><b>Câu ${i+1}.</b> ${q.question}<div class="ws-answer-line">Trả lời: ........................................................................................................</div></div>`).join('')}<div class="ws-answer-key" id="wsAnswerKey"><h3>II. ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI</h3>${wsItems.map((q,i)=>`<p><b>Câu ${i+1}.</b> Đáp án: <b>${q.answer}</b>. ${q.explain}</p>`).join('')}</div><div class="ws-footer">Sản phẩm hỗ trợ dạy học · Thầy Ninh Ngọc Vinh · Trường THCS Tân Thành</div></section>`;$('#wsShowAnswers').onclick=()=>$('#wsAnswerKey').classList.toggle('visible');$('#wsPrint').onclick=()=>window.print();$('#wsOutput').scrollIntoView({behavior:'smooth',block:'start'})}
+function wsGenerate(){const generated=wsMakeQuestions();if(generated.unsupported){$('#wsOutput').innerHTML=`<section class="panel ws-output"><h2>Chưa có ngân hàng câu hỏi cho chủ đề này</h2><p>${generated.message}</p><p>Thầy/cô có thể chọn một dạng toán đã được hỗ trợ hoặc bổ sung nguồn bài tập/SGK để xây dựng ngân hàng câu hỏi chính xác.</p></section>`;return;}wsItems=generated.questions;let lesson=wsMode==='lesson'?wsLessons()[wsLesson]:null;let lessonTitle=lesson?.title||$('#wsType').value;let heading=`MATH WORKSHEET · GRADE ${wsGrade} · ${lessonTitle}`;$('#wsOutput').innerHTML=`<section class="panel ws-output"><div class="ws-output-head"><div><span class="pill">MATHBRIDGE TÂN THÀNH</span><h2>${heading}</h2><p>Full name: ................................................ Class: ............ Date: ....../....../..........</p></div><div class="ws-actions"><button class="btn pale" id="wsShowAnswers">Hiện đáp án</button><button class="btn primary" id="wsPrint">In / Lưu PDF</button></div></div><div class="ws-ppct-meta"><b>Phân môn:</b> ${lesson?.subject||"Theo dạng toán"} ${lesson?.periods?.length?` · <b>Tiết PPCT:</b> ${lesson.periods.join(", ")}`:""}<p><b>Yêu cầu cần đạt:</b> ${lesson?.outcomes||"Luyện tập và củng cố kiến thức theo chủ đề đã chọn."}</p>${lesson?.digital_competency?`<p><b>Tích hợp năng lực số:</b> ${lesson.digital_competency}</p>`:""}${lesson?.ai_integration?`<p><b>Tích hợp AI:</b> ${lesson.ai_integration}</p>`:""}</div><div class="ws-instructions">I. EXERCISES · QUESTIONS IN ENGLISH</div>${wsItems.map((q,i)=>`<div class="ws-question"><span class="ws-question-type">${({short:"Short answer", "multiple-choice":"Multiple choice", "fill-in":"Fill in the blank",explain:"Explain",verify:"Verification",solve:"Solve",application:"Application",create:"Create",simplify:"Simplify","true-false":"True / False"})[q.kind]||"Exercise"}</span> <b>Question ${i+1}.</b> ${q.question}<div class="ws-answer-line">Your answer: ........................................................................................................</div></div>`).join('')}<div class="ws-answer-key" id="wsAnswerKey"><h3>II. ANSWER KEY AND SOLUTIONS</h3>${wsItems.map((q,i)=>`<p><b>Question ${i+1}.</b> Answer: <b>${q.answer}</b>. ${q.explain}</p>`).join('')}</div><div class="ws-footer">Sản phẩm hỗ trợ dạy học · Thầy Ninh Ngọc Vinh · Trường THCS Tân Thành</div></section>`;$('#wsShowAnswers').onclick=()=>$('#wsAnswerKey').classList.toggle('visible');$('#wsPrint').onclick=()=>window.print();$('#wsOutput').scrollIntoView({behavior:'smooth',block:'start'})}
 function wsBind(){document.querySelectorAll('[data-ws-mode]').forEach(b=>b.onclick=()=>{wsMode=b.dataset.wsMode;wsGenerated=false;render('worksheets')});if($('#wsGrade'))$('#wsGrade').onchange=e=>{wsGrade=Number(e.target.value);wsChapter=0;wsLesson=0;render('worksheets')};if($('#wsChapter'))$('#wsChapter').onchange=e=>{wsChapter=Number(e.target.value);wsLesson=0;$('#wsLesson').innerHTML=wsLessons().map((l,i)=>`<option value="${i}">${l.title}</option>`).join('')};if($('#wsLesson'))$('#wsLesson').onchange=e=>wsLesson=Number(e.target.value);if($('#wsCount'))$('#wsCount').onchange=e=>wsCount=Number(e.target.value);if($('#wsType'))$('#wsType').onchange=e=>{};if($('#wsGenerate'))$('#wsGenerate').onclick=wsGenerate}
 
 let iqGrade=6,iqLesson=0,iqQuestionIndex=0,iqScore=0,iqCurrent=null,iqMath=null;
@@ -170,7 +414,26 @@ if(labModel===5){let pts=[];for(let x=-5;x<=5;x+=.25){let y=a*x+b;pts.push(`${x=
 if(labModel===2){let den=Math.max(2,b),num=Math.min(a,den),cell=300/den;return svg(`<rect x="80" y="110" width="300" height="100" rx="8" fill="#fff" stroke="#2167d5" stroke-width="2"/>${Array.from({length:den},(_,i)=>`<rect x="${80+i*cell}" y="110" width="${cell}" height="100" fill="${i<num?'#3977d9':'#fff'}" stroke="#2167d5"/>`).join('')}<text x="230" y="250" text-anchor="middle" font-size="18">${num}/${den}</text>`)}
 if(labModel===1||labModel===3){let x=a;return svg(`<path d="M35 170 H425" stroke="#17264b" stroke-width="2"/>${Array.from({length:11},(_,i)=>{let n=i-5,px=230+n*34;return `<path d="M${px} 163 V177" stroke="#17264b"/><text x="${px}" y="197" text-anchor="middle" font-size="12">${n}</text>`}).join('')}<circle cx="${230+x*34}" cy="170" r="9" fill="#2167d5"/><text x="${230+x*34}" y="140" text-anchor="middle" fill="#2167d5">x = ${x}</text>`)}
 if(labModel===4){let y=a*b;return svg(`<path d="M45 285 H420 M65 300 V25" stroke="#9aabc3"/><path d="M65 285 L${65+a*30} ${285-y*8}" stroke="#2167d5" stroke-width="3"/><circle cx="${65+a*30}" cy="${285-y*8}" r="6" fill="#2167d5"/><text x="250" y="40">y = ${b}x = ${y}</text>`)}
-if(labModel===7){let C=180,A=Number($('#labA')?.value||60),B=Number($('#labB')?.value||60),Cang=180-A-B;return svg(`<path d="M100 260 L360 260 L${100+260*Math.cos(A*Math.PI/180)} ${260-260*Math.sin(A*Math.PI/180)} Z" fill="#e4efff" stroke="#2167d5" stroke-width="3"/><text x="115" y="245">A = ${A}°</text><text x="325" y="245">B = ${B}°</text><text x="220" y="110">C = ${Cang}°</text>`)}
+if(labModel===7){
+ let A=Number($('#labA')?.value||60),B=Number($('#labB')?.value||60);
+ // Giữ hai góc trong khoảng hợp lệ để tổng nhỏ hơn 180°.
+ A=Math.max(1,Math.min(178,A));B=Math.max(1,Math.min(178-A,B));
+ const Cang=180-A-B,base=1;
+ const den=Math.sin((A+B)*Math.PI/180);
+ const rawH=Math.sin(A*Math.PI/180)*Math.sin(B*Math.PI/180)/den;
+ const rawX=Math.sin(B*Math.PI/180)*Math.cos(A*Math.PI/180)/den;
+ // Tự co giãn theo toàn bộ hộp bao, kể cả trường hợp tam giác tù.
+ const xs=[0,base,rawX],ys=[0,0,rawH],minX=Math.min(...xs),maxX=Math.max(...xs),minY=0,maxY=rawH;
+ const scale=Math.min(300/Math.max(maxX-minX,.01),220/Math.max(maxY,.01));
+ const left=230-(maxX-minX)*scale/2, bottom=285;
+ const X=x=>left+(x-minX)*scale,Y=y=>bottom-y*scale;
+ const x0=X(0),x1=X(base),xc=X(rawX),y0=Y(0),yc=Y(rawH);
+ const fmt=n=>Number(n).toFixed(2);
+ return svg(`<path d="M ${fmt(x0)} ${fmt(y0)} L ${fmt(x1)} ${fmt(y0)} L ${fmt(xc)} ${fmt(yc)} Z" fill="#e4efff" stroke="#2167d5" stroke-width="3"/>
+ <circle cx="${fmt(x0)}" cy="${fmt(y0)}" r="3" fill="#142044"/><circle cx="${fmt(x1)}" cy="${fmt(y0)}" r="3" fill="#142044"/><circle cx="${fmt(xc)}" cy="${fmt(yc)}" r="3" fill="#142044"/>
+ <text x="${fmt(x0-12)}" y="${fmt(y0+20)}" font-size="14">A</text><text x="${fmt(x1+8)}" y="${fmt(y0+20)}" font-size="14">B</text><text x="${fmt(xc)}" y="${fmt(yc-12)}" text-anchor="middle" font-size="14">C</text>
+ <text x="${fmt(x0+28)}" y="${fmt(y0-8)}" fill="#b43e2c" font-size="13">${A}°</text><text x="${fmt(x1-28)}" y="${fmt(y0-8)}" fill="#b43e2c" font-size="13" text-anchor="end">${B}°</text><text x="${fmt(xc)}" y="${fmt(yc+24)}" fill="#b43e2c" font-size="13" text-anchor="middle">${Cang}°</text>`)
+}
 if(labModel===10){let vals=[a,b,v.c],max=Math.max(...vals);return svg(`${vals.map((n,i)=>`<rect x="${100+i*95}" y="${270-n*22}" width="52" height="${n*22}" fill="#3977d9" rx="5"/><text x="${126+i*95}" y="${290}" text-anchor="middle">D${i+1}</text><text x="${126+i*95}" y="${260-n*22}" text-anchor="middle">${n}</text>`).join('')}`)}
 let favorable=Math.min(a,b),total=Math.max(1,b);return svg(`<circle cx="230" cy="165" r="100" fill="#eaf0fb" stroke="#2167d5" stroke-width="2"/><path d="M230 165 L230 65 A100 100 0 ${favorable/total>.5?1:0} 1 ${230+100*Math.sin(2*Math.PI*favorable/total)} ${165-100*Math.cos(2*Math.PI*favorable/total)} Z" fill="#3977d9"/><text x="230" y="300" text-anchor="middle">P(A) = ${favorable}/${total}</text>`)}
 function labReadout(){let v=labValues(),a=v.a,b=v.b;let formula='',cards=[],question='';if(labModel===9){let L=v.ang/360*2*Math.PI*v.r,S=v.ang/360*Math.PI*v.r*v.r;formula='l = (θ/360) · 2πR ; S = (θ/360) · πR²';cards=[['Độ dài cung',L.toFixed(3)],['Diện tích hình quạt',S.toFixed(3)],['Tỉ lệ so với hình tròn',(v.ang/360).toFixed(2)]]}
@@ -194,11 +457,11 @@ function lessonplan(){return `<section class="page-banner"><div><h2>Thiết kế
 <div class="panel lesson-builder">
 <div class="form-grid">
 <label>Khối lớp<select id="lpGrade" onchange="updateLessonOptions()">${[6,7,8,9].map(g=>`<option value="${g}">${g}</option>`).join('')}</select></label>
-<label>Chương<select id="lpChapter" onchange="updateLessonOptions()"></select></label>
-<label>Bài học<select id="lpLesson"></select></label>
-<label>Thời lượng (phút)<select id="lpDuration">${[35,40,45,50,60,90].map(n=>`<option ${n===45?'selected':''}>${n}</option>`).join('')}</select></label>
+<label>Phân môn<select id="lpChapter" onchange="updateLessonOptions()"></select></label>
+<label>Bài / chủ đề (theo PPCT)<select id="lpLesson"></select></label>
+<label>Thời lượng mỗi tiết (phút)<select id="lpDuration">${[35,40,45,50].map(n=>`<option ${n===45?'selected':''}>${n}</option>`).join('')}</select></label>
 <label>Trình độ lớp<select id="lpLevel"><option value="A">Mức A – Làm quen tiếng Anh</option><option value="B" selected>Mức B – Tiếng Anh được tích hợp</option><option value="C">Mức C – Tăng cường tiếng Anh</option></select></label>
-<label>Tiết (theo PPCT)<input id="lpPeriod" type="number" min="1" placeholder="Ví dụ: 21"></label>
+<div class="ppct-note" id="lpPeriodInfo">Số tiết và tuần được lấy tự động từ PPCT của bài/chủ đề đã chọn.</div>
 <label>Giáo viên<input id="lpTeacher" placeholder="Họ và tên"></label>
 <label>Bản KHBD hiển thị<select id="lpLanguage"><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option><option value="bi">Song ngữ Việt – Anh</option></select></label>
 <label>Mục tiêu<input id="lpObjective" placeholder="Nhập mục tiêu bổ sung (nếu có)"></label>
@@ -208,17 +471,76 @@ function lessonplan(){return `<section class="page-banner"><div><h2>Thiết kế
 <div class="sgk-upload"><p id="sgkStatus">Chưa nạp dữ liệu SGK: kế hoạch sử dụng khung nội dung mẫu. Nạp tệp dữ liệu SGK dạng JSON để cá thể hóa mục tiêu, trang và bài tập.</p><label class="btn pale" for="sgkFile">▣ Nạp dữ liệu SGK (.json)</label><input id="sgkFile" type="file" accept=".json,application/json" hidden></div>
 <button class="btn primary" id="createPlanBtn" onclick="createLessonPlan()">Tạo giáo án</button>
 </div><div id="lessonPlanOutput"></div>`}
-function updateLessonOptions(){const g=Number($('#lpGrade').value),grade=DATA.grades[String(g)],ch=$('#lpChapter');ch.innerHTML=grade.chapters.map((c,i)=>`<option value="${i}">${i+1}. ${c.title.replace(/^Chapter\s*\d+\.\s*/i,'')}</option>`).join('');updateLessonList();updateLevelInfo()}
-function updateLessonList(){const g=Number($('#lpGrade').value),ci=Number($('#lpChapter').value||0),lessons=DATA.grades[String(g)].chapters[ci].lessons;$('#lpLesson').innerHTML=lessons.map(l=>`<option value="${l.number}">${l.number}. ${l.title}</option>`).join('')}
+function updateLessonOptions(){
+ const g=Number($('#lpGrade').value),rows=PPCT[String(g)].lessons,subjects=[...new Set(rows.map(x=>x.subject||'Chưa phân loại'))],ch=$('#lpChapter');
+ ch.innerHTML=subjects.map((name,i)=>`<option value="${i}">${name}</option>`).join('');
+ updateLessonList();updateLevelInfo();
+}
+function updateLessonList(){
+ const g=Number($('#lpGrade').value),rows=PPCT[String(g)].lessons,subjects=[...new Set(rows.map(x=>x.subject||'Chưa phân loại'))],subject=subjects[Number($('#lpChapter').value||0)];
+ const lessons=rows.map((x,index)=>({...x,index})).filter(x=>(x.subject||'Chưa phân loại')===subject);
+ $('#lpLesson').innerHTML=lessons.map(l=>`<option value="${l.index}">${l.title} · ${l.periods.length} tiết</option>`).join('');
+}
 function updateLevelInfo(){const level=$('#lpLevel').value,info={A:['A','Mức A – Làm quen tiếng Anh','Giáo viên sử dụng chủ yếu tiếng Việt; giới thiệu từ khóa và câu lệnh tiếng Anh ngắn.','Vai trò của tiếng Anh','Từ khóa, thuật ngữ và câu lệnh quen thuộc','Yêu cầu với học sinh','Nhận biết, nhắc lại từ/cụm từ đơn giản','Học sinh sử dụng tiếng Anh','Có hỗ trợ trực quan và mẫu câu'],B:['B','Mức B – Tiếng Anh được tích hợp','GV chủ động đưa tiếng Anh vào một số hoạt động học. HS đọc, nghe, trả lời, mô tả, giải thích hoặc trao đổi một phần bằng tiếng Anh.','Vai trò của tiếng Anh','Một phần có chủ đích của hoạt động học','Yêu cầu với giáo viên','Vừa','Yêu cầu đối với học sinh','Thấp – vừa','Học sinh sử dụng tiếng Anh','Có, trong nhiệm vụ được lựa chọn'],C:['C','Mức C – Tăng cường tiếng Anh','Tăng thời lượng sử dụng tiếng Anh trong giao tiếp học tập; vẫn bảo đảm học sinh hiểu và đạt mục tiêu Toán học.','Vai trò của tiếng Anh','Ngôn ngữ hỗ trợ thường xuyên trong hoạt động học','Yêu cầu với giáo viên','Khá','Yêu cầu đối với học sinh','Vừa – khá','Học sinh sử dụng tiếng Anh','Thường xuyên, có giàn giáo ngôn ngữ']}[level];$('#lpLevelInfo').innerHTML=`<div class="level-head"><b class="level-letter">${info[0]}</b><div><strong>${info[1]}</strong><p>${info[2]}</p></div></div><div class="level-facts"><div><small>${info[3]}</small><b>${info[4]}</b></div><div><small>${info[5]}</small><b>${info[6]}</b></div><div><small>${info[7]}</small><b>${info[8]}</b></div><div><small>Học sinh sử dụng tiếng Anh</small><b>${info[9]}</b></div></div>`}
-function createLessonPlan(){const g=Number($('#lpGrade').value),ci=Number($('#lpChapter').value||0),n=Number($('#lpLesson').value),grade=DATA.grades[String(g)],chapter=grade.chapters[ci],lesson=chapter.lessons.find(x=>x.number===n),title=$('#lpCustom').value.trim()||lesson.title,mins=Number($('#lpDuration').value),level=$('#lpLevel').value,period=$('#lpPeriod').value,teacher=$('#lpTeacher').value||'................................',obj=$('#lpObjective').value.trim();generatedPlan={g,ci,n,title,chapter:chapter.title,mins,level,period,teacher,obj,lang:$('#lpLanguage').value,sgk:sgkData};planTab=generatedPlan.lang==='en'?'en':'vi';$('#lessonPlanOutput').innerHTML=renderGeneratedPlan(generatedPlan);bindPlanOutput();$('#lessonPlanOutput').scrollIntoView({behavior:'smooth',block:'start'})}
-function planText(p,english=false){const title=p.title,mins=p.mins,lv=p.level;const vocab=({6:['set – tập hợp','element – phần tử','natural number – số tự nhiên','belongs to – thuộc'],7:['rational number – số hữu tỉ','numerator – tử số','denominator – mẫu số','opposite number – số đối'],8:['monomial – đơn thức','polynomial – đa thức','coefficient – hệ số','like terms – hạng tử đồng dạng'],9:['linear equation – phương trình bậc nhất','variable – ẩn','solution – nghiệm','system of equations – hệ phương trình']})[p.g];const half=Math.round(mins*.09),form=Math.round(mins*.53),practice=Math.round(mins*.16),apply=mins-half-form-practice;const objectives=p.obj||`- Nhận biết và trình bày được kiến thức trọng tâm của bài ${title}.\\n- Thực hiện được các ví dụ, bài tập cơ bản và vận dụng kiến thức vào tình huống phù hợp.\\n- Phát triển tư duy, lập luận, giao tiếp và giải quyết vấn đề toán học.`;return {vocab,half,form,practice,apply,objectives}}
-function renderGeneratedPlan(p){const d=planText(p),level=p.level==='A'?'Mức A – Làm quen tiếng Anh':p.level==='B'?'Mức B – Tiếng Anh được tích hợp':'Mức C – Tăng cường tiếng Anh';return `<section class="panel generated-plan"><div class="plan-toolbar"><span class="pill">DỮ LIỆU MATHBRIDGE</span><button class="outline-btn ${planTab==='vi'?'selected':''}" onclick="setPlanTab('vi')">Bản tiếng Việt</button><button class="outline-btn ${planTab==='en'?'selected':''}" onclick="setPlanTab('en')">Bản tiếng Anh</button><button class="outline-btn" onclick="setPlanTab('worksheet')">Phiếu bài tập + từ vựng</button></div><div class="plan-document" id="planDocument"><div class="plan-school"><b>TRƯỜNG THCS TÂN THÀNH</b><b>NĂM HỌC 2026–2027<br>KHBD TOÁN ${p.g}</b></div><h2>${planTab==='en'?'LESSON PLAN':planTab==='worksheet'?'PHIẾU HỌC TẬP':'KẾ HOẠCH BÀI DẠY'}</h2><h3>BÀI ${p.n}. ${p.title.toLocaleUpperCase('vi')}</h3><p class="plan-subtitle">${level} · ${p.mins} phút</p>${planTab==='worksheet'?`<h4>I. TỪ VỰNG TRỌNG TÂM</h4><table class="vocab-table"><tr><th>English</th><th>Tiếng Việt</th><th>Example / Ví dụ</th></tr>${d.vocab.map(v=>`<tr><td>${v.split(' – ')[0]}</td><td>${v.split(' – ')[1]}</td><td>Use the term in a mathematical sentence.</td></tr>`).join('')}</table><h4>II. BÀI TẬP</h4><p>1. Viết/đọc thuật ngữ Toán học phù hợp với nội dung bài.</p><p>2. Trình bày cách giải một bài tập trong bài học.</p><p>3. Vận dụng kiến thức vào một tình huống thực tiễn.</p><h4>III. TỰ ĐÁNH GIÁ</h4><p>Em đã hiểu kiến thức trọng tâm chưa? Em có thể giải thích ít nhất một thuật ngữ Toán học bằng tiếng Anh không?</p>`:`<h4>I. MỤC TIÊU</h4><b>1. Kiến thức</b><p>${d.objectives.replace(/\\n/g,'<br>')}</p><b>2. Năng lực</b><p><i>Năng lực chung:</i><br>- Tự chủ và tự học; giao tiếp và hợp tác; giải quyết vấn đề và sáng tạo.</p><p><i>Năng lực đặc thù:</i><br>- Tư duy và lập luận toán học; mô hình hóa toán học; giải quyết vấn đề toán học; giao tiếp toán học.</p><p><i>Mục tiêu tiếng Anh:</i><br>- Students use selected mathematical terms (${d.vocab.map(v=>v.split(' – ')[0]).join(', ')}) in short classroom exchanges.</p><b>3. Phẩm chất</b><p>- Chăm chỉ, trung thực, trách nhiệm trong học tập và hoạt động nhóm.</p><h4>II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU</h4><p>- Giáo viên: SGK, SGV, kế hoạch bài dạy, bảng phụ/slide, phiếu học tập và bảng thuật ngữ Anh – Việt.</p><p>- Học sinh: SGK, vở ghi, đồ dùng học tập và phiếu học tập.</p><h4>III. TIẾN TRÌNH DẠY HỌC</h4>${[['A. HOẠT ĐỘNG KHỞI ĐỘNG',d.half,'Gợi động cơ, kết nối kiến thức đã học với vấn đề của bài.','Tình huống mở đầu; câu hỏi định hướng.','Học sinh nêu dự đoán, nhận diện vấn đề cần giải quyết.'],['B. HOẠT ĐỘNG HÌNH THÀNH KIẾN THỨC MỚI',d.form,'Tổ chức khám phá kiến thức trọng tâm qua ví dụ, hình ảnh và nhiệm vụ học tập.','Nội dung kiến thức trong bài; ví dụ và hoạt động khám phá.','Học sinh rút ra kiến thức, ghi nhớ quy tắc hoặc phương pháp.'],['C. HOẠT ĐỘNG LUYỆN TẬP',d.practice,'Củng cố kiến thức, rèn kỹ năng thực hiện bài tập và trình bày lời giải.','Bài tập nhận biết, thông hiểu và vận dụng trực tiếp.','Lời giải và phần giải thích cách làm.'],['D. HOẠT ĐỘNG VẬN DỤNG',d.apply,'Vận dụng kiến thức để giải quyết tình huống thực tiễn hoặc bài toán mở rộng.','Tình huống thực tiễn gắn với nội dung bài học.','Sản phẩm giải quyết vấn đề và phần trình bày của học sinh.']].map((a,i)=>`<h4>${a[0]} (${a[1]} phút)</h4><b>a) Mục tiêu:</b><p>- ${a[2]}</p><b>b) Nội dung:</b><p>- ${a[3]}</p><b>c) Sản phẩm:</b><p>- ${a[4]}</p><b>d) Tổ chức thực hiện:</b><p>- <b>Bước 1. Chuyển giao nhiệm vụ:</b> Giáo viên nêu yêu cầu, hướng dẫn học sinh thực hiện; sử dụng câu lệnh phù hợp như “Work in pairs”, “Look at the figure”.</p><p>- <b>Bước 2. Thực hiện nhiệm vụ:</b> Học sinh làm việc cá nhân/nhóm; giáo viên quan sát, hỗ trợ và gợi ý.</p><p>- <b>Bước 3. Báo cáo, thảo luận:</b> Đại diện học sinh trình bày kết quả; các học sinh khác nhận xét, bổ sung.</p><p>- <b>Bước 4. Kết luận, nhận định:</b> Giáo viên chuẩn hóa kiến thức, đánh giá kết quả và giao nhiệm vụ tiếp theo.</p>`).join('')}<h4>* HƯỚNG DẪN VỀ NHÀ</h4><p>- Ôn lại kiến thức trọng tâm và các thuật ngữ tiếng Anh của bài: ${d.vocab.map(v=>v.split(' – ')[0]).join(', ')}.</p><p>- Hoàn thành bài tập trong SGK và phiếu học tập; chuẩn bị bài tiếp theo.</p>`}</div><div class="plan-actions"><button class="btn primary" onclick="window.print()">▣ In / Lưu PDF</button><button class="btn pale" onclick="downloadPlanDoc()">↓ KHBD (Word)</button><button class="btn pale" onclick="downloadWorksheetDoc()">↓ Phiếu bài tập (Word)</button><button class="btn pale" onclick="toast('Đã lưu bản xem trước trong phiên làm việc này.')">Lưu bài</button></div><p class="muted plan-disclaimer">Lưu ý: Đây là khung giáo án được tạo tự động từ danh mục bài học và thông tin thầy/cô nhập. Cần đối chiếu SGK, SGV, PPCT và yêu cầu chuyên môn trước khi sử dụng chính thức.</p></section>`}
+function createLessonPlan(){
+ const g=Number($('#lpGrade').value),index=Number($('#lpLesson').value),selectedRow=PPCT[String(g)].lessons[index];
+ const customTitle=$('#lpCustom').value.trim();
+ if(!selectedRow&&!customTitle){toast('Vui lòng chọn bài/chủ đề trong PPCT hoặc nhập chủ đề riêng.');return;}
+ const row=customTitle?null:selectedRow;
+ const title=customTitle||row.title,mins=Number($('#lpDuration').value),level=$('#lpLevel').value,teacher=$('#lpTeacher').value||'................................',obj=$('#lpObjective').value.trim();
+ const lessonNumber=String(title).match(/^Bài\\s*(\\d+)/i)?.[1]||null;
+ const safeCode=lessonNumber?'Bai_'+lessonNumber:String(title).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,48)||'ChuDe';
+ generatedPlan={g,index,n:lessonNumber||safeCode,code:safeCode,title,chapter:row?.subject||'Chủ đề tự nhập',ppctRow:row,periods:row?.periods||[],weeks:row?.weeks||[],totalPeriods:(row?.periods||[]).length,mins,level,teacher,obj,lang:$('#lpLanguage').value,sgk:sgkData};
+ planTab=generatedPlan.lang==='en'?'en':'vi';$('#lessonPlanOutput').innerHTML=renderGeneratedPlan(generatedPlan);bindPlanOutput();$('#lessonPlanOutput').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function planText(p,english=false){
+ const norm=v=>String(v||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const words=v=>norm(v).split(/\s+/).filter(x=>x.length>2&&!['bai','the','and','with','from','into','cua','cac','mot','nhung'].includes(x));
+ const ppctNumber=String(p.ppctRow?.title||'').match(/^Bài\s*(\d+)/i)?.[1];
+ const vocabRecords=VOCAB?.grades?.[String(p.g)]?.lessons||[];
+ const vocabRecord=ppctNumber?vocabRecords.find(item=>Number(String(item.lesson||'').match(/LESSON\s+(\d+)/i)?.[1])===Number(ppctNumber)):null;
+ const sourceRows=Array.isArray(vocabRecord?.vocabulary_rows)?vocabRecord.vocabulary_rows:[];
+ const lessonTerms=sourceRows.map(v=>({term:v.term,vi:v.vi,example:v.example||'',ipa:v.ipa||'',grade:Number(p.g)}));
+ const vocab=lessonTerms.map(x=>({en:x.term,vi:x.vi,example:x.example||'',ipa:x.ipa||''}));
+ const candidates=(PPCT[String(p.g)]?.lessons||[]).map(item=>{
+   const target=words(p.title+' '+p.chapter+' '+lessonTerms.map(x=>x.vi).join(' '));
+   const hay=new Set(words(item.title+' '+item.outcomes));
+   const score=target.reduce((n,w)=>n+(hay.has(w)?1:0),0);
+   return {...item,_score:score};
+ }).sort((a,b)=>b._score-a._score);
+ const ppct=p.ppctRow||null;
+ const mins=p.mins,half=Math.max(3,Math.round(mins*.1)),form=Math.round(mins*.48),practice=Math.round(mins*.25),apply=Math.max(3,mins-half-form-practice);
+ const periods=Array.isArray(p.periods)&&p.periods.length?p.periods:['Chưa ghi số tiết'];
+ const objectives=p.obj||ppct?.outcomes||'Chưa có yêu cầu cần đạt được đối chiếu tự động với bài đã chọn. Giáo viên cần bổ sung mục tiêu cụ thể từ SGK/PPCT trước khi sử dụng.';
+ const outcomeItems=String(objectives).split(/\s+-\s+/).map(x=>x.trim()).filter(Boolean);
+ const periodOutcomes=periods.map((_,i)=>{
+   if(!outcomeItems.length)return objectives;
+   const start=Math.floor(i*outcomeItems.length/periods.length),end=Math.max(start+1,Math.floor((i+1)*outcomeItems.length/periods.length));
+   return outcomeItems.slice(start,end).join('; ');
+ });
+ const digital=ppct?.digital_competency&&ppct.digital_competency!=='|'?ppct.digital_competency:'PPCT không ghi nội dung tích hợp năng lực số riêng cho bài này.';
+ const ai=ppct?.ai_integration||'PPCT không ghi nội dung tích hợp AI riêng cho bài này.';
+ return {vocab,half,form,practice,apply,objectives,ppct,digital,ai,periods,periodOutcomes};
+}
+function renderGeneratedPlan(p){const d=planText(p),level=p.level==='A'?'Mức A – Làm quen tiếng Anh':p.level==='B'?'Mức B – Tiếng Anh được tích hợp':'Mức C – Tăng cường tiếng Anh';return `<section class="panel generated-plan"><div class="plan-toolbar"><span class="pill">DỮ LIỆU MATHBRIDGE</span><button class="outline-btn ${planTab==='vi'?'selected':''}" onclick="setPlanTab('vi')">Bản tiếng Việt</button><button class="outline-btn ${planTab==='en'?'selected':''}" onclick="setPlanTab('en')">Tích hợp tiếng Anh</button><button class="outline-btn" onclick="setPlanTab('worksheet')">Phiếu bài tập + từ vựng</button></div><div class="plan-document" id="planDocument"><div class="plan-school"><b>TRƯỜNG THCS TÂN THÀNH</b><b>NĂM HỌC 2026–2027<br>KHBD TOÁN ${p.g}</b></div><h2>${planTab==='en'?'KẾ HOẠCH BÀI DẠY TÍCH HỢP TIẾNG ANH':planTab==='worksheet'?'PHIẾU HỌC TẬP':'KẾ HOẠCH BÀI DẠY'}</h2><h3>BÀI / CHỦ ĐỀ: ${p.title.toLocaleUpperCase('vi')}</h3><p class="plan-subtitle">${level} · ${p.totalPeriods||1} tiết · ${p.mins*(p.totalPeriods||1)} phút · Tuần ${p.weeks?.join(', ')||'theo PPCT'}</p>
+<h4>II. PHÂN BỔ THEO PHÂN PHỐI CHƯƠNG TRÌNH</h4>
+<table class="vocab-table"><tr><th>Nội dung</th><th>Dữ liệu PPCT</th></tr><tr><td>Phân môn</td><td>${p.chapter}</td></tr><tr><td>Số tiết</td><td>${d.periods.join(', ')}</td></tr><tr><td>Tuần thực hiện</td><td>${p.weeks?.join(', ')||'Chưa ghi trong PPCT'}</td></tr><tr><td>Yêu cầu cần đạt</td><td>${d.objectives.replace(/\\n/g,'<br>')}</td></tr></table>${planTab==='worksheet'?`<h4>I. TỪ VỰNG TRỌNG TÂM</h4><table class="vocab-table"><tr><th>English</th><th>Tiếng Việt</th><th>Example / Ví dụ</th></tr>${d.vocab.map(v=>`<tr><td>${v.en}</td><td>${v.vi||''}</td><td>${v.example||'Chưa có câu ví dụ trong dữ liệu nguồn.'}</td></tr>`).join('')||'<tr><td colspan="3">Chưa tìm thấy từ vựng được gắn chính xác với bài đã chọn.</td></tr>'}</table><h4>II. BÀI TẬP</h4><p>1. Viết/đọc thuật ngữ Toán học phù hợp với nội dung bài.</p><p>2. Trình bày cách giải một bài tập trong bài học.</p><p>3. Vận dụng kiến thức vào một tình huống thực tiễn.</p><h4>III. TỰ ĐÁNH GIÁ</h4><p>Em đã hiểu kiến thức trọng tâm chưa? Em có thể giải thích ít nhất một thuật ngữ Toán học bằng tiếng Anh không?</p>`:`<h4>I. MỤC TIÊU</h4><b>1. Kiến thức</b><p>${d.objectives.replace(/\\n/g,'<br>')}</p>${d.ppct?`<p><b>Căn cứ PPCT:</b> ${d.ppct.title} · Toàn bộ các tiết: ${d.ppct.periods.join(', ')||'chưa ghi'} · Tuần ${d.ppct.weeks.join(', ')||'chưa ghi'}</p>`:''}<p><b>Năng lực số:</b> ${d.digital}</p><p><b>Tích hợp AI:</b> ${d.ai}</p><b>2. Năng lực</b><p><i>Năng lực chung:</i><br>- Tự chủ và tự học; giao tiếp và hợp tác; giải quyết vấn đề và sáng tạo.</p><p><i>Năng lực đặc thù:</i><br>- Tư duy và lập luận toán học; mô hình hóa toán học; giải quyết vấn đề toán học; giao tiếp toán học.</p><p><i>Mục tiêu tiếng Anh:</i><br>- Students use selected mathematical terms (${d.vocab.length?d.vocab.map(v=>v.en).join(', '):'Chưa có thuật ngữ được liên kết chính xác với bài này'}) in short classroom exchanges.</p><b>3. Phẩm chất</b><p>- Chăm chỉ, trung thực, trách nhiệm trong học tập và hoạt động nhóm.</p><h4>II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU</h4><p>- Giáo viên: SGK, SGV, kế hoạch bài dạy, bảng phụ/slide, phiếu học tập và bảng thuật ngữ Anh – Việt.</p><p>- Học sinh: SGK, vở ghi, đồ dùng học tập và phiếu học tập.</p><h4>III. TIẾN TRÌNH DẠY HỌC THEO TỪNG TIẾT</h4>
+<p><i>Thời lượng dưới đây được tính cho từng tiết; giáo viên điều chỉnh nhiệm vụ cụ thể theo nội dung SGK và tiến độ thực tế.</i></p>
+${d.periods.map((period,periodIndex)=>`<h3 class="plan-period-heading">TIẾT ${period} · ${p.mins} PHÚT</h3><p><b>Yêu cầu cần đạt trọng tâm của tiết:</b> ${d.periodOutcomes[periodIndex]||d.objectives}</p>
+${[['A. HOẠT ĐỘNG KHỞI ĐỘNG',d.half,'Gợi động cơ, kết nối kiến thức đã học với yêu cầu cần đạt của tiết.','Tình huống mở đầu/câu hỏi định hướng do giáo viên lựa chọn theo bài học.','Học sinh nêu dự đoán, nhận diện vấn đề cần giải quyết.'],['B. HOẠT ĐỘNG HÌNH THÀNH KIẾN THỨC MỚI',d.form,'Tổ chức khám phá nội dung trọng tâm của tiết theo yêu cầu cần đạt trong PPCT.','Ví dụ, hình ảnh, nhiệm vụ khám phá được lựa chọn từ SGK/SGV.','Học sinh rút ra kiến thức, quy tắc hoặc phương pháp; trình bày được căn cứ.'],['C. HOẠT ĐỘNG LUYỆN TẬP',d.practice,'Củng cố kiến thức và rèn kỹ năng tương ứng với nội dung tiết học.','Bài tập trong SGK/SBT hoặc học liệu đã được giáo viên kiểm duyệt.','Lời giải, cách trình bày và phần giải thích của học sinh.'],['D. HOẠT ĐỘNG VẬN DỤNG',d.apply,'Vận dụng kiến thức của tiết học vào tình huống phù hợp.','Nhiệm vụ vận dụng gắn với nội dung bài; giáo viên bổ sung từ SGK/điều kiện thực tế.','Sản phẩm giải quyết vấn đề và phần trình bày của học sinh.']].map(a=>`<h4>${a[0]} (${a[1]} phút)</h4><b>a) Mục tiêu:</b><p>- ${a[2]}</p><b>b) Nội dung:</b><p>- ${a[3]}</p><b>c) Sản phẩm học tập dự kiến:</b><p>- ${a[4]}</p><b>d) Câu hỏi / yêu cầu định hướng:</b><p>- Giáo viên đặt câu hỏi bám sát yêu cầu cần đạt: Học sinh cần nhận biết, giải thích hoặc thực hiện được điều gì sau hoạt động này?</p><p>- Yêu cầu học sinh nêu căn cứ, trình bày từng bước và kiểm tra tính hợp lý của kết quả; không chấp nhận chỉ ghi đáp số khi nhiệm vụ đòi hỏi giải thích.</p><b>đ) Tiêu chí đánh giá sản phẩm:</b><ul><li>Đúng kiến thức, quy tắc hoặc phương pháp của nội dung tiết học.</li><li>Trình bày rõ ràng, có lập luận/căn cứ và ký hiệu toán học phù hợp.</li><li>Hoàn thành đúng yêu cầu, biết tự kiểm tra và tiếp thu góp ý.</li>${d.vocab.length?'<li>Sử dụng đúng ít nhất một thuật ngữ Toán học Anh – Việt khi hoạt động yêu cầu.</li>':''}</ul><b>e) Tổ chức thực hiện:</b><p>- <b>Bước 1. Chuyển giao nhiệm vụ:</b> Giáo viên nêu yêu cầu, giao nhiệm vụ và tiêu chí sản phẩm; dùng câu lệnh tiếng Anh ngắn khi phù hợp.</p><p>- <b>Bước 2. Thực hiện nhiệm vụ:</b> Học sinh làm việc cá nhân/nhóm; giáo viên quan sát, hỗ trợ và kiểm tra tiến độ.</p><p>- <b>Bước 3. Báo cáo, thảo luận:</b> Học sinh trình bày kết quả; bạn học nhận xét, đối chiếu và bổ sung.</p><p>- <b>Bước 4. Kết luận, nhận định:</b> Giáo viên chuẩn hóa kiến thức, nhận xét mức độ đạt mục tiêu và giao nhiệm vụ tiếp theo.</p><p><b>Minh chứng đánh giá:</b> Phiếu học tập/bài làm, phần trình bày miệng, câu trả lời khi thảo luận hoặc kết quả tự kiểm tra của học sinh.</p>`).join('')}`).join('')}<h4>* HƯỚNG DẪN VỀ NHÀ</h4><p>- Ôn lại kiến thức trọng tâm và các thuật ngữ tiếng Anh của bài: ${d.vocab.map(v=>typeof v==='string'?v:(v.en||'')).filter(Boolean).join(', ')||'theo bảng thuật ngữ đã học'}.</p><p>- Hoàn thành bài tập trong SGK và phiếu học tập; chuẩn bị bài tiếp theo.</p>`}</div><div class="plan-actions"><button class="btn primary" onclick="window.print()">▣ In / Lưu PDF</button><button class="btn pale" onclick="downloadPlanDoc()">↓ KHBD (Word .doc)</button><button class="btn pale" onclick="downloadWorksheetDoc()">↓ Phiếu bài tập (Word .doc)</button><button class="btn pale" onclick="toast('Đã lưu bản xem trước trong phiên làm việc này.')">Lưu bài</button></div><p class="muted plan-disclaimer">Lưu ý: Nội dung mục tiêu, tiết/tuần, năng lực số và AI được lấy từ PPCT khi đối chiếu được; từ vựng lấy theo liên kết bài trong tài liệu hướng dẫn. Các ví dụ, bài tập và lời giải cụ thể từ SGK chưa được tự động trích xuất, vì vậy giáo viên cần bổ sung/đối chiếu SGK trước khi sử dụng chính thức.</p></section>`}
 function setPlanTab(t){planTab=t;$('#lessonPlanOutput').innerHTML=renderGeneratedPlan(generatedPlan);bindPlanOutput()}
 function bindPlanOutput(){}
-function downloadPlanDoc(){const el=$('#planDocument');if(!el)return;downloadHtmlDoc('KHBD_Toan_'+generatedPlan.g+'_Bai_'+generatedPlan.n,el.innerHTML)}
-function downloadWorksheetDoc(){if(!generatedPlan)return;const old=planTab;planTab='worksheet';const html=renderGeneratedPlan(generatedPlan);planTab=old;const m=html.match(/<div class="plan-document" id="planDocument">([\s\S]*?)<\/div><div class="plan-actions">/);downloadHtmlDoc('Phieu_bai_tap_Toan_'+generatedPlan.g+'_Bai_'+generatedPlan.n,m?m[1]:html)}
-function downloadHtmlDoc(name,content){const blob=new Blob([`<html><head><meta charset="utf-8"><style>body{font-family:"Times New Roman";font-size:13pt;line-height:1.45;margin:2cm}h2,h3{text-align:center}h4{color:#245ca8}table{border-collapse:collapse;width:100%}td,th{border:1px solid #777;padding:6px}</style></head><body>${content}</body></html>`],{type:'application/msword'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.doc';a.click();URL.revokeObjectURL(a.href)}
+function downloadPlanDoc(){const el=$('#planDocument');if(!el)return;downloadHtmlDocx('KHBD_Toan_'+generatedPlan.g+'_'+generatedPlan.code,el.innerHTML)}
+function downloadWorksheetDoc(){if(!generatedPlan)return;const old=planTab;planTab='worksheet';const html=renderGeneratedPlan(generatedPlan);planTab=old;const m=html.match(/<div class="plan-document" id="planDocument">([\s\S]*?)<\/div><div class="plan-actions">/);downloadHtmlDocx('Phieu_bai_tap_Toan_'+generatedPlan.g+'_'+generatedPlan.code,m?m[1]:html)}
+function xesc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function xrun(t,o={}){const v=xesc(t);return v?'<w:r><w:rPr>'+(o.bold?'<w:b/>':'')+(o.italic?'<w:i/>':'')+'<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">'+v+'</w:t></w:r>':''}
+function xinline(n,o={}){if(n.nodeType===3)return xrun(n.nodeValue,o);if(n.nodeType!==1)return '';const t=n.tagName.toLowerCase();if(t==='br')return '<w:r><w:br/></w:r>';const z={bold:o.bold||t==='b'||t==='strong',italic:o.italic||t==='i'||t==='em'};return Array.from(n.childNodes).map(c=>xinline(c,z)).join('')}
+function xpara(n){const t=n.tagName.toLowerCase(),style=t==='h2'?'Heading1':t==='h3'?'Heading2':t==='h4'?'Heading3':null,align=(t==='h2'||t==='h3')?'<w:jc w:val="center"/>':'',pageBreak=n.classList?.contains('plan-period-heading')?'<w:pageBreakBefore/>':'';return '<w:p><w:pPr>'+(style?'<w:pStyle w:val="'+style+'"/>':'')+pageBreak+align+'<w:spacing w:after="100" w:line="360"/></w:pPr>'+Array.from(n.childNodes).map(c=>xinline(c,{})).join('')+'</w:p>'}
+function xtable(n){const trs=Array.from(n.querySelectorAll('tr')),colCount=Math.max(1,...trs.map(r=>r.children.length)),grid='<w:tblGrid>'+Array.from({length:colCount},()=>'<w:gridCol w:w="3000"/>').join('')+'</w:tblGrid>',rows=trs.map(r=>'<w:tr>'+Array.from(r.children).map(c=>'<w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/><w:tcBorders><w:top w:val="single" w:sz="4"/><w:left w:val="single" w:sz="4"/><w:bottom w:val="single" w:sz="4"/><w:right w:val="single" w:sz="4"/></w:tcBorders></w:tcPr><w:p>'+Array.from(c.childNodes).map(x=>xinline(x,{bold:c.tagName.toLowerCase()==='th'})).join('')+'</w:p></w:tc>').join('')+'</w:tr>').join('');return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders><w:top w:val="single" w:sz="4"/><w:left w:val="single" w:sz="4"/><w:bottom w:val="single" w:sz="4"/><w:right w:val="single" w:sz="4"/><w:insideH w:val="single" w:sz="4"/><w:insideV w:val="single" w:sz="4"/></w:tblBorders></w:tblPr>'+grid+rows+'</w:tbl>'}
+function xblocks(root){let out='';for(const n of Array.from(root.childNodes)){if(n.nodeType===3){if(n.nodeValue.trim())out+='<w:p>'+xrun(n.nodeValue)+'</w:p>';continue}if(n.nodeType!==1)continue;const t=n.tagName.toLowerCase();if(t==='table')out+=xtable(n);else if(t==='ul'||t==='ol'){for(const li of Array.from(n.children))out+=xpara(li)}else if(t==='div'||t==='section'||t==='article'){out+=xblocks(n)}else if(t==='br')out+='<w:p/>';else out+=xpara(n)}return out}
+function xcrc(b){let c=0xffffffff;for(const v of b){c^=v;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0}
+function xzip(files){const e=new TextEncoder(),local=[],central=[];let off=0;for(const f of files){const nm=e.encode(f.name),d=e.encode(f.data),crc=xcrc(d),l=new Uint8Array(30+nm.length+d.length),v=new DataView(l.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,crc,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,nm.length,true);l.set(nm,30);l.set(d,30+nm.length);local.push(l);const c=new Uint8Array(46+nm.length),q=new DataView(c.buffer);q.setUint32(0,0x02014b50,true);q.setUint16(4,20,true);q.setUint16(6,20,true);q.setUint32(16,crc,true);q.setUint32(20,d.length,true);q.setUint32(24,d.length,true);q.setUint16(28,nm.length,true);q.setUint32(42,off,true);c.set(nm,46);central.push(c);off+=l.length}const cs=central.reduce((a,b)=>a+b.length,0),end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,cs,true);v.setUint32(16,off,true);return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function downloadHtmlDocx(name,content){try{const root=new DOMParser().parseFromString('<div>'+content+'</div>','text/html').body.firstElementChild;const xml='<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+xblocks(root)+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>';const styles='<?xml version="1.0" encoding="UTF-8"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="26"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>';const files=[{name:'[Content_Types].xml',data:'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},{name:'_rels/.rels',data:'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},{name:'word/document.xml',data:xml},{name:'word/styles.xml',data:styles},{name:'word/_rels/document.xml.rels',data:'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>'}];const blob=xzip(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name+'.docx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Đã tạo tệp Word .docx có thể chỉnh sửa.')}catch(err){console.error(err);toast('Lỗi xuất .docx: '+(err.message||'không xác định'))}}
 let pptState={tab:'design',step:1,grade:6,chapter:0,lesson:1,topic:'',source:'',goal:'',template:'modern',language:'bi',count:8,teacher:'',slides:[],saved:[]};
 const pptTemplates=[['modern','MathBridge hiện đại','Xanh navy – vàng, bố cục rõ ràng'],['minimal','Tối giản','Nền sáng, ít chữ, tập trung kiến thức'],['colorful','Sinh động','Màu sắc tươi sáng, phù hợp học sinh'],['academic','Học thuật','Trang trọng, phù hợp chuyên đề'],['geometry','Hình học','Lưới, hình khối và sơ đồ'],['dark','Dark Studio','Nền tối, tương phản cao']];
 function slides(){return `<section class="page-banner"><div><h2>PowerPoint Studio</h2><p>Thiết kế bài giảng PowerPoint song ngữ từ kế hoạch bài dạy: 6 bước, 6 bộ template MathBridge, xuất .pptx chỉnh sửa được.</p></div><button class="btn gold-btn" onclick="render('lessonplan')">＋ Thiết kế kế hoạch bài dạy</button></section><div class="ppt-shell"><div class="ppt-tabs"><button class="${pptState.tab==='design'?'active':''}" onclick="pptTab('design')">Thiết kế bài giảng</button><button class="${pptState.tab==='lessons'?'active':''}" onclick="pptTab('lessons')">My Lessons</button><button class="${pptState.tab==='guide'?'active':''}" onclick="pptTab('guide')">Hướng dẫn</button><span class="ai-ready">✨ Studio sẵn sàng</span></div>${pptState.tab==='design'?pptDesign():pptState.tab==='lessons'?pptLessons():pptGuide()}</div>`}
@@ -235,11 +557,11 @@ function pptTab(t){pptState.tab=t;render('slides')}
 function pptGo(n){pptState.step=n;render('slides')}
 function pptChangeGrade(g){pptState.grade=Number(g);pptState.chapter=0;pptState.lesson=DATA.grades[g].chapters[0].lessons[0].number;render('slides')}
 function pptChangeChapter(i){pptState.chapter=Number(i);pptState.lesson=DATA.grades[pptState.grade].chapters[pptState.chapter].lessons[0].number;render('slides')}
-function pptAnalyze(){pptState.grade=Number($('#pptGrade').value);pptState.chapter=Number($('#pptChapter').value);pptState.lesson=Number($('#pptLesson').value);pptState.source=$('#pptSourceText').value.trim();const l=DATA.grades[pptState.grade].chapters[pptState.chapter].lessons.find(x=>x.number===pptState.lesson);pptState.topic=l.title;pptState.goal='Học sinh hiểu và vận dụng được nội dung '+l.title+'.';pptState.step=2;render('slides')}
+function pptAnalyze(){pptState.grade=Number($('#pptGrade').value);pptState.chapter=Number($('#pptChapter').value);pptState.lesson=Number($('#pptLesson').value);pptState.source=$('#pptSourceText').value.trim();const l=DATA.grades[pptState.grade].chapters[pptState.chapter].lessons.find(x=>x.number===pptState.lesson);pptState.topic=l.title;pptState.goal=pptState.source?'Giáo viên xác định mục tiêu cụ thể từ nội dung nguồn đã cung cấp.':'Học sinh hiểu và vận dụng được nội dung '+l.title+'.';pptState.key=pptState.source||'Khái niệm và tính chất\\nQuy tắc / phương pháp thực hiện\\nVí dụ minh họa và bài tập vận dụng';pptState.step=2;render('slides')}
 function pptSample(g,title){pptState.grade=g;pptState.topic=title;pptState.source='Bài giảng mẫu được tạo từ chủ đề do MathBridge gợi ý.';pptState.goal='Học sinh nắm được kiến thức '+title+' và vận dụng giải bài tập.';pptState.step=2;pptState.tab='design';render('slides')}
 function pptSaveAnalysis(){pptState.goal=$('#pptGoal').value;pptState.key=$('#pptKey').value;pptState.notes=$('#pptNotes').value;pptState.step=3;render('slides')}
 function pptChooseTemplate(t){pptState.template=t;render('slides')}
-function pptBuildScript(){pptState.topic=$('#pptTitle').value||pptState.topic;pptState.count=Number($('#pptCount').value);pptState.language=$('#pptLang').value;pptState.teacher=$('#pptTeacher').value;const key=(pptState.key||'Khái niệm và tính chất\nQuy tắc / phương pháp\nVí dụ minh họa và bài tập').split('\n').filter(Boolean);const base=[['Mở đầu',`BÀI HỌC: ${pptState.topic}\nToán ${pptState.grade} · Trường THCS Tân Thành\n${pptState.teacher}`,'Welcome to our mathematics lesson.'],['Mục tiêu bài học',pptState.goal||'Hiểu kiến thức trọng tâm và vận dụng vào bài tập.','Learning objectives: understand and apply the key ideas.'],['Khởi động','Tình huống thực tiễn / câu hỏi gợi mở\nKết nối kiến thức đã biết với nội dung mới.','Warm-up: explore a real-life question.'],['Kiến thức trọng tâm',key.join('\n'),'Key mathematical concepts and properties.'],['Ví dụ minh họa','Ví dụ mẫu\nPhân tích cách giải từng bước\nKiểm tra kết quả.','Worked example: explain the solution step by step.'],['Luyện tập','Bài tập cá nhân / cặp đôi\nTrao đổi cách làm và nhận xét kết quả.','Practice: solve and discuss your answers.'],['Vận dụng','Bài toán gắn với thực tiễn\nTrình bày phương án và giải thích.','Application: use mathematics in context.'],['Củng cố – đánh giá','Điều em đã học\nCâu hỏi kiểm tra nhanh\nNhiệm vụ về nhà.','Review, quick check and homework.']];pptState.slides=Array.from({length:pptState.count},(_,i)=>{const x=base[i]||['Mở rộng và khám phá','Nhiệm vụ mở rộng / thử thách\nThảo luận và trình bày kết quả.','Extension task and reflection.'];return {title:x[0],body:x[1],en:x[2]}});pptState.step=4;render('slides')}
+function pptBuildScript(){pptState.topic=$('#pptTitle').value||pptState.topic;pptState.count=Number($('#pptCount').value);pptState.language=$('#pptLang').value;pptState.teacher=$('#pptTeacher').value;const key=(pptState.key||pptState.source||'Khái niệm và tính chất\nQuy tắc / phương pháp\nVí dụ minh họa và bài tập').split(/\n+/).map(x=>x.trim()).filter(Boolean);const base=[['Mở đầu',`BÀI HỌC: ${pptState.topic}\nToán ${pptState.grade} · Trường THCS Tân Thành\n${pptState.teacher}`,'Welcome to our mathematics lesson.'],['Mục tiêu bài học',pptState.goal||'Hiểu kiến thức trọng tâm và vận dụng vào bài tập.','Learning objectives: understand and apply the key ideas.'],['Khởi động','Tình huống thực tiễn / câu hỏi gợi mở\nKết nối kiến thức đã biết với nội dung mới.','Warm-up: explore a real-life question.'],['Kiến thức trọng tâm',key.join('\n'),'Key mathematical concepts and properties.'],['Ví dụ minh họa','Ví dụ mẫu\nPhân tích cách giải từng bước\nKiểm tra kết quả.','Worked example: explain the solution step by step.'],['Luyện tập','Bài tập cá nhân / cặp đôi\nTrao đổi cách làm và nhận xét kết quả.','Practice: solve and discuss your answers.'],['Vận dụng','Bài toán gắn với thực tiễn\nTrình bày phương án và giải thích.','Application: use mathematics in context.'],['Củng cố – đánh giá','Điều em đã học\nCâu hỏi kiểm tra nhanh\nNhiệm vụ về nhà.','Review, quick check and homework.']];pptState.slides=Array.from({length:pptState.count},(_,i)=>{const x=base[i]||['Mở rộng và khám phá','Nhiệm vụ mở rộng / thử thách\nThảo luận và trình bày kết quả.','Extension task and reflection.'];return {title:x[0],body:x[1],en:x[2]}});pptState.step=4;render('slides')}
 function pptEditSlide(i){const s=pptState.slides[i],title=prompt('Tiêu đề slide',s.title);if(title===null)return;const body=prompt('Nội dung slide',s.body);if(body===null)return;s.title=title;s.body=body;render('slides')}
 function pptSaveLesson(){const a=JSON.parse(localStorage.getItem('mb_ppt_lessons')||'[]');a.unshift({...pptState,date:new Date().toISOString()});localStorage.setItem('mb_ppt_lessons',JSON.stringify(a.slice(0,40)));toast('Đã lưu bài giảng vào My Lessons trên trình duyệt này.')}
 function pptLoadLesson(i){const a=JSON.parse(localStorage.getItem('mb_ppt_lessons')||'[]');pptState={...a[i],tab:'design',step:6};render('slides')}
@@ -275,7 +597,18 @@ function openLibrarySample(i){const x=sampleLessons[libraryGrade][i];librarySele
 
 function globalSearch(){const q=$('#globalSearch').value.trim();if(!q)return;render('dictionary');$('#dictSearch').value=q;activeDictGrade=$('#gradeFilter').value;renderDict()}
 function bindDynamic(){
+if(currentView==='about'){const saved=localStorage.getItem('mathbridge_about_feedback')||'';const match=saved.match(/Nội dung góp ý:\n([\s\S]*)$/);if(match&&$('#aboutFeedback'))$('#aboutFeedback').value=match[1];$('#saveAboutFeedback')?.addEventListener('click',saveAboutFeedback);$('#downloadAboutFeedback')?.addEventListener('click',downloadAboutFeedback);}
+if(currentView==='training'){
+ const saved=localStorage.getItem('mathbridge_training_activity');
+ if(saved){const match=saved.match(/Kế hoạch của giáo viên:\n([\s\S]*)$/);if(match&&$('#trainingTeacherPlan'))$('#trainingTeacherPlan').value=match[1];}
+ $('#trainingTopic')?.addEventListener('change',renderTrainingActivity);
+ $('#trainingLevel')?.addEventListener('change',renderTrainingActivity);
+ $('#trainingActivity')?.addEventListener('click',e=>{const b=e.target.closest('[data-training-speak]');if(b)(b.dataset.slow==='1'?speakSlow:speak)(b.dataset.trainingSpeak);});
+ $('#saveTraining')?.addEventListener('click',saveTrainingActivity);$('#downloadTraining')?.addEventListener('click',downloadTrainingActivity);renderTrainingActivity();
+}
+
 if(currentView==='worksheets'){wsBind()}
+if($('#markLessonDone')) $('#markLessonDone').onclick = () => saveLessonProgress(Number($('#markLessonDone').dataset.grade), Number($('#markLessonDone').dataset.lesson));
 if(currentView==='quiz'){if($('#iqGrade'))$('#iqGrade').onchange=e=>{iqGrade=Number(e.target.value);iqLesson=0;$('#iqLesson').innerHTML=iqLessons[iqGrade].map((x,i)=>`<option value="${i}">${i+1}. ${x}</option>`).join('')};if($('#iqLesson'))$('#iqLesson').onchange=e=>iqLesson=Number(e.target.value);if($('#iqStart'))$('#iqStart').onclick=()=>{iqQuestionIndex=0;iqScore=0;iqMakeVocab()};if($('#iqMathCheck'))$('#iqMathCheck').onclick=iqCheckMath;if($('#iqMathNew'))$('#iqMathNew').onclick=iqNewMath;if($('#iqMathAnswer'))$('#iqMathAnswer').onkeydown=e=>{if(e.key==='Enter')iqCheckMath()};document.querySelector('[data-speak-math]')?.addEventListener('click',()=>iqSpeak(iqMath?.eq||'Solve four x plus six equals fourteen',false));document.querySelector('[data-speak-math-slow]')?.addEventListener('click',()=>iqSpeak(iqMath?.eq||'Solve four x plus six equals fourteen',true));iqNewMath()}
 if(currentView==='lab'){if($('#labSelect'))$('#labSelect').onchange=e=>{labModel=Number(e.target.value);render('lab')};['A','B','C','R'].forEach(k=>{if($('#lab'+k))$('#lab'+k).oninput=updateLab});updateLab()}
 if(currentView==='slides'&&$('#pptSource'))$('#pptSource').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.type==='text/plain'||f.name.toLowerCase().endsWith('.txt')){pptState.source=await f.text();$('#pptSourceText').value=pptState.source;toast('Đã đọc tệp TXT.')}else{toast('Đã chọn tệp. Với PDF/DOCX/PPTX, vui lòng sao chép nội dung văn bản và dán vào ô nhập để phân tích ở phiên bản này.')}};
