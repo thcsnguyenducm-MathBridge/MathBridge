@@ -65,3 +65,12 @@ v12 hiện là nhánh nâng cấp và kiểm thử. Việc thêm PWA không đ�
 - Phạm vi kiểm tra: `node --check app.js`, parse JSON của dữ liệu/manifest, sự tồn tại của tệp lõi và icon, sự đồng bộ APP_SHELL với service worker, và sự hiện diện của bộ xuất DOCX.
 - Tại thời điểm rà soát, chưa nhận được workflow run cho commit mới; chưa thể đánh dấu CI là PASS. Cần xác nhận GitHub Actions đã bật và có run thành công.
 - Kiểm thử giao diện trên trình duyệt, mở tệp DOCX bằng Word/LibreOffice và deploy Preview HTTPS vẫn chưa thực hiện trong môi trường này.
+
+
+## 11. Cập nhật ngân hàng phiếu bài tập — 31/12/2026
+- Mở rộng bộ sinh câu hỏi tiếng Anh theo chủ đề PPCT, bổ sung nhóm nội dung: số thập phân/căn thức, bất đẳng thức, đường thẳng song song và định lí, điểm/đường thẳng/tia/đoạn thẳng, đối xứng, hằng đẳng thức, phân thức đại số, hình khối và tứ giác, cung tròn/hình quạt, thống kê/tần số, xác suất, lãi kép, dữ liệu dân số và hoạt động trải nghiệm số.
+- Bổ sung câu hỏi cho các bài luyện tập, ôn tập và kiểm tra; cập nhật nhãn tải giáo án/phiếu Word thành đúng định dạng .docx.
+- Kiểm thử trực tiếp hàm sinh phiếu trên toàn bộ 260 mục PPCT: 69 bài lớp 6, 68 bài lớp 7, 61 bài lớp 8, 62 bài lớp 9. Mỗi mục sinh được 8 câu, có câu hỏi, đáp án và giải thích; không còn mục nào rơi vào nhánh “chưa có ngân hàng câu hỏi” trong phép thử này.
+- Đã bổ sung kiểm tra độ phủ chủ đề PPCT vào scripts/quality-check.mjs. GitHub Actions run #29 (52879772589) hoàn tất SUCCESS: cú pháp JavaScript, JSON, cấu trúc tệp và kiểm tra độ phủ đều đạt.
+- Phạm vi xác nhận: đây là câu hỏi tiếng Anh do MathBridge tạo theo chủ đề và PPCT, không phải bài tập được trích nguyên văn từ SGK. Giáo viên cần duyệt nội dung/đáp án trước khi giao học sinh.
+- Chưa xác nhận giáo án cho toàn bộ bài đạt yêu cầu SGK. Mẫu KHBD-ĐS9 CHƯƠNG III của giáo viên đã được dùng làm chuẩn cấu trúc; cần có bản SGK/SGV đầy đủ lớp 6–9 để biên soạn hoạt động, ví dụ và bài tập theo đúng nguồn, không tự nhận nội dung sinh tự động là bài tập SGK.
