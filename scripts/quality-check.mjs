@@ -21,7 +21,7 @@ const vocabulary = JSON.parse(fs.readFileSync('data/vocabulary_by_lesson.json', 
 const sgkSources = JSON.parse(fs.readFileSync('data/sgk_sources.json', 'utf8'));
 if (sgkSources.books?.length !== 8 || sgkSources.books.some(book => !book.reader_url || !book.grade || !book.volume)) { console.error('Online textbook source registry is incomplete.'); process.exit(1); }
 
-for (const file of ['/styles.css', '/app.js', '/manifest.webmanifest', '/assets/pwa-icon.svg', '/data/content.json', '/data/ppct_2026_2027.json', '/data/vocabulary_by_lesson.json']) {
+for (const file of ['/styles.css', '/app.js', '/manifest.webmanifest', '/assets/pwa-icon.svg', '/data/content.json', '/data/ppct_2026_2027.json', '/data/vocabulary_by_lesson.json', '/data/sgk_sources.json']) {
   if (!sw.includes(file)) {
     console.error('Service worker shell is missing:', file);
     process.exit(1);
