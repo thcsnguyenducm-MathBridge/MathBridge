@@ -74,3 +74,13 @@ v12 hiện là nhánh nâng cấp và kiểm thử. Việc thêm PWA không đ�
 - Đã bổ sung kiểm tra độ phủ chủ đề PPCT vào scripts/quality-check.mjs. GitHub Actions run #29 (52879772589) hoàn tất SUCCESS: cú pháp JavaScript, JSON, cấu trúc tệp và kiểm tra độ phủ đều đạt.
 - Phạm vi xác nhận: đây là câu hỏi tiếng Anh do MathBridge tạo theo chủ đề và PPCT, không phải bài tập được trích nguyên văn từ SGK. Giáo viên cần duyệt nội dung/đáp án trước khi giao học sinh.
 - Chưa xác nhận giáo án cho toàn bộ bài đạt yêu cầu SGK. Mẫu KHBD-ĐS9 CHƯƠNG III của giáo viên đã được dùng làm chuẩn cấu trúc; cần có bản SGK/SGV đầy đủ lớp 6–9 để biên soạn hoạt động, ví dụ và bài tập theo đúng nguồn, không tự nhận nội dung sinh tự động là bài tập SGK.
+
+
+## 12. Tích hợp nguồn SGK trực tuyến — 31/12/2026
+- Đã tra cứu và lập danh mục 08 đầu sách Toán 6, 7, 8, 9 (mỗi khối tập 1 và tập 2) thuộc bộ Kết nối tri thức với cuộc sống.
+- Đã thêm `data/sgk_sources.json` vào repository, ghi rõ tên sách, khối, tập, nhà xuất bản, đường dẫn trình đọc và tình trạng xác minh.
+- Đã sửa ứng dụng để tải danh mục nguồn và hiển thị các liên kết tại mục “Nguồn và hướng dẫn”.
+- Đã cập nhật service worker lên `v12-shell-21` để cache danh mục nguồn, đồng thời bổ sung quality-check xác nhận tệp dữ liệu có đủ 08 đầu sách và được đưa vào app shell.
+- Nguồn đọc chính thức NXB/Hành trang số được ưu tiên. Một số đầu sách có thể yêu cầu tài khoản hoặc mã kích hoạt. Đường dẫn PDF từ thư viện bên thứ ba chỉ là nguồn dự phòng, không được xem là giấy phép tái phân phối.
+- Các trình đọc OLM đã mở và xác nhận mục lục/nội dung Toán 7 tập 1, Toán 7 tập 2, Toán 8 tập 2, Toán 9 tập 1 và Toán 9 tập 2. Toán 6 tập 1 và Toán 8 tập 1 có bản PDF dự phòng nhận diện đúng bìa sách; Toán 6 tập 2 có danh mục Kho học liệu số dẫn tới Hành trang số.
+- Việc có đường dẫn nguồn chưa đồng nghĩa đã hoàn thành biên soạn KHBD. Bước tiếp theo là khai thác từng bài, đối chiếu PPCT 2026–2027, xây dựng nhiệm vụ, câu hỏi gợi mở, sản phẩm, tiêu chí đánh giá và trích dẫn bài/trang; không sao chép nguyên văn sách có bản quyền.
