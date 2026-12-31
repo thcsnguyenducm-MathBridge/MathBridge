@@ -444,6 +444,34 @@ function wsMakeQuestions(){
    else if(variant===2){question=`A rectangle has length ${n+2} cm and width ${n} cm. Find its area.`;ans=`${n*(n+2)} cm²`;explain='Area = length × width.';add(question,ans,explain,'application')}
    else{question='True or false: the interior angles of a triangle sum to 180°.';ans='True.';explain='This is the angle-sum property of a triangle.';add(question,ans,explain,'true-false')}
   }
+
+  else if(/cách ghi số|quy tắc dấu ngoặc|số la mã|giá trị chữ số|place value|roman numeral|bracket/i.test(topic)){
+   const n=12+i*7;
+   if(variant===0){question=`Write ${n} in Roman numerals.`;ans=n===12?'XII':n===19?'XIX':n===26?'XXVI':n===33?'XXXIII':String(n);explain='Use the Roman numeral symbols I, V and X according to their place values.';add(question,ans,explain,'short')}
+   else if(variant===1){question=`What is the value of the digit 3 in ${n*100+3*10+2}?`;ans='30';explain='The digit 3 is in the tens place, so its value is 30.';add(question,ans,explain,'short')}
+   else if(variant===2){question=`Evaluate: ${n} − (${n-4} + 2).`;ans=2;explain=`First calculate inside the brackets: ${n-4} + 2 = ${n-2}; then subtract to get 2.`;add(question,ans,explain,'solve')}
+   else{question=`True or false: brackets are evaluated before addition or subtraction outside the brackets.`;ans='True.';explain='The order of operations requires evaluating brackets first.';add(question,ans,explain,'true-false')}
+  }
+  else if(/lãi kép|compound interest/i.test(topic)){
+   const principal=100*(2+i%5),rate=10,years=2;
+   if(variant===0){question=`An investment of ${principal} dollars earns 10% compound interest per year. Find its value after 2 years.`;ans=`${(principal*1.1*1.1).toFixed(2)} dollars`;explain=`A = P(1+r)^n = ${principal} × 1.1² = ${(principal*1.21).toFixed(2)}.`;add(question,ans,explain,'application')}
+   else if(variant===1){question='What does compound interest mean?';ans='Interest is calculated on the initial principal and accumulated interest.';explain='Each period, interest is added to the balance before the next period.';add(question,ans,explain,'explain')}
+   else if(variant===2){question='True or false: with positive interest, compound interest earns interest on previous interest.';ans='True.';explain='Previously earned interest becomes part of the new principal.';add(question,ans,explain,'true-false')}
+   else{question='Complete the compound-interest formula: A = P(1 + r)__.';ans='ⁿ';explain='The exponent n represents the number of compounding periods.';add(question,ans,explain,'fill-in')}
+  }
+  else if(/dân số|population|cơ cấu dân số/i.test(topic)){
+   const total=1000+i*100,part=40+i%5*5;
+   if(variant===0){question=`A town has ${total} residents. ${part}% are under 18. How many residents are under 18?`;ans=total*part/100;explain=`${part}% of ${total} = ${total} × ${part}/100 = ${total*part/100}.`;add(question,ans,explain,'application')}
+   else if(variant===1){question='What is meant by the population structure of a place?';ans='The distribution of its population by characteristics such as age or sex.';explain='Population structure describes how a population is composed.';add(question,ans,explain,'explain')}
+   else if(variant===2){question=`If ${part}% of a population is in one age group, what percentage is in all other groups combined?`;ans=`${100-part}%`;explain=`100% − ${part}% = ${100-part}%.`;add(question,ans,explain,'short')}
+   else{question='True or false: the percentages of all age groups in a complete population structure add up to 100%.';ans='True.';explain='The groups together represent the whole population.';add(question,ans,explain,'true-false')}
+  }
+  else if(/geogebra|phần mềm|excel|vòng quay may mắn|hộp quà|chân đế lịch|thí nghiệm ngẫu nhiên|pha chế dung dịch|nồng độ|chiều cao và xác định khoảng cách|gen trội/i.test(topic)){
+   if(variant===0){question='Describe the mathematical information you would enter into a spreadsheet or geometry software to investigate this task.';ans='Identify the variables, known values, units and the relationship to be investigated.';explain='A clear model requires named variables, known data and the mathematical relationship.';add(question,ans,explain,'explain')}
+   else if(variant===1){question='Which should you do before accepting a result produced by software?';ans='Check it using mathematical reasoning or another reliable method.';explain='A digital tool supports investigation; the learner must verify the result.';add(question,ans,explain,'multiple-choice')}
+   else if(variant===2){question='True or false: a diagram or spreadsheet can help organize data and test a mathematical conjecture.';ans='True.';explain='Digital tools can support visualization and data analysis.';add(question,ans,explain,'true-false')}
+   else{question='State one piece of evidence you would include when presenting the result of a digital mathematics investigation.';ans='A labelled diagram, data table, calculation or screenshot with an explanation.';explain='Evidence should make the method and conclusion verifiable.';add(question,ans,explain,'short')}
+  }
   else{return {topic,questions:[],unsupported:true,message:'This lesson does not yet have a verified question bank. Please provide or approve source exercises before generating questions.'}}
  }
  return {topic,questions:q};
