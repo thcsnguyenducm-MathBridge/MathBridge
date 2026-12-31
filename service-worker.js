@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'mathbridge-tan-thanh-';
-const CACHE_VERSION = 'v12-shell-20';
+const CACHE_VERSION = 'v12-shell-21';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const APP_SHELL = [
   '/',
@@ -10,7 +10,8 @@ const APP_SHELL = [
   '/assets/pwa-icon.svg',
   '/data/content.json',
   '/data/ppct_2026_2027.json',
-  '/data/vocabulary_by_lesson.json'
+  '/data/vocabulary_by_lesson.json',
+  '/data/sgk_sources.json'
 ];
 
 self.addEventListener('install', event => {
