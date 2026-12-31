@@ -1848,7 +1848,7 @@
               "term": "midpoint of a line segment",
               "vi": "trung điểm của một đoạn thẳng",
               "ipa": "",
-              "example": ""
+              "example": "M is the midpoint of segment AB if M lies between A and B and MA = MB."
             }
           ],
           "vocabulary_count": 3
@@ -2122,7 +2122,7 @@
               "term": "scale",
               "vi": "thang đo",
               "ipa": "",
-              "example": "The scale increases by 2 each step."
+              "example": "The scale of the vertical axis is 1 unit per grid interval."
             },
             {
               "term": "vertical axis",
@@ -5628,7 +5628,7 @@
               "term": "scale",
               "vi": "tỷ lệ",
               "ipa": "",
-              "example": ""
+              "example": "The scale of the vertical axis is 1 unit per grid interval."
             },
             {
               "term": "slope / steepness",
@@ -5942,7 +5942,7 @@
               "term": "axis (plural: axes)",
               "vi": "trục toạ độ",
               "ipa": "",
-              "example": ""
+              "example": "The x-axis and y-axis are the coordinate axes."
             },
             {
               "term": "coordinate plane / Cartesian plane",
@@ -5960,7 +5960,7 @@
               "term": "dependent variable",
               "vi": "biến phụ thuộc",
               "ipa": "",
-              "example": ""
+              "example": "In y = 2x + 1, y is the dependent variable."
             },
             {
               "term": "function",
@@ -5978,7 +5978,7 @@
               "term": "independent variable",
               "vi": "biến độc lập",
               "ipa": "",
-              "example": ""
+              "example": "In y = 2x + 1, x is the independent variable."
             },
             {
               "term": "origin",
@@ -6046,7 +6046,7 @@
               "term": "straight line",
               "vi": "đường thẳng",
               "ipa": "",
-              "example": ""
+              "example": "The graph of a linear function is a straight line."
             },
             {
               "term": "𝑥-intercept",

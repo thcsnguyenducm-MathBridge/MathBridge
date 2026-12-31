@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "title": "Nguồn SGK Toán 6–9 – Kết nối tri thức với cuộc sống",
+  "policy": "Ưu tiên nền tảng số chính thức của Nhà xuất bản Giáo dục Việt Nam và Kho học liệu số giáo dục. Dùng để đối chiếu mục lục, yêu cầu cần đạt, ví dụ và bài tập; không sao chép nguyên văn số lượng lớn. Giáo án cần diễn giải, ghi rõ bài/trang và tách nội dung do MathBridge biên soạn.",
+  "books": [
+    {
+      "grade": 6,
+      "volume": 1,
+      "title": "Toán 6 – Tập một",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "reader_url": "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-toan-tap-1.4491546839",
+      "alternate_url": "https://sachgiaokhoa.online/uploads/category/toan-6-tap-1_swSSYteQpR_19d4179ec14a0aeabe9a8a2123506828.pdf",
+      "verified": "PDF title page xác nhận đúng tên sách, bộ sách và tập."
+    },
+    {
+      "grade": 6,
+      "volume": 2,
+      "title": "Toán 6 – Tập hai",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "reader_url": "https://hanhtrangso.nxbgd.vn/sach-dien-tu/toan-6-tap-hai-10742",
+      "catalog_url": "https://elearning.stid.gov.vn/Toan-6-Tap-hai-Ket-noi-tri-thuc-voi-cuoc-song-l50892.html",
+      "verified": "Kho học liệu số giáo dục ghi rõ đầu sách, lớp, môn và NXB; liên kết Hành trang số."
+    },
+    {
+      "grade": 7,
+      "volume": 1,
+      "title": "Toán 7 – Tập một",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "reader_url": "https://sgk.olm.vn/thu-vien-so/doc-sach/shs-toan-tap-1.4491569926",
+      "catalog_url": "https://elearning.stid.gov.vn/Toan-7-Tap-1-Ket-noi-tri-thuc-voi-cuoc-song-l50772.html",
+      "verified": "Đã mở được trình đọc SGK số, mục lục và nội dung bài học."
+    },
+    {
+      "grade": 7,
+      "volume": 2,
+      "title": "Toán 7 – Tập hai",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "reader_url": "https://sgk.olm.vn/thu-vien-so/doc-sach/shs-toan-tap-2.4491580392",
+      "verified": "Đã mở được trình đọc SGK số, mục lục và nội dung bài học."
+    },
+    {
+      "grade": 8,
+      "volume": 1,
+      "title": "Toán 8 – Tập một",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "reader_url": "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-toan-tap-1.4491608918",
+      "alternate_url": "https://thuvienhoclieu.com/wp-content/uploads/2023/02/thuvienhoclieu.com-SGK-Toan-8-KNTT-tap-1.pdf",
+      "verified": "PDF bìa xác nhận đúng Toán 8 tập một, Kết nối tri thức với cuộc sống."
+    },
+    {
+      "grade": 8,
+      "volume": 2,
+      "title": "Toán 8 – Tập hai",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "reader_url": "https://partner.olm.vn/thu-vien-so/doc-sach/sach.4491609954.4491609954",
+      "verified": "Đã mở được trình đọc SGK số, mục lục và nội dung bài học."
+    },
+    {
+      "grade": 9,
+      "volume": 1,
+      "title": "Toán 9 – Tập một",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "reader_url": "https://sgk.olm.vn/thu-vien-so/doc-sach/shs-toan-tap-1.4491668113",
+      "verified": "Đã mở được trình đọc SGK số, mục lục và nội dung bài học."
+    },
+    {
+      "grade": 9,
+      "volume": 2,
+      "title": "Toán 9 – Tập hai",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "reader_url": "https://sgk.olm.vn/thu-vien-so/doc-sach/shs-toan-tap-2.4491669493",
+      "verified": "Đã mở được trình đọc SGK số, mục lục và nội dung bài học."
+    }
+  ],
+  "notes": [
+    "Một số trang đọc chính thức có thể yêu cầu đăng nhập hoặc mã kích hoạt bản quyền.",
+    "Bản PDF bên thứ ba chỉ là đường dẫn dự phòng để đối chiếu khi quyền truy cập hợp lệ; ưu tiên nguồn của NXB.",
+    "Chưa xác nhận được Toán 6 tập một và Toán 8 tập một qua trình đọc OLM; đã ghi đường dẫn chính thức NXB và PDF thay thế."
+  ]
+}

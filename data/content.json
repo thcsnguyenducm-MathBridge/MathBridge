@@ -15198,18 +15198,29 @@
     {
       "term": "linear equation",
       "vi": "phương trình bậc nhất",
-      "example": "Solve the linear equation in one variable.",
+      "example": "The equation 2x + 3y = 6 is a linear equation in two variables.",
       "grade": 9,
       "ipa": "",
-      "lessons": []
+      "lessons": [
+        {
+          "number": 1,
+          "title": "LINEAR EQUATIONS AND SYSTEMS OF LINEAR EQUATIONS IN TWO VARIABLES"
+        }
+      ],
+      "note": "Linked to the Grade 9 source lesson on linear equations in two variables; use the full term when teaching this topic."
     },
     {
       "term": "square root",
       "vi": "căn bậc hai",
-      "example": "The principal square root of 9 is 3.",
+      "example": "The principal square root of 25 is 5.",
       "grade": 9,
       "ipa": "",
-      "lessons": []
+      "lessons": [
+        {
+          "number": 7,
+          "title": "SQUARE ROOTS AND SQUARE ROOT EXPRESSIONS"
+        }
+      ]
     }
   ],
   "classroom_english": [

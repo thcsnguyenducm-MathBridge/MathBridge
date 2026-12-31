@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "MathBridge Tân Thành",
+  "short_name": "MathBridge",
+  "description": "Không gian học Toán bằng tiếng Anh cho học sinh lớp 6–9 và công cụ hỗ trợ giáo viên.",
+  "lang": "vi",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6fc",
+  "theme_color": "#111b46",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "/assets/logo-thcs-tan-thanh.png", "sizes": "188x188", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/assets/pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}
