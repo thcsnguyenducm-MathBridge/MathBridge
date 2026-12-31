@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const required = [
   'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'service-worker.js', 'assets/pwa-icon.svg', 'assets/logo-thcs-tan-thanh.png',
-  'data/content.json', 'data/ppct_2026_2027.json', 'data/vocabulary_by_lesson.json'
+  'data/content.json', 'data/ppct_2026_2027.json', 'data/vocabulary_by_lesson.json', 'data/sgk_sources.json'
 ];
 const missing = required.filter(file => !fs.existsSync(file));
 if (missing.length) {
@@ -18,6 +18,8 @@ const app = fs.readFileSync('app.js', 'utf8');
 const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
 const content = JSON.parse(fs.readFileSync('data/content.json', 'utf8'));
 const vocabulary = JSON.parse(fs.readFileSync('data/vocabulary_by_lesson.json', 'utf8'));
+const sgkSources = JSON.parse(fs.readFileSync('data/sgk_sources.json', 'utf8'));
+if (sgkSources.books?.length !== 8 || sgkSources.books.some(book => !book.reader_url || !book.grade || !book.volume)) { console.error('Online textbook source registry is incomplete.'); process.exit(1); }
 
 for (const file of ['/styles.css', '/app.js', '/manifest.webmanifest', '/assets/pwa-icon.svg', '/data/content.json', '/data/ppct_2026_2027.json', '/data/vocabulary_by_lesson.json']) {
   if (!sw.includes(file)) {
