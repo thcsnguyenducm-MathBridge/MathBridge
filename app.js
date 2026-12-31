@@ -437,7 +437,7 @@ function wsMakeQuestions(){
    else if(variant===2){question='True or false: an impossible event has probability 0.';ans='True.';explain='An impossible event never occurs.';add(question,ans,explain,'true-false')}
    else{question='A fair die is rolled. Find the probability of getting a number greater than 4.';ans='1/3';explain='The favourable outcomes are 5 and 6, so the probability is 2/6 = 1/3.';add(question,ans,explain,'application')}
   }
-  else if(/luyện tập chung|ôn tập|kiểm tra|review|revision|practice/i.test(topic)){
+  else if(/luyện tập|ôn tập|kiểm tra|review|revision|practice/i.test(topic)){
    const n=2+i%6;
    if(variant===0){question=`Solve: ${n}x + ${n} = ${n*(n+1)}.`;ans=n;explain=`Subtract ${n} and divide by ${n}: x = ${n}.`;add(question,ans,explain,'solve')}
    else if(variant===1){question=`Calculate: ${n}² + ${n}.`;ans=n*n+n;explain=`${n}² + ${n} = ${n*n+n}.`;add(question,ans,explain,'short')}
