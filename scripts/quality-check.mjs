@@ -88,4 +88,43 @@ if (!Array.isArray(content.dictionary) || content.dictionary.length !== 1035) {
 const missingIPA = content.dictionary.filter(row => !String(row.ipa || '').trim()).length;
 console.log(`Verified ${lessonTotal} lessons, ${vocabularyRows} lesson-vocabulary rows, and ${content.dictionary.length} dictionary rows.`);
 if (missingIPA) console.warn(`IPA review still required: ${missingIPA} dictionary rows have no verified IPA.`);
+
+const ppct = JSON.parse(fs.readFileSync('data/ppct_2026_2027.json', 'utf8'));
+const worksheetTopicPatterns = [
+  /tập hợp|set|element/i, /phân số|fraction/i, /lũy thừa|power/i,
+  /tỉ số lượng giác|trigonometric/i, /hệ hai phương trình|hệ phương trình|system/i,
+  /phương trình bậc hai|viète|viet|quadratic/i, /phương trình|equation/i,
+  /đơn thức|đa thức|biểu thức đại số|polynomial/i,
+  /góc|tam giác|tứ giác|hình vuông|hình chữ nhật|triangle|angle/i,
+  /chia hết|ước|bội|nguyên tố|divisib|factor|multiple/i,
+  /số tự nhiên|số nguyên|số hữu tỉ|số thực|natural number|integer|rational number|real number|thứ tự|so sánh|ordering/i,
+  /cộng|trừ|nhân|chia|phép tính|operations|arithmetic/i,
+  /tỉ lệ|tỉ số|proportion|ratio/i, /hàm số|đồ thị|function|graph/i,
+  /pythagore|pythagorean/i, /đường tròn|circle|hình tròn/i,
+  /thống kê|xác suất|data|probability|statistics/i,
+  /thập phân|decimal|số vô tỉ|căn bậc hai|căn thức|square root|cube root/i,
+  /bất đẳng thức|inequalit/i,
+  /đường thẳng song song|song song|parallel|euclid|tiên đề|định lí|chứng minh|proof/i,
+  /điểm|đường thẳng|tia|đoạn thẳng|trung điểm|midpoint|line segment|ray/i,
+  /đối xứng|symmetr/i,
+  /hằng đẳng thức|identity|bình phương của một tổng|bình phương của một hiệu|lập phương|hiệu hai bình phương|tổng và hiệu hai lập phương/i,
+  /phân thức đại số|rational expression/i,
+  /hình thang|hình bình hành|tứ giác|hình hộp|hình lập phương|hình đồng dạng|đa giác đều|hình trụ|hình nón|hình cầu|quadrilateral|similarity|prism|cone|sphere/i,
+  /cung tròn|hình quạt|vành khuyên|arc|sector/i,
+  /thu thập|phân loại dữ liệu|biểu đồ|bảng tần số|tần số tương đối|frequency|chart|data/i,
+  /biến cố|phép thử|không gian mẫu|kết quả có thể|xác suất|probability|random experiment/i,
+  /luyện tập|ôn tập|kiểm tra|review|revision|practice/i,
+  /cách ghi số|quy tắc dấu ngoặc|số la mã|giá trị chữ số|place value|roman numeral|bracket/i,
+  /lãi kép|compound interest/i, /dân số|population|cơ cấu dân số/i,
+  /geogebra|phần mềm|excel|vòng quay may mắn|hộp quà|chân đế lịch|thí nghiệm ngẫu nhiên|pha chế dung dịch|nồng độ|chiều cao và xác định khoảng cách|gen trội/i
+];
+const unsupportedWorksheetLessons = Object.entries(ppct).flatMap(([grade, data]) =>
+  (data.lessons || []).filter(lesson => !worksheetTopicPatterns.some(pattern => pattern.test(lesson.title)))
+    .map(lesson => `Grade ${grade}: ${lesson.title}`)
+);
+if (unsupportedWorksheetLessons.length) {
+  console.error('Worksheet topic coverage is incomplete:', unsupportedWorksheetLessons.join('; '));
+  process.exit(1);
+}
+console.log(`Verified worksheet topic coverage for ${Object.values(ppct).reduce((n, grade) => n + grade.lessons.length, 0)} PPCT entries across grades 6–9.`);
 console.log('MathBridge static quality checks passed.');
